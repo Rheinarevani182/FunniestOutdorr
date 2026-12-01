@@ -1,0 +1,8 @@
+# Optional ML / Embedding / Vector DB dependencies (for local notebook exploration & Week 2 pgvector serving)
+-r requirements.txt
+numpy>=1.26.0
+pandas>=2.2.0
+sentence-transformers>=3.2.0
+rank-bm25>=0.2.2
+psycopg[binary]>=3.2.0
+pgvector>=0.3.5

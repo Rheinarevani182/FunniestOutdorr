@@ -1,0 +1,194 @@
+[
+  {
+    "id": "Q01",
+    "category": "natural_language",
+    "query": "tenda tahan badai kapasitas 4 orang",
+    "expected_ids": [
+      "P017",
+      "P016"
+    ],
+    "notes": "Skenario uji utama Project Plan"
+  },
+  {
+    "id": "Q02",
+    "category": "typo",
+    "query": "tnda campng 4p",
+    "expected_ids": [
+      "P017",
+      "P016"
+    ],
+    "notes": "Skenario uji typo Project Plan"
+  },
+  {
+    "id": "Q03",
+    "category": "synonym",
+    "query": "keril 60 liter buat naik gunung beberapa hari",
+    "expected_ids": [
+      "P026",
+      "P027",
+      "P028"
+    ],
+    "notes": "Slang 'keril' untuk carrier 60L"
+  },
+  {
+    "id": "Q04",
+    "category": "synonym",
+    "query": "senter kepala buat summit attack malam",
+    "expected_ids": [
+      "P054"
+    ],
+    "notes": "Sinonim 'senter kepala' -> Headlamp"
+  },
+  {
+    "id": "Q05",
+    "category": "natural_language",
+    "query": "tas kecil ringan buat tektok 1 hari",
+    "expected_ids": [
+      "P030",
+      "P029"
+    ],
+    "notes": "Intent tektok -> Hydropack / Daypack"
+  },
+  {
+    "id": "Q06",
+    "category": "natural_language",
+    "query": "jaket anti angin dan hujan buat mendaki",
+    "expected_ids": [
+      "P039",
+      "P036"
+    ],
+    "notes": "Windproof/waterproof -> Jaket gorpcore"
+  },
+  {
+    "id": "Q07",
+    "category": "natural_language",
+    "query": "jaket tebal bulu angsa buat suhu dingin ekstrem",
+    "expected_ids": [
+      "P036"
+    ],
+    "notes": "Jaket puffer"
+  },
+  {
+    "id": "Q08",
+    "category": "synonym",
+    "query": "kantung tidur polar hangat di gunung",
+    "expected_ids": [
+      "P034"
+    ],
+    "notes": "Sinonim 'kantung tidur' -> Sleeping Bag"
+  },
+  {
+    "id": "Q09",
+    "category": "synonym",
+    "query": "tongkat bantu jalan biar lutut ga sakit pas turun",
+    "expected_ids": [
+      "P037"
+    ],
+    "notes": "Intent -> Trekking Pole"
+  },
+  {
+    "id": "Q10",
+    "category": "natural_language",
+    "query": "alat masak panci teko susun buat camping",
+    "expected_ids": [
+      "P049"
+    ],
+    "notes": "Nesting 1 set"
+  },
+  {
+    "id": "Q11",
+    "category": "natural_language",
+    "query": "kompor mini lipat sama gas kaleng",
+    "expected_ids": [
+      "P046",
+      "P052"
+    ],
+    "notes": "Multi-intent masak gunung"
+  },
+  {
+    "id": "Q12",
+    "category": "natural_language",
+    "query": "wajan bakar daging bbq di camp ground",
+    "expected_ids": [
+      "P051"
+    ],
+    "notes": "Grill Pan"
+  },
+  {
+    "id": "Q13",
+    "category": "natural_language",
+    "query": "alas tidur gulung biar ga dingin dari tanah",
+    "expected_ids": [
+      "P042"
+    ],
+    "notes": "Matras"
+  },
+  {
+    "id": "Q14",
+    "category": "natural_language",
+    "query": "tenda ringan frame alloy buat 2 orang",
+    "expected_ids": [
+      "P019",
+      "P020",
+      "P015"
+    ],
+    "notes": "Tenda Premium Big Adventure 2P / Tenda 2P"
+  },
+  {
+    "id": "Q15",
+    "category": "natural_language",
+    "query": "pelindung kaki anti pasir dan lumpur",
+    "expected_ids": [
+      "P064"
+    ],
+    "notes": "Gaiter"
+  },
+  {
+    "id": "Q16",
+    "category": "natural_language",
+    "query": "selimut darurat buat jaga jaga hipotermia",
+    "expected_ids": [
+      "P069"
+    ],
+    "notes": "Emergency blanket"
+  },
+  {
+    "id": "Q17",
+    "category": "typo",
+    "query": "septu treking anti licin",
+    "expected_ids": [
+      "P035"
+    ],
+    "notes": "Typo -> Sepatu"
+  },
+  {
+    "id": "Q18",
+    "category": "natural_language",
+    "query": "kursi dan meja lipat buat santai ngopi",
+    "expected_ids": [
+      "P059",
+      "P060"
+    ],
+    "notes": "Kursi Lipat & Meja Lipat"
+  },
+  {
+    "id": "Q19",
+    "category": "natural_language",
+    "query": "baterai aaa buat headlamp sama lampu tenda",
+    "expected_ids": [
+      "P077",
+      "P054",
+      "P057"
+    ],
+    "notes": "Relasi baterai & lampu"
+  },
+  {
+    "id": "Q20",
+    "category": "natural_language",
+    "query": "peneduh hujan depan teras tenda",
+    "expected_ids": [
+      "P063"
+    ],
+    "notes": "Flysheet"
+  }
+]

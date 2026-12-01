@@ -1,0 +1,517 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Funniest Outdoor AI Service",
+    "description": "Decoupled FastAPI service untuk Semantic Search Katalog (GenAI Side Quest), Gear Bundling Recommender Serving (DS Main Quest), dan Gear Safety Advisor (RAG Opsional).",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "post": {
+        "tags": [
+          "Semantic Search"
+        ],
+        "summary": "Search Catalog",
+        "operationId": "search_catalog_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommend": {
+      "post": {
+        "tags": [
+          "Gear Recommender"
+        ],
+        "summary": "Recommend Gear",
+        "operationId": "recommend_gear_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/advise": {
+      "post": {
+        "tags": [
+          "Gear Safety Advisor (Draft)"
+        ],
+        "summary": "Advise Gear",
+        "operationId": "advise_gear_advise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdviseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdviseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdviseRequest": {
+        "properties": {
+          "mountain": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Mountain",
+            "default": "Gunung Penanggungan",
+            "examples": [
+              "Gunung Penanggungan"
+            ]
+          },
+          "cart_item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Cart Item Ids",
+            "examples": [
+              [
+                "P035",
+                "P030"
+              ]
+            ]
+          },
+          "duration_days": {
+            "type": "integer",
+            "maximum": 14.0,
+            "minimum": 1.0,
+            "title": "Duration Days",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "title": "AdviseRequest"
+      },
+      "AdviseResponse": {
+        "properties": {
+          "mountain": {
+            "type": "string",
+            "title": "Mountain"
+          },
+          "trip_type": {
+            "type": "string",
+            "title": "Trip Type"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "readiness_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Readiness Score"
+          },
+          "missing_critical": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Critical"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "tips": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tips"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mountain",
+          "trip_type",
+          "mode",
+          "readiness_score"
+        ],
+        "title": "AdviseResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "funniest-outdoor-ai-service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "1.0.0"
+          },
+          "search_mode": {
+            "type": "string",
+            "title": "Search Mode"
+          },
+          "recommend_mode": {
+            "type": "string",
+            "title": "Recommend Mode"
+          },
+          "catalog_items_loaded": {
+            "type": "integer",
+            "title": "Catalog Items Loaded"
+          },
+          "catalog_bundles_loaded": {
+            "type": "integer",
+            "title": "Catalog Bundles Loaded"
+          }
+        },
+        "type": "object",
+        "required": [
+          "search_mode",
+          "recommend_mode",
+          "catalog_items_loaded",
+          "catalog_bundles_loaded"
+        ],
+        "title": "HealthResponse"
+      },
+      "RecommendRequest": {
+        "properties": {
+          "item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Item Ids",
+            "description": "Daftar product_id yang sedang ada di keranjang",
+            "examples": [
+              [
+                "P017",
+                "P034"
+              ]
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Jumlah rekomendasi produk komplementer (menerima top_k maupun limit)",
+            "default": 4
+          }
+        },
+        "type": "object",
+        "title": "RecommendRequest"
+      },
+      "RecommendResponse": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ids",
+            "description": "Daftar ID produk komplementer non-substitusi"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "Mode recommender aktif (mock-complementary | ml-recommender)"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms",
+            "default": 0.0
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredProduct"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "RecommendResponse"
+      },
+      "ScoredProduct": {
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_id",
+          "name",
+          "category",
+          "score"
+        ],
+        "title": "ScoredProduct"
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Query",
+            "description": "Kueri bahasa natural pendaki (contoh: 'tenda tahan badai kapasitas 4 orang')",
+            "default": "",
+            "examples": [
+              "tenda tahan badai kapasitas 4 orang"
+            ]
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Jumlah maksimal hasil pencarian",
+            "default": 10
+          },
+          "include_bundles": {
+            "type": "boolean",
+            "title": "Include Bundles",
+            "description": "Sertakan ID paket bundle (P001-P014). Default False agar cocok dengan tabel items (P015-P078).",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "SearchRequest"
+      },
+      "SearchResponse": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ids",
+            "description": "Daftar ID produk terurut berdasarkan relevansi"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "Mode mesin pencari aktif (mock-lexical | semantic)"
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggestions",
+            "description": "Saran nama produk terdekat jika skor rendah"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms",
+            "description": "Waktu inferensi dalam milidetik",
+            "default": 0.0
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredProduct"
+            },
+            "type": "array",
+            "title": "Results",
+            "description": "Detail skor opsional untuk debugging/evaluasi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "SearchResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
