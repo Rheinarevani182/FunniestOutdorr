@@ -1,0 +1,467 @@
+query,query_norm,product_id,query_type
+ingin menyewa cookset nesting outdoor minggu ini,ingin menyewa cookset nesting outdoor minggu ini,P049,test_unseen_nl
+butuh perlengkapan carrier 45l putih eiger segera,butuh perlengkapan carrier 45 liter putih eiger segera,P021,test_unseen_nl
+saya perlu wajan grill bakar buat jadwal besok,saya perlu wajan grill bakar buat jadwal besok,P051,test_unseen_nl
+ingn menyewa bantal tiup angin lipat minggu ini,ingn menyewa bantal tiup angin lipat minggu ini,P076,test_unseen_typo
+ingin menyewa kompor bulat minggu ini,ingin menyewa kompor bulat minggu ini,P047,test_unseen_nl
+saya perlu carrier 60l abu hitam include raincover buat jadwal besok,saya perlu carrier 60 liter abu hitam include raincover buat jadwal besok,P026,test_unseen_nl
+apakah tersedia nesting 1 set untuk diseaw,apakah tersedia nesting 1 set untuk diseaw,P049,test_unseen_typo
+ingin menyewa matras pendakian minggu ini,ingin menyewa matras pendakian minggu ini,P042,test_unseen_nl
+tolong carikan body warmer outdoor buat mendaki,tolong carikan body warmer outdoor buat mendaki,P071,test_unseen_nl
+apakha tersedia hammock camping santai untuk disewa,apakha tersedia hammock camping santai untuk disewa,P061,test_unseen_typo
+butuh perlengkapan sb hangat buat menginap segera,butuh perlengkapan sleeping bag hangat buat menginap segera,P034,test_unseen_nl
+ingin menyewa gas portable masak minggu ini,ingin menyewa gas portable masak minggu ini,P052,test_unseen_nl
+tolong carikan jaket gunung anti air buat mendaki,tolong carikan jaket gunung anti air buat mendaki,P039,test_unseen_nl
+tolong carikan topi outdoor anti panas buat mendaki,tolong carikan topi outdoor anti panas buat mendaki,P038,test_unseen_nl
+ingin menyewa lampu hias tenda malam mnggu ini,ingin menyewa lampu hias tenda malam mnggu ini,P056,test_unseen_typo
+apakah tersedia terpal serbaguna untuk disewa,apakah tersedia terpal serbaguna untuk disewa,P067,test_unseen_nl
+saya perlu kaos dalaman baselayer mendaki buat jadwla besok,saya perlu kaos dalaman baselayer mendaki buat jadwla besok,P041,test_unseen_typo
+apakah tersedia jaket olahraga outdoor untuk disewa,apakah tersedia jaket olahraga outdoor untuk disewa,P044,test_unseen_nl
+tolong carikan tas anti air drybag buat mendaki,tolong carikan tas anti air drybag buat mendaki,P033,test_unseen_nl
+butuh perlengkapan ayunan gunung hammock segera,butuh perlengkapan ayunan gunung hammock segera,P061,test_unseen_nl
+butuh perlengkapan kopor portable mini bunga kotak segera,butuh perlengkapan kopor portable mini bunga kotak segera,P046,test_unseen_typo
+butuh perlengkapan jaket gunung anti air segera,butuh perlengkapan jaket gunung anti air segera,P039,test_unseen_nl
+butuh perlengkapan trekking pole tongkat mednaki segera,butuh perlengkapan trekking pole tongkat mednaki segera,P037,test_unseen_typo
+apakah tersedia tas tektok hydropack untuk disewa,apakah tersedia tas tektok day hike 1 hari ringan hydropack untuk disewa,P030,test_unseen_nl
+ingin menyewa body warmer outdoor minggu ini,ingin menyewa body warmer outdoor minggu ini,P071,test_unseen_nl
+saya perlu headlapm outdoor baterai aaa buat jadwal besok,saya perlu headlapm outdoor baterai aaa buat jadwal besok,P054,test_unseen_typo
+saya perlu pisau portable buat jadwal beosk,saya perlu pisau portable buat jadwal beosk,P048,test_unseen_typo
+apakah tersedia tas punggung harian outdoor untuk disewa,apakah tersedia tas punggung harian outdoor untuk disewa,P029,test_unseen_nl
+tolong carikan kotak telur outdoor buat mendaki,tolong carikan kotak telur outdoor buat mendaki,P050,test_unseen_nl
+apakah tersedia pisau portable untuk disewa,apakah tersedia pisau portable untuk disewa,P048,test_unseen_nl
+tolong carikan alas piknik outdoor buat mendaki,tolong carikan alas piknik outdoor buat mendaki,P066,test_unseen_nl
+ingin menyewa sb hangat buat menginap minggu ini,ingin menyewa sleeping bag hangat buat menginap minggu ini,P034,test_unseen_nl
+tolong carikan celana mendaki cepat kering buat mendaki,tolong carikan celana mendaki cepat kering buat mendaki,P040,test_unseen_nl
+saya perlu carrier 45 liter arei buat jadwal besok,saya perlu carrier 45 liter arei buat jadwal besok,P024,test_unseen_nl
+apakah tersedia jaket fit body olahraga lari tektko untuk disewa,apakah tersedia jaket fit body olahraga lari tektko untuk disewa,P044,test_unseen_typo
+tolong carikan carrier 60l abu hitam include raincover buat mendaki,tolong carikan carrier 60 liter abu hitam include raincover buat mendaki,P026,test_unseen_nl
+ingin menyewa tas punggung harian outdoor minggu ini,ingin menyewa tas punggung harian outdoor minggu ini,P029,test_unseen_nl
+apakah tersedia carrier 45 liter arei untuk disewa,apakah tersedia carrier 45 liter arei untuk disewa,P024,test_unseen_nl
+apakah tersedia cookset nesting outdoor untuk disewa,apakah tersedia cookset nesting outdoor untuk disewa,P049,test_unseen_nl
+ingin menyewa kursi liat santai minggu ini,ingin menyewa kursi liat santai minggu ini,P059,test_unseen_typo
+tolong carikan cangkir logam gnung buat mendaki,tolong carikan cangkir logam gnung buat mendaki,P075,test_unseen_typo
+ingin menyewa kompor masak camp ground besar minggu ini,ingin menyewa kompor masak camp ground besar minggu ini,P045,test_unseen_nl
+apakah tersedia matras pendakian untuk disewa,apakah tersedia matras pendakian untuk disewa,P042,test_unseen_nl
+ingin menyewa alas piknik outdoor minggu ini,ingin menyewa alas piknik outdoor minggu ini,P066,test_unseen_nl
+ingin menyewa senter kepala gunung minggu ini,ingin menyewa senter kepala gunung minggu ini,P054,test_unseen_nl
+saya perlu refill gas kaleng buat jadwal besok,saya perlu refill gas kaleng buat jadwal besok,P078,test_unseen_nl
+ingin menyewa pisau portable minggu ini,ingin menyewa pisau portable minggu ini,P048,test_unseen_nl
+saya perul hydropack lari gunung 1 hari buat jadwal besok,saya perul hydropack lari gunung 1 hari buat jadwal besok,P030,test_unseen_typo
+ingin menyewa kompor kecil camping minggu ini,ingin menyewa kompor kecil camping minggu ini,P046,test_unseen_nl
+butuh perlengkapan senter gunung segera,butuh perlengkapan senter gunung segera,P053,test_unseen_nl
+ingin menyewa refill gas kaleng minggu ini,ingin menyewa refill gas kaleng minggu ini,P078,test_unseen_nl
+saya perlu hand warmer otdoor buat jadwal besok,saya perlu hand warmer otdoor buat jadwal besok,P068,test_unseen_typo
+apakah tersedia kotak telur outdoor untuk disewa,apakah tersedia kotak telur outdoor untuk disewa,P050,test_unseen_nl
+alat masak panci teko susun buat camping,alat masak panci teko susun buat camping,P049,curated_nl
+ingin menyewa lampu estetik camp ground minggu ini,ingin menyewa lampu estetik camp ground minggu ini,P056,test_unseen_nl
+ingin menyewa bantal outdoor minggu ini,ingin menyewa bantal outdoor minggu ini,P076,test_unseen_nl
+tolong carikan puffer jacket pendakian buat mendaki,tolong carikan puffer jacket pendakian buat mendaki,P036,test_unseen_nl
+buth perlengkapan carrier 55 liter arei segera,buth perlengkapan carrier 55 liter arei segera,P025,test_unseen_typo
+saya perlu jaket gorpcore widnproof buat jadwal besok,saya perlu jaket gorpcore widnproof buat jadwal besok,P039,test_unseen_typo
+saya perlu lampu estetik camp ground buat jadwal besok,saya perlu lampu estetik camp ground buat jadwal besok,P056,test_unseen_nl
+wajan bakar daging bbq di camp ground,wajan bakar daging grill pan bakar daging di camp ground,P051,curated_nl
+apakah tersedia pelindung sepatu anti lumpur untuk disewa,apakah tersedia pelindung sepatu anti lumpur untuk disewa,P064,test_unseen_nl
+butuh perlengkapan penerangan dalam tenda segera,butuh perlengkapan penerangan dalam tenda segera,P057,test_unseen_nl
+ingin menyewa tenda dome keluarga 4p double layer minggu ini,ingin menyewa tenda dome keluarga 4 orang double layer minggu ini,P017,test_unseen_typo
+butuh pelrengkapan sleeping bag hangat segera,butuh pelrengkapan sleeping bag hangat segera,P034,test_unseen_typo
+tologn carikan topi rimba outdoor buat mendaki,tologn carikan topi rimba outdoor buat mendaki,P038,test_unseen_typo
+saya perlu lampu tembak camp buat jadwal besok,saya perlu lampu tembak camp buat jadwal besok,P055,test_unseen_nl
+tolong carikan carrier 45 liter arei buat mendaki,tolong carikan carrier 45 liter arei buat mendaki,P024,test_unseen_nl
+saya perlu refll gas kompor portable buat jadwal besok,saya perlu refll gas kompor portable buat jadwal besok,P078,test_unseen_typo
+butuh perlengkapan tenda prmium pangrango frame alloy segera,butuh perlengkapan tenda prmium pangrango frame alloy segera,P020,test_unseen_typo
+apakah tersedia carrier 60l hitam include raincover untuk disewa,apakah tersedia carrier 60 liter hitam include raincover untuk disewa,P027,test_unseen_nl
+ingin menyewa tenda grup kecil 3-4 orang minggu ini,ingin menyewa tenda grup kecil 3 4 orang minggu ini,P016,test_unseen_nl
+ingin menyewa pb 10000mah camping minggu ini,ingin menyewa powerbank 10000mah camping minggu ini,P058,test_unseen_nl
+saya prelu carrier 60l abu hitam include raincover buat jadwal besok,saya prelu carrier 60 liter abu hitam include raincover buat jadwal besok,P026,test_unseen_typo
+apakah tersedia sepatu outdoor pendakian untuk disewa,apakah tersedia sepatu outdoor pendakian untuk disewa,P035,test_unseen_nl
+butuh perlengkapan terpal serbaguna segera,butuh perlengkapan terpal serbaguna segera,P067,test_unseen_nl
+tolong carikan jaket olahraga outdoor buat mendaki,tolong carikan jaket olahraga outdoor buat mendaki,P044,test_unseen_nl
+apakah tersedia wajan grill bakar untuk disewa,apakah tersedia wajan grill bakar untuk disewa,P051,test_unseen_nl
+tolong carikan senter gunung buat mendaki,tolong carikan senter gunung buat mendaki,P053,test_unseen_nl
+ingin menyewa foot warmer outdoor minggu ini,ingin menyewa foot warmer outdoor minggu ini,P070,test_unseen_nl
+tolong carikan jaket puffre bulu angsa buat mendaki,tolong carikan jaket puffre bulu angsa buat mendaki,P036,test_unseen_typo
+saya perlu jaket olahraga outdoor buat jadwal besok,saya perlu jaket olahraga outdoor buat jadwal besok,P044,test_unseen_nl
+ingin meynewa lampu dekorasi estetik tenda minggu ini,ingin meynewa lampu dekorasi estetik tenda minggu ini,P056,test_unseen_typo
+ingin menyewa jas hujan hiking minggu ini,ingin menyewa jas hujan hiking minggu ini,P073,test_unseen_nl
+butuh perlengkapan baselayer hiking segera,butuh perlengkapan baselayer hiking segera,P041,test_unseen_nl
+ingin menyewa hand warmer outdoor minggu ini,ingin menyewa hand warmer outdoor minggu ini,P068,test_unseen_nl
+tolong carikan tenda besar buat rame rame 6 orang buat mendaki,tolong carikan tenda besar buat rame rame 6 orang buat mendaki,P018,test_unseen_nl
+tolong carikan matras pendakian buat mendaki,tolong carikan matras pendakian buat mendaki,P042,test_unseen_nl
+saya perlu kaus kaki pendakian buat jadwal besok,saya perlu kaus kaki pendakian buat jadwal besok,P072,test_unseen_nl
+apakah tersedia carrier 55 liter arei untuk disewa,apakah tersedia carrier 55 liter arei untuk disewa,P025,test_unseen_nl
+butuh perlengkapan mug stainless outdoor segera,butuh perlengkapan mug stainless outdoor segera,P075,test_unseen_nl
+apakah tersedia jas hujan hiking untuk disewa,apakah tersedia jas hujan hiking untuk disewa,P073,test_unseen_nl
+saya perlu gas portable masak buat jadwal besok,saya perlu gas portable masak buat jadwal besok,P052,test_unseen_nl
+saya perlu bantal angin campng ringan buat jadwal besok,saya perlu bantal angin camping ringan buat jadwal besok,P076,test_unseen_typo
+apakah tersedia alas tidur mtaras tenda anti dingin untuk disewa,apakah tersedia alas tidur mtaras tenda anti dingin untuk disewa,P042,test_unseen_typo
+apakah tersedia meja lipat outdoor untuk disewa,apakah tersedia meja lipat outdoor untuk disewa,P060,test_unseen_nl
+septu treking anti licin,sepatu trekking anti licin,P035,curated_typo
+apakah tersedia penerangan dalam tenda untuk disewa,apakah tersedia penerangan dalam tenda untuk disewa,P057,test_unseen_nl
+ingin menyewa tenda rombongan 4 sampai 5 orang minggu ini,ingin menyewa tenda rombongan 4 sampai 5 orang minggu ini,P017,test_unseen_nl
+tolong carikan ayunan gunung hammock buat mendaki,tolong carikan ayunan gunung hammock buat mendaki,P061,test_unseen_nl
+saya perlu kompor masak camp ground besar buat jadwal besok,saya perlu kompor masak camp ground besar buat jadwal besok,P045,test_unseen_nl
+saya perlu mug stainless outdoor buat jadwal besok,saya perlu mug stainless outdoor buat jadwal besok,P075,test_unseen_nl
+ingin menyewa lampu tembak camp minggu ini,ingin menyewa lampu tembak camp minggu ini,P055,test_unseen_nl
+apakah tersedia baselayer hiking untuk disewa,apakah tersedia baselayer hiking untuk disewa,P041,test_unseen_nl
+saya perlu foot warmer outdoor buat jadwal besok,saya perlu foot warmer outdoor buat jadwal besok,P070,test_unseen_nl
+butuh perlengkapan tenda 2 orang alloy ringan tambora segera,butuh perlengkapan tenda 2 orang alloy ringan tambora segera,P019,test_unseen_nl
+butuh perlengkapan tas punggung harian outdoor segera,butuh perlengkapan tas punggung harian outdoor segera,P029,test_unseen_nl
+ingin menyewa penerangan dalam tenda minggu ini,ingin menyewa penerangan dalam tenda minggu ini,P057,test_unseen_nl
+saya perlu kompr gas bulat outdoor buat jadwal besok,saya perlu kompor gas bulat outdoor buat jadwal besok,P047,test_unseen_typo
+tolong carikan penutup hujan tas gunung buat mendaki,tolong carikan penutup hujan tas gunung buat mendaki,P032,test_unseen_nl
+apakah tersedia foot warmer outdoor untuk disewa,apakah tersedia foot warmer outdoor untuk disewa,P070,test_unseen_nl
+apakah tersedia tongkat pendakian gunung untuk disewa,apakah tersedia tongkat pendakian gunung untuk disewa,P037,test_unseen_nl
+apakah tersedia kompor kecil camping untuk disewa,apakah tersedia kompor kecil camping untuk disewa,P046,test_unseen_nl
+ingin menyewa ayunan gunung hammock minggu ini,ingin menyewa ayunan gunung hammock minggu ini,P061,test_unseen_nl
+tolong carikan hand warmer outdoor buat mendaki,tolong carikan hand warmer outdoor buat mendaki,P068,test_unseen_nl
+butuh perlengkapan carrier 45l kuning eiger segera,butuh perlengkapan carrier 45 liter kuning eiger segera,P022,test_unseen_nl
+butuh perlengkapan body warmer outdoor segera,butuh perlengkapan body warmer outdoor segera,P071,test_unseen_nl
+ingin menyewa topi gnung pelindung panas matahari minggu ini,ingin menyewa topi gnung pelindung panas matahari minggu ini,P038,test_unseen_typo
+saya perlu jaket olaraga outdoor buat jadwal besok,saya perlu jaket olaraga outdoor buat jadwal besok,P044,test_unseen_typo
+apkaah tersedia grill pan wajan pemanggang untuk disewa,apkaah tersedia grill pan wajan pemanggang untuk disewa,P051,test_unseen_typo
+butuh perlengkapan baterai alkaline aa aaa sgera,butuh perlengkapan baterai alkaline aa aaa sgera,P077,test_unseen_typo
+ingin menyewa tenda besar buat rame rame 6 orang minggu ini,ingin menyewa tenda besar buat rame rame 6 orang minggu ini,P018,test_unseen_nl
+saya prlu kaos kaki tebal hangat buat jadwal besok,saya prlu kaos kaki tebal hangat buat jadwal besok,P072,test_unseen_typo
+butuh perlengkapan sepatu outdoor pendakian segera,butuh perlengkapan sepatu outdoor pendakian segera,P035,test_unseen_nl
+tolong carikan refill gas kaleng buat mendaki,tolong carikan refill gas kaleng buat mendaki,P078,test_unseen_nl
+ingin menyewa sarung tangan hangt anti dingin puncak minggu ini,ingin menyewa sarung tangan hangt anti dingin puncak minggu ini,P043,test_unseen_typo
+ignin menyewa tenda 4 orang minggu ini,ignin menyewa tenda 4 orang minggu ini,P017,test_unseen_typo
+tolong carikan carrier 45l kuning eiger buat mendaki,tolong carikan carrier 45 liter kuning eiger buat mendaki,P022,test_unseen_nl
+saya perlu gas sewa kompor gunung buat jadwal bsok,saya perlu gas sewa kompor gunung buat jadwal bsok,P052,test_unseen_typo
+saya perlu tas kecil puncak summit buat jadwal besok,saya perlu tas kecil puncak summit attack puncak buat jadwal besok,P031,test_unseen_nl
+apakah tersedia selimut aluminium foil untuk disewa,apakah tersedia selimut aluminium foil untuk disewa,P069,test_unseen_nl
+butuh perlengkapan tripod konten camping segera,butuh perlengkapan tripod konten camping segera,P065,test_unseen_nl
+saya perlu celana mendaki cepat kering buat jadwal besok,saya perlu celana mendaki cepat kering buat jadwal besok,P040,test_unseen_nl
+ingin menewa manset termal gunung anti dingin minggu ini,ingin menewa manset termal gunung anti dingin minggu ini,P041,test_unseen_typo
+butuh perlengkapan lampu estetik camp ground segera,butuh perlengkapan lampu estetik camp ground segera,P056,test_unseen_nl
+ingin menyewa kaus kaki pendakian minggu ini,ingin menyewa kaus kaki pendakian minggu ini,P072,test_unseen_nl
+saya perlu tas tektok hydropack buat jadwal besok,saya perlu tas tektok day hike 1 hari ringan hydropack buat jadwal besok,P030,test_unseen_nl
+saya perlu bantal outdoor buat jadwal besok,saya perlu bantal outdoor buat jadwal besok,P076,test_unseen_nl
+saya perlu kacamata hitam gunung buat jadwal besok,saya perlu kacamata hitam gunung buat jadwal besok,P074,test_unseen_nl
+ingin menyewa tenda 2 orang alloy ringan tambora minggu ini,ingin menyewa tenda 2 orang alloy ringan tambora minggu ini,P019,test_unseen_nl
+buth perlengkapan carrier reguler 30l 45l 60l segera,buth perlengkapan carrier reguler 30 liter 45 liter 60 liter segera,P028,test_unseen_typo
+apakah tresedia baterai alkaline outdoor untuk disewa,apakah tresedia baterai alkaline outdoor untuk disewa,P077,test_unseen_typo
+tongkat bantu jalan biar lutut ga sakit pas turun,tongkat bantu jalan biar lutut ga sakit pas turun,P037,curated_nl
+tolong carikan lampu estetik camp ground buat mendaki,tolong carikan lampu estetik camp ground buat mendaki,P056,test_unseen_nl
+saya perlu alas piknik outdoor buat jadwal besok,saya perlu alas piknik outdoor buat jadwal besok,P066,test_unseen_nl
+ingin meynewa gaiter pelindung kaki minggu ini,ingin meynewa gaiter pelindung kaki minggu ini,P064,test_unseen_typo
+butuh perlengkapan senter kepala gunung segera,butuh perlengkapan senter kepala gunung segera,P054,test_unseen_nl
+tolong carikan carrier 60l hitam include raincover buat mendaki,tolong carikan carrier 60 liter hitam include raincover buat mendaki,P027,test_unseen_nl
+ingin menyewa wadah air outdoor minggu ini,ingin menyewa wadah air outdoor minggu ini,P062,test_unseen_nl
+tolong carikan sb hangat buat menginap buat mendaki,tolong carikan sleeping bag hangat buat menginap buat mendaki,P034,test_unseen_nl
+saya perlu cookset nesting outdoor buat jadwal besok,saya perlu cookset nesting outdoor buat jadwal besok,P049,test_unseen_nl
+tolong carikan baterai alkaline outdoor buat mendaki,tolong carikan baterai alkaline outdoor buat mendaki,P077,test_unseen_nl
+apakah tersedia penerangan camp lapmu sorot untuk disewa,apakah tersedia penerangan camp lapmu sorot untuk disewa,P055,test_unseen_typo
+ingin menyewa celana mendaki cepat kering minggu ini,ingin menyewa celana mendaki cepat kering minggu ini,P040,test_unseen_nl
+butuh perlengkapan lampu tembak camp segera,butuh perlengkapan lampu tembak camp segera,P055,test_unseen_nl
+butuh perlengkapan refill gas kaleng segera,butuh perlengkapan refill gas kaleng segera,P078,test_unseen_nl
+butuh perlengkapan tongkat pendakian gunung segera,butuh perlengkapan tongkat pendakian gunung segera,P037,test_unseen_nl
+tolong carikan sarung tangan hiking buat mendaki,tolong carikan sarung tangan hiking buat mendaki,P043,test_unseen_nl
+saya perlu sb hangat buat menginap buat jadwal besok,saya perlu sleeping bag hangat buat menginap buat jadwal besok,P034,test_unseen_nl
+tolong carikan kacamata hitam gunung buat mendaki,tolong carikan kacamata hitam gunung buat mendaki,P074,test_unseen_nl
+butuh perlengkapan meja lipat outdoor segera,butuh perlengkapan meja lipat outdoor segera,P060,test_unseen_nl
+apakah tersedia carrier 60l abu hitam include raincover untuk disewa,apakah tersedia carrier 60 liter abu hitam include raincover untuk disewa,P026,test_unseen_nl
+saya perlu ayunan gunung hammock buat jadwal besok,saya perlu ayunan gunung hammock buat jadwal besok,P061,test_unseen_nl
+apakah tersedia ayunan gunung hammock untuk disewa,apakah tersedia ayunan gunung hammock untuk disewa,P061,test_unseen_nl
+tolong carikan sb hangat buat menginap buat mndaki,tolong carikan sleeping bag hangat buat menginap buat mndaki,P034,test_unseen_typo
+ingin menyewa senter gunung minggu ini,ingin menyewa senter gunung minggu ini,P053,test_unseen_nl
+butuh perlengkapan carrier arei sentani 55l segra,butuh perlengkapan carrier arei sentani 55 liter segra,P025,test_unseen_typo
+butuh perlengkapan carrier 55 liter arei segera,butuh perlengkapan carrier 55 liter arei segera,P025,test_unseen_nl
+butuh perlengkapan cookset nesting outdoor segera,butuh perlengkapan cookset nesting outdoor segera,P049,test_unseen_nl
+apakah tersedia tenda 2 orang alloy ringan pangrango untuk disewa,apakah tersedia tenda 2 orang alloy ringan pangrango untuk disewa,P020,test_unseen_nl
+butuh perlengkapan hand warmer outdoor segera,butuh perlengkapan hand warmer outdoor segera,P068,test_unseen_nl
+apakah tersedia tas anti air drybag untuk disewa,apakah tersedia tas anti air drybag untuk disewa,P033,test_unseen_nl
+ingin menyewa meja lipat outdoor minggu ini,ingin menyewa meja lipat outdoor minggu ini,P060,test_unseen_nl
+apakah tersedia kompor masak camp ground besar untuk disewa,apakah tersedia kompor masak camp ground besar untuk disewa,P045,test_unseen_nl
+butuh perlengkapan jaket olahraga outdoor segera,butuh perlengkapan jaket olahraga outdoor segera,P044,test_unseen_nl
+aapkah tersedia penghangat badan instan tempel dingin untuk disewa,aapkah tersedia penghangat badan instan tempel dingin untuk disewa,P071,test_unseen_typo
+apakah tersedia jaket gunung tebal anti dingin untuk dsewa,apakah tersedia jaket gunung tebal anti dingin untuk dsewa,P036,test_unseen_typo
+saya perlu tenda 2 orang alloy ringan tambora buat jadwal besok,saya perlu tenda 2 orang alloy ringan tambora buat jadwal besok,P019,test_unseen_nl
+apakah tersedia senter gunung untuk disewa,apakah tersedia senter gunung untuk disewa,P053,test_unseen_nl
+tolong carikan carrier 55 liter arei buat mendaki,tolong carikan carrier 55 liter arei buat mendaki,P025,test_unseen_nl
+ingin menyewa carrier 60l hitam include raincover minggu ini,ingin menyewa carrier 60 liter hitam include raincover minggu ini,P027,test_unseen_nl
+saya perlu kotak telur outdoor buat jadwal besok,saya perlu kotak telur outdoor buat jadwal besok,P050,test_unseen_nl
+saya perlu tenda rombongan 4 sampai 5 orang buat jadwal besok,saya perlu tenda rombongan 4 sampai 5 orang buat jadwal besok,P017,test_unseen_nl
+tolong carikan tenda rombongan 4 sampai 5 orang buat mendaki,tolong carikan tenda rombongan 4 sampai 5 orang buat mendaki,P017,test_unseen_nl
+tolong carikan tas tektok hydropack buat mendaki,tolong carikan tas tektok day hike 1 hari ringan hydropack buat mendaki,P030,test_unseen_nl
+butuh perlengkapan sarung tangan hiking segera,butuh perlengkapan sarung tangan hiking segera,P043,test_unseen_nl
+tolong carikan cookset nesting outdoor buat mendaki,tolong carikan cookset nesting outdoor buat mendaki,P049,test_unseen_nl
+butuh perlengkapan pb 10000mah camping segera,butuh perlengkapan powerbank 10000mah camping segera,P058,test_unseen_nl
+ingin menyewa krsi lipat outdoor camp ground minggu ini,ingin menyewa krsi lipat outdoor camp ground minggu ini,P059,test_unseen_typo
+apakah tersedia pb 10000mah camping untuk disewa,apakah tersedia powerbank 10000mah camping untuk disewa,P058,test_unseen_nl
+ingin menyewa penutup hujan tas gunung minggu ini,ingin menyewa penutup hujan tas gunung minggu ini,P032,test_unseen_nl
+alas tidur gulung biar ga dingin dari tanah,alas tidur gulung biar ga dingin dari tanah,P042,curated_nl
+peneduh hujan depan teras tenda,peneduh hujan depan teras tenda,P063,curated_nl
+apakah tersedia body warmer outdoor untuk disewa,apakah tersedia body warmer outdoor untuk disewa,P071,test_unseen_nl
+pelindung kaki anti pasir dan lumpur,pelindung kaki anti pasir dan lumpur,P064,curated_nl
+ingin menyewa carrier 45 liter arei minggu ini,ingin menyewa carrier 45 liter arei minggu ini,P024,test_unseen_nl
+saya perlu senter kepala gunung buat jadwal besok,saya perlu senter kepala gunung buat jadwal besok,P054,test_unseen_nl
+ingin menyewa carrier 55 liter arei minggu ini,ingin menyewa carrier 55 liter arei minggu ini,P025,test_unseen_nl
+tolong carikan baselayer hiking buat mendaki,tolong carikan baselayer hiking buat mendaki,P041,test_unseen_nl
+saya perlu sewa keril gunung hemat buat jadwal besok,saya perlu sewa carrier gunung hemat buat jadwal besok,P028,test_unseen_nl
+tolong carikan sepatu outdoor pendakian buat mendaki,tolong carikan sepatu outdoor pendakian buat mendaki,P035,test_unseen_nl
+apakah tersedia bantal outdoor untuk disewa,apakah tersedia bantal outdoor untuk disewa,P076,test_unseen_nl
+ingin menyewa carrier ringan eiger 35 liter minggu ini,ingin menyewa carrier ringan eiger 35 liter minggu ini,P023,test_unseen_nl
+butuh perlengkapan jas hujan hiking segera,butuh perlengkapan jas hujan hiking segera,P073,test_unseen_nl
+ingin meynewa meja lipat portable minggu ini,ingin meynewa meja lipat portable minggu ini,P060,test_unseen_typo
+ingin menyewa ayunan hammock pohon santai outdoor mnggu ini,ingin menyewa ayunan hammock pohon santai outdoor mnggu ini,P061,test_unseen_typo
+jaket anti angin dan hujan buat mendaki,jaket anti angin dan hujan buat mendaki,P039,curated_nl
+aapkah tersedia kompor bbq masak rombongan untuk disewa,aapkah tersedia kompor grill pan bakar daging masak rombongan untuk disewa,P045,test_unseen_typo
+saya perlu meja lipat outdoor buat jadwal besok,saya perlu meja lipat outdoor buat jadwal besok,P060,test_unseen_nl
+ingin menyewa celana panjang pendakian quckdry minggu ini,ingin menyewa celana panjang pendakian quckdry minggu ini,P040,test_unseen_typo
+tolong carikan tenda couple anti embun hujan buat mendaik,tolong carikan tenda couple anti embun hujan buat mendaik,P015,test_unseen_typo
+saya perlu peenduh hujan depan tenda flysheet buat jadwal besok,saya perlu peenduh hujan depan tenda flysheet buat jadwal besok,P063,test_unseen_typo
+ingin menyewa sewa keril gunung hemat minggu ini,ingin menyewa sewa carrier gunung hemat minggu ini,P028,test_unseen_nl
+saya perlu penutup hujan tas gunng buat jadwal besok,saya perlu penutup hujan tas gunng buat jadwal besok,P032,test_unseen_typo
+tolong carikan manetl hujan gunung outdoor buat mendaki,tolong carikan manetl hujan gunung outdoor buat mendaki,P073,test_unseen_typo
+ingin meneywa foot warmer penghangat kaki minggu ini,ingin meneywa foot warmer penghangat kaki minggu ini,P070,test_unseen_typo
+saya perlu tenda grup kceil 3-4 orang buat jadwal besok,saya perlu tenda grup kceil 3 4 orang buat jadwal besok,P016,test_unseen_typo
+saya perlu matras pendakian buat jadwal besok,saya perlu matras pendakian buat jadwal besok,P042,test_unseen_nl
+tolong carikan kaus kaki pendakian buat mendaki,tolong carikan kaus kaki pendakian buat mendaki,P072,test_unseen_nl
+jaket tebal bulu angsa buat suhu dingin ekstrem,jaket tebal bulu angsa buat suhu dingin ekstrem,P036,curated_nl
+apakah tersedia carrier 45l kuning eiger untuk disewa,apakah tersedia carrier 45 liter kuning eiger untuk disewa,P022,test_unseen_nl
+saya perlu wadah air outdoor buat jadwal besok,saya perlu wadah air outdoor buat jadwal besok,P062,test_unseen_nl
+saya perlu tas punggung harian outdoor buat jadwal besok,saya perlu tas punggung harian outdoor buat jadwal besok,P029,test_unseen_nl
+ingin menyewa komor gas portable ukuran besar camping minggu ini,ingin menyewa komor gas portable ukuran besar camping minggu ini,P045,test_unseen_typo
+apakah tersedia flysheet outdoor untuk disewa,apakah tersedia flysheet outdoor untuk disewa,P063,test_unseen_nl
+butuh perlengkapan tenda besar buat rame rame 6 orang segera,butuh perlengkapan tenda besar buat rame rame 6 orang segera,P018,test_unseen_nl
+apakah tersedia kaus kaki pendakian untuk disewa,apakah tersedia kaus kaki pendakian untuk disewa,P072,test_unseen_nl
+butuh perlengkapan carrier ringan eiger 35 liter segera,butuh perlengkapan carrier ringan eiger 35 liter segera,P023,test_unseen_nl
+ingin menyewa tas anti air drybag minggu ini,ingin menyewa tas anti air drybag minggu ini,P033,test_unseen_nl
+apakah tersedia refill gas kaleng untuk disewa,apakah tersedia refill gas kaleng untuk disewa,P078,test_unseen_nl
+ingin menyewa kursi lipat piknik minggu ini,ingin menyewa kursi lipat piknik minggu ini,P059,test_unseen_nl
+apakah tersedia tenda grup kecil 3-4 orang untuk disewa,apakah tersedia tenda grup kecil 3 4 orang untuk disewa,P016,test_unseen_nl
+apakah tersedia tedna 6 orang untuk disewa,apakah tersedia tedna 6 orang untuk disewa,P018,test_unseen_typo
+butuh perlengkapan big adventure pagnrango 2 orang segera,butuh perlengkapan big adventure pagnrango 2 orang segera,P020,test_unseen_typo
+butuh perlengkapan sewa keril gunung hemat segera,butuh perlengkapan sewa carrier gunung hemat segera,P028,test_unseen_nl
+ingin menyewa sepatu outdoor pendakian minggu ini,ingin menyewa sepatu outdoor pendakian minggu ini,P035,test_unseen_nl
+saya perlu tenda kapasitas 2 orang tahan badai buat jadwal besok,saya perlu tenda kapasitas 2 orang tahan badai buat jadwal besok,P015,test_unseen_nl
+tolong carikan penerangan dalam tenda buat mendaki,tolong carikan penerangan dalam tenda buat mendaki,P057,test_unseen_nl
+saya perlu carrier 60l hitam include raincover buat jadwal besok,saya perlu carrier 60 liter hitam include raincover buat jadwal besok,P027,test_unseen_nl
+apakah tresedia terpal pelindung tenda camping untuk disewa,apakah tresedia terpal pelindung tenda camping untuk disewa,P067,test_unseen_typo
+tas kecil ringan buat tektok 1 hari,tas kecil ringan buat tektok day hike 1 hari ringan 1 hari,P030,curated_nl
+apakah tersedia gas portable masak untuk disewa,apakah tersedia gas portable masak untuk disewa,P052,test_unseen_nl
+tolong carikan penghangat kaki instan suhu dinin buat mendaki,tolong carikan penghangat kaki instan suhu dinin buat mendaki,P070,test_unseen_typo
+butuh perlengkapan foot warmer outdoor segera,butuh perlengkapan foot warmer outdoor segera,P070,test_unseen_nl
+saya perlu tenda 2p buat jadwal besko,saya perlu tenda 2 orang buat jadwal besko,P015,test_unseen_typo
+saya perlu baselayer hiking buat jadwal besok,saya perlu baselayer hiking buat jadwal besok,P041,test_unseen_nl
+ingin menyewa tongkat pendakian gunung minggu ini,ingin menyewa tongkat pendakian gunung minggu ini,P037,test_unseen_nl
+apakah tersedia celana mendaki cepat kering untuk disewa,apakah tersedia celana mendaki cepat kering untuk disewa,P040,test_unseen_nl
+saya perlu senter gunung buat jadwal besok,saya perlu senter gunung buat jadwal besok,P053,test_unseen_nl
+butuh perlengkapan pelindung sepatu anti lumpur segera,butuh perlengkapan pelindung sepatu anti lumpur segera,P064,test_unseen_nl
+keril 60 liter buat naik gunung beberapa hari,carrier 60 liter buat naik gunung beberapa hari,P026,curated_slang
+apakah tersedia tripod konten camping untuk disewa,apakah tersedia tripod konten camping untuk disewa,P065,test_unseen_nl
+ingin menyewa carrier 60l abu hitam include raincover minggu ini,ingin menyewa carrier 60 liter abu hitam include raincover minggu ini,P026,test_unseen_nl
+butuh perlengkapan selimut aluminium foil segera,butuh perlengkapan selimut aluminium foil segera,P069,test_unseen_nl
+butuh perlengkapan baterai alkaline outdoor segera,butuh perlengkapan baterai alkaline outdoor segera,P077,test_unseen_nl
+butuh perlengkapan flysheet outdoor segera,butuh perlengkapan flysheet outdoor segera,P063,test_unseen_nl
+tolong carikan tenda 2 orang alloy ringan pangrango buat mendaki,tolong carikan tenda 2 orang alloy ringan pangrango buat mendaki,P020,test_unseen_nl
+saya perlu kompor bulat buat jadwal besok,saya perlu kompor bulat buat jadwal besok,P047,test_unseen_nl
+ingin menyewa kaos kaki tekok tebal minggu ini,ingin menyewa kaos kaki tekok tebal minggu ini,P072,test_unseen_typo
+ingin menyewa pelindung sepatu anti lumpur minggu ini,ingin menyewa pelindung sepatu anti lumpur minggu ini,P064,test_unseen_nl
+apakah tersedia hand warmer outdoor untuk disewa,apakah tersedia hand warmer outdoor untuk disewa,P068,test_unseen_nl
+butuh perlengkapan meja lipat outdor segera,butuh perlengkapan meja lipat outdor segera,P060,test_unseen_typo
+ingin menyewa wajan grill bakar minggu ini,ingin menyewa wajan grill bakar minggu ini,P051,test_unseen_nl
+saya perlu topi outdoor anti panas buat jadwal besok,saya perlu topi outdoor anti panas buat jadwal besok,P038,test_unseen_nl
+butuh perlengkapan celana mendaki cepat kering segera,butuh perlengkapan celana mendaki cepat kering segera,P040,test_unseen_nl
+butuh perlengkapan tas tektok hydropack segera,butuh perlengkapan tas tektok day hike 1 hari ringan hydropack segera,P030,test_unseen_nl
+tolong carikan kompor masak camp ground besar buat mendaki,tolong carikan kompor masak camp ground besar buat mendaki,P045,test_unseen_nl
+ingin menyewa gaiter anti pasir lmpur pacet sepatu minggu ini,ingin menyewa gaiter anti pasir lmpur pacet sepatu minggu ini,P064,test_unseen_typo
+selimut darurat buat jaga jaga hipotermia,selimut darurat buat jaga jaga hipotermia,P069,curated_nl
+ingin mnyewa terpal serbaguna minggu ini,ingin mnyewa terpal serbaguna minggu ini,P067,test_unseen_typo
+apakah tersedia kursi lipat piknik untuk disewa,apakah tersedia kursi lipat piknik untuk disewa,P059,test_unseen_nl
+butuh perlengkapan body warmer penghangat badan segea,butuh perlengkapan body warmer penghangat badan segea,P071,test_unseen_typo
+saya pelru selimut aluminium foil buat jadwal besok,saya pelru selimut aluminium foil buat jadwal besok,P069,test_unseen_typo
+ingin menyewa tenda 2 orang alloy ringan pangrango minggu ini,ingin menyewa tenda 2 orang alloy ringan pangrango minggu ini,P020,test_unseen_nl
+butuh perlengkapan tas gnuung semi carrier phalanger 35l segera,butuh perlengkapan tas gnuung semi carrier phalanger 35 liter segera,P023,test_unseen_typo
+ingin menyewa terpal serbaguna minggu ini,ingin menyewa terpal serbaguna minggu ini,P067,test_unseen_nl
+tolog carikan carrier arei sindoro 45l buat mendaki,tolog carikan carrier arei sindoro 45 liter buat mendaki,P024,test_unseen_typo
+butuh perlengkapan tenda rombongan 4 sampai 5 orang segera,butuh perlengkapan tenda rombongan 4 sampai 5 orang segera,P017,test_unseen_nl
+butuh perlengkapan alas piknik outdoor segera,butuh perlengkapan alas piknik outdoor segera,P066,test_unseen_nl
+tolong carikan gas portable masak buat mendaki,tolong carikan gas portable masak buat mendaki,P052,test_unseen_nl
+saya perlu pisau portable buat jadwal besok,saya perlu pisau portable buat jadwal besok,P048,test_unseen_nl
+saya perlu carrier eiger ecosavior kuning buat jdwal besok,saya perlu carrier eiger ecosavior kuning buat jdwal besok,P022,test_unseen_typo
+ingin menyewa kotak telur outdoor minggu ini,ingin menyewa kotak telur outdoor minggu ini,P050,test_unseen_nl
+saya perlu rc pelindung tas carrier anti air buat jadwal besko,saya perlu rain cover pelindung tas carrier anti air buat jadwal besko,P032,test_unseen_typo
+tolong carikan wadah air outdoor buat mendaki,tolong carikan wadah air outdoor buat mendaki,P062,test_unseen_nl
+saya perlu carrier ringan eiger 35 liter buat jadwal besok,saya perlu carrier ringan eiger 35 liter buat jadwal besok,P023,test_unseen_nl
+tolong carikan carrier monte sigma htam buat mendaki,tolong carikan carrier monte sigma htam buat mendaki,P027,test_unseen_typo
+saya perlu tas tetok hydropack buat jadwal besok,saya perlu tas tetok hydropack buat jadwal besok,P030,test_unseen_typo
+saya perlu kompor kecil camping buat jadwal besok,saya perlu kompor kecil camping buat jadwal besok,P046,test_unseen_nl
+saya perlu penerangan dalam tenda buat jadwal besok,saya perlu penerangan dalam tenda buat jadwal besok,P057,test_unseen_nl
+butuh perlengkapan penutup hujan tas gunung segera,butuh perlengkapan penutup hujan tas gunung segera,P032,test_unseen_nl
+butuh perlengkapan puffer jacket pendakian segera,butuh perlengkapan puffer jacket pendakian segera,P036,test_unseen_nl
+butuh perlengkapan kursi lipat piknik segera,butuh perlengkapan kursi lipat piknik segera,P059,test_unseen_nl
+apakah tersedia lampu tembak camp untuk disewa,apakah tersedia lampu tembak camp untuk disewa,P055,test_unseen_nl
+tolong carikan mug stainless outdoor buat mendaki,tolong carikan mug stainless outdoor buat mendaki,P075,test_unseen_nl
+saya perlu tas anti air drybag buat jadwal besok,saya perlu tas anti air drybag buat jadwal besok,P033,test_unseen_nl
+apakah tersedia sb hangat buat menginap untuk disewa,apakah tersedia sleeping bag hangat buat menginap untuk disewa,P034,test_unseen_nl
+butuh perlengkapan kacamata hitam gunung segera,butuh perlengkapan kacamata hitam gunung segera,P074,test_unseen_nl
+tlong carikan lentera penerangan dalam tenda malam buat mendaki,tlong carikan lentera penerangan dalam tenda malam buat mendaki,P057,test_unseen_typo
+tolong carikan sewa keril gunung hemat buat mendaki,tolong carikan sewa carrier gunung hemat buat mendaki,P028,test_unseen_nl
+apakah tersedia tas anti air drybag untk disewa,apakah tersedia tas anti air drybag untk disewa,P033,test_unseen_typo
+tolnog carikan carrier 45l kuning eiger buat mendaki,tolnog carikan carrier 45 liter kuning eiger buat mendaki,P022,test_unseen_typo
+butuh perlengkapan tenda kapasitas 3 sampai 4 orang segea,butuh perlengkapan tenda kapasitas 3 sampai 4 orang segea,P016,test_unseen_typo
+tolong carikan tenda grup kecil 3-4 orang buat mendaki,tolong carikan tenda grup kecil 3 4 orang buat mendaki,P016,test_unseen_nl
+tolong carikan pelindung sepatu anti lumpur buat mendaki,tolong carikan pelindung sepatu anti lumpur buat mendaki,P064,test_unseen_nl
+saya perlu carrier 45l kuning eiger buat jadwal besok,saya perlu carrier 45 liter kuning eiger buat jadwal besok,P022,test_unseen_nl
+butuh perlengkapan powerbak 10000 mah segera,butuh perlengkapan powerbak 10000 mah segera,P058,test_unseen_typo
+senter kepala buat summit attack malam,senter kepala buat summit attack puncak attack malam,P054,curated_synonym
+ingin menyewa celana gunung quickdry miggu ini,ingin menyewa celana gunung quickdry miggu ini,P040,test_unseen_typo
+saya perlu kursi lipat piknik buat jadwal besok,saya perlu kursi lipat piknik buat jadwal besok,P059,test_unseen_nl
+ingin menyewa sarung tangan hiking minggu ini,ingin menyewa sarung tangan hiking minggu ini,P043,test_unseen_nl
+ingin menyewa eigr ecosavior 45l putih cokelat minggu ini,ingin menyewa eigr ecosavior 45 liter putih cokelat minggu ini,P021,test_unseen_typo
+ingin menyewa topi outdoor anti panas minggu ini,ingin menyewa topi outdoor anti panas minggu ini,P038,test_unseen_nl
+tolong crikan sarung tangan gunung polar buat mendaki,tolong crikan sarung tangan gunung polar buat mendaki,P043,test_unseen_typo
+ingin menyewa kanpi shelter camping minggu ini,ingin menyewa kanpi shelter camping minggu ini,P063,test_unseen_typo
+saya perlu carrier 45l putih eiger buat jadwal besok,saya perlu carrier 45 liter putih eiger buat jadwal besok,P021,test_unseen_nl
+ingin menyewa tenda kapasitas 2 orang tahan badai minggu ini,ingin menyewa tenda kapasitas 2 orang tahan badai minggu ini,P015,test_unseen_nl
+saya perlu isi ulang gas kompor gunng buat jadwal besok,saya perlu isi ulang gas kompor gunng buat jadwal besok,P078,test_unseen_typo
+butuh perlengkapan kompor bulat segera,butuh perlengkapan kompor bulat segera,P047,test_unseen_nl
+tolong carikan lampu temak camp buat mendaki,tolong carikan lampu temak camp buat mendaki,P055,test_unseen_typo
+tolong carikan tenda kapasitas 2 orang tahan badai buat mendaki,tolong carikan tenda kapasitas 2 orang tahan badai buat mendaki,P015,test_unseen_nl
+butuh perlengkapn jaket gunung anti air segera,butuh perlengkapn jaket gunung anti air segera,P039,test_unseen_typo
+tolong carikan kompor bulat buat mendaki,tolong carikan kompor bulat buat mendaki,P047,test_unseen_nl
+apakha tersedia kompor portable model bulat untuk disewa,apakha tersedia kompor portable model bulat untuk disewa,P047,test_unseen_typo
+saya perlu baterai alkaline outdoor buat jadwal besok,saya perlu baterai alkaline outdoor buat jadwal besok,P077,test_unseen_nl
+butuh perlengkapn summit pack ringan gunung segera,butuh perlengkapn summit attack puncak pack ringan gunung segera,P031,test_unseen_typo
+butuh perlengkapan kaus kaki pendakian segera,butuh perlengkapan kaus kaki pendakian segera,P072,test_unseen_nl
+butuh perlengkapan kompor masak camp ground besar segera,butuh perlengkapan kompor masak camp ground besar segera,P045,test_unseen_nl
+saya prlu wadah bawa telur camping gunung buat jadwal besok,saya prlu wadah bawa telur camping gunung buat jadwal besok,P050,test_unseen_typo
+saya perlu tripod konten camping buat jadwal besok,saya perlu tripod konten camping buat jadwal besok,P065,test_unseen_nl
+butuh perlengkapan kotak telur outdoor segera,butuh perlengkapan kotak telur outdoor segera,P050,test_unseen_nl
+apakah tersedia mug stainless outdoor untuk disewa,apakah tersedia mug stainless outdoor untuk disewa,P075,test_unseen_nl
+saya peru tas summit attack ke puncak buat jadwal besok,saya peru tas summit attack puncak attack ke puncak buat jadwal besok,P031,test_unseen_typo
+tolong carikan kompor kecil camping buat mendaki,tolong carikan kompor kecil camping buat mendaki,P046,test_unseen_nl
+inin menyewa kacamata hiking uv minggu ini,inin menyewa kacamata hiking uv minggu ini,P074,test_unseen_typo
+tolong carikan pisau portable buat mendaki,tolong carikan pisau portable buat mendaki,P048,test_unseen_nl
+saya perlu carrier 55 liter arei buat jadwal besok,saya perlu carrier 55 liter arei buat jadwal besok,P025,test_unseen_nl
+saya perlu pelindung sepatu anti lumpur buat jadwal besok,saya perlu pelindung sepatu anti lumpur buat jadwal besok,P064,test_unseen_nl
+tenda ringan frame alloy tambora 2 orang,tenda ringan frame alloy tambora 2 orang,P019,curated_nl
+tolong carikan bantal outdoor buat mendaki,tolong carikan bantal outdoor buat mendaki,P076,test_unseen_nl
+saya perlu selimut aluminium foil buat jadwal besok,saya perlu selimut aluminium foil buat jadwal besok,P069,test_unseen_nl
+tolong carikan carrier ringan eiger 35 liter buat mendaki,tolong carikan carrier ringan eiger 35 liter buat mendaki,P023,test_unseen_nl
+tolong carikan tas kecil puncak summit buat mendaki,tolong carikan tas kecil puncak summit attack puncak buat mendaki,P031,test_unseen_nl
+saya perlu tenda grup kecil 3-4 orang buat jadwal besok,saya perlu tenda grup kecil 3 4 orang buat jadwal besok,P016,test_unseen_nl
+tolong carikan tenda 2 orang alloy ringan tambora buat mendaki,tolong carikan tenda 2 orang alloy ringan tambora buat mendaki,P019,test_unseen_nl
+apakah tersedia kompor bulat untuk disewa,apakah tersedia kompor bulat untuk disewa,P047,test_unseen_nl
+apakah tersedia alas piknik outdor untuk disewa,apakah tersedia alas piknik outdor untuk disewa,P066,test_unseen_typo
+tolong carikan flysheet outdoor buat mendaki,tolong carikan flysheet outdoor buat mendaki,P063,test_unseen_nl
+ingin menyewa tas gunng premium eiger ecosavior cokelat minggu ini,ingin menyewa tas gunng premium eiger ecosavior cokelat minggu ini,P021,test_unseen_typo
+ingin menywa carrier 60l hitam include raincover minggu ini,ingin menywa carrier 60 liter hitam include raincover minggu ini,P027,test_unseen_typo
+apakah tersedia baterai alkaline outdoor untuk disewa,apakah tersedia baterai alkaline outdoor untuk disewa,P077,test_unseen_nl
+saya perlu keril arei 45l inclde raincover buat jadwal besok,saya perlu carrier arei 45 liter inclde raincover buat jadwal besok,P024,test_unseen_typo
+apakah tersedia tas kecil puncak summit untuk disewa,apakah tersedia tas kecil puncak summit attack puncak untuk disewa,P031,test_unseen_nl
+saya perlu kompor mini lipat hemat tempat buat jadwal besk,saya perlu kompor mini lipat hemat tempat buat jadwal besk,P046,test_unseen_typo
+apakah tersedia puffer jacket pendakian untuk disewa,apakah tersedia puffer jacket pendakian untuk disewa,P036,test_unseen_nl
+btuh perlengkapan tripod kamera hp gunung segera,btuh perlengkapan tripod kamera hp gunung segera,P065,test_unseen_typo
+ingin menyewa selimut aluminium foil minggu ini,ingin menyewa selimut aluminium foil minggu ini,P069,test_unseen_nl
+baterai aaa buat headlamp sama lampu tenda,baterai aaa buat headlamp sama lampu tenda,P077,curated_nl
+saya perlu jas hujan ponco daurrat buat jadwal besok,saya perlu jas hujan ponco daurrat buat jadwal besok,P073,test_unseen_typo
+ingin menyewa carrier 45l putih eiger minggu ini,ingin menyewa carrier 45 liter putih eiger minggu ini,P021,test_unseen_nl
+tolong carikan terpal serbaguna buat mendaki,tolong carikan terpal serbaguna buat mendaki,P067,test_unseen_nl
+butuh perlengkapan bantal outdoor segera,butuh perlengkapan bantal outdoor segera,P076,test_unseen_nl
+butuh perlengkapan jerigen lipat bawa air mask segera,butuh perlengkapan jerigen lipat bawa air mask segera,P062,test_unseen_typo
+apakah tersedia bahan bakar gas kaleng camping untk disewa,apakah tersedia bahan bakar gas kaleng camping untk disewa,P052,test_unseen_typo
+tolong carikan wajan grill bakar buat mendaki,tolong carikan wajan grill bakar buat mendaki,P051,test_unseen_nl
+apakah tersedia topi outdoor anti panas untuk disewa,apakah tersedia topi outdoor anti panas untuk disewa,P038,test_unseen_nl
+butuh perlengkapan topi outdoor anti panas segera,butuh perlengkapan topi outdoor anti panas segera,P038,test_unseen_nl
+butuh perlengkapan tas ransel haian daypack hiking segera,butuh perlengkapan tas ransel haian daypack hiking segera,P029,test_unseen_typo
+apakah tersedia sewa keril gunung hemat untuk disewa,apakah tersedia sewa carrier gunung hemat untuk disewa,P028,test_unseen_nl
+tolong carikan selimut aluminium foil buat mendaki,tolong carikan selimut aluminium foil buat mendaki,P069,test_unseen_nl
+ingin menyewa flysheet outdoor minggu ini,ingin menyewa flysheet outdoor minggu ini,P063,test_unseen_nl
+butuh perlengkapan kompor kecil camping segera,butuh perlengkapan kompor kecil camping segera,P046,test_unseen_nl
+butuh perlengkapan tas kecil puncak summit segera,butuh perlengkapan tas kecil puncak summit attack puncak segera,P031,test_unseen_nl
+butuh perlengkapan sepatu mendaki jalur licin tektok segra,butuh perlengkapan sepatu mendaki jalur licin tektok day hike 1 hari ringan segra,P035,test_unseen_typo
+ingin menyewa sepaut trail hiking gunung minggu ini,ingin menyewa sepaut trail hiking gunung minggu ini,P035,test_unseen_typo
+butuh perlengkapan wadah air outdoor segera,butuh perlengkapan wadah air outdoor segera,P062,test_unseen_nl
+butuh perlengkapan tenda kapasitas 2 orang tahan badai segera,butuh perlengkapan tenda kapasitas 2 orang tahan badai segera,P015,test_unseen_nl
+saya perlu body warmer outdoor buat jadwal besok,saya perlu body warmer outdoor buat jadwal besok,P071,test_unseen_nl
+apakah tersedia alas duduk pknik tikar outdoor untuk disewa,apakah tersedia alas duduk pknik tikar outdoor untuk disewa,P066,test_unseen_typo
+tolong carikan meja lipat outdoor buat mendaki,tolong carikan meja lipat outdoor buat mendaki,P060,test_unseen_nl
+ingin menyewa baselayer hiking minggu ini,ingin menyewa baselayer hiking minggu ini,P041,test_unseen_nl
+saya perlu sepatu outdoor pendakian buat jadwal besok,saya perlu sepatu outdoor pendakian buat jadwal besok,P035,test_unseen_nl
+ingin menyewa carrier 45l kuning eiger minggu ini,ingin menyewa carrier 45 liter kuning eiger minggu ini,P022,test_unseen_nl
+tolong carikan senter kepala gunung buat mendaki,tolong carikan senter kepala gunung buat mendaki,P054,test_unseen_nl
+ingin menyewa puffer jacket pendakian minggu ini,ingin menyewa puffer jacket pendakian minggu ini,P036,test_unseen_nl
+apakah tersedia carrier ringan eiger 35 liter untuk disewa,apakah tersedia carrier ringan eiger 35 liter untuk disewa,P023,test_unseen_nl
+tnda campng 4p,tenda camping 4 orang,P017,curated_typo
+saya perlu jaket gunung anti air buat jadwal besok,saya perlu jaket gunung anti air buat jadwal besok,P039,test_unseen_nl
+saya perlu flysheet outdoor buat jadwal besok,saya perlu flysheet outdoor buat jadwal besok,P063,test_unseen_nl
+apakah tersedia lampu tnda gantung untuk disewa,apakah tersedia lampu tenda gantung untuk disewa,P057,test_unseen_typo
+tenda tahan badai kapasitas 4 orang,tenda tahan badai kapasitas 4 orang,P017,curated_nl
+saya perlu penutup hujan tas gunung buat jadwal besok,saya perlu penutup hujan tas gunung buat jadwal besok,P032,test_unseen_nl
+saya perlu puffer jacket pendakian buat jadwal besok,saya perlu puffer jacket pendakian buat jadwal besok,P036,test_unseen_nl
+ingin menyewa tas tektok hydropack minggu ini,ingin menyewa tas tektok day hike 1 hari ringan hydropack minggu ini,P030,test_unseen_nl
+butuh perlengkapan gas portable masak segera,butuh perlengkapan gas portable masak segera,P052,test_unseen_nl
+saya perlu jas hujan hiking buat jadwal besok,saya perlu jas hujan hiking buat jadwal besok,P073,test_unseen_nl
+saya perlu tngkat bantu jalan nanjak turun tektok buat jadwal besok,saya perlu tngkat bantu jalan nanjak turun tektok day hike 1 hari ringan buat jadwal besok,P037,test_unseen_typo
+saya perlu pb 10000mah camping buat jadwal besok,saya perlu powerbank 10000mah camping buat jadwal besok,P058,test_unseen_nl
+ingin menyewa kacamata hitam gunung minggu ini,ingin menyewa kacamata hitam gunung minggu ini,P074,test_unseen_nl
+apakah tersedia tenda rombongan 4 sampai 5 orang untuk disewa,apakah tersedia tenda rombongan 4 sampai 5 orang untuk disewa,P017,test_unseen_nl
+saya perlu tenda besar buat rame rame 6 orang buat jadwal besok,saya perlu tenda besar buat rame rame 6 orang buat jadwal besok,P018,test_unseen_nl
+butuh perlengkapan tenda grup kecil 3-4 orang segera,butuh perlengkapan tenda grup kecil 3 4 orang segera,P016,test_unseen_nl
+apakah tersedia jaket gunung anti air untuk disewa,apakah tersedia jaket gunung anti air untuk disewa,P039,test_unseen_nl
+kantung tidur polar hangat di gunung,kantung tidur polar hangat di gunung,P034,curated_synonym
+butuh perlengkapan tas kantong waterproof drybga segera,butuh perlengkapan tas kantong waterproof drybga segera,P033,test_unseen_typo
+apakah tersedia kacamata outdoor sunglasses untuk dsiewa,apakah tersedia kacamata outdoor sunglasses untuk dsiewa,P074,test_unseen_typo
+saya perlu alas tidur gnung biar tidak dingin tanah buat jadwal besok,saya perlu alas tidur gnung biar tidak dingin tanah buat jadwal besok,P042,test_unseen_typo
+apakah tersedia tenda 2 orang alloy ringan tambora untuk disewa,apakah tersedia tenda 2 orang alloy ringan tambora untuk disewa,P019,test_unseen_nl
+saya perlu hand warmer outdoor buat jadwal besok,saya perlu hand warmer outdoor buat jadwal besok,P068,test_unseen_nl
+ingin menyewa baterai alkaline outdoor minggu ini,ingin menyewa baterai alkaline outdoor minggu ini,P077,test_unseen_nl
+butuh perlengkapan tas anti air drybag segera,butuh perlengkapan tas anti air drybag segera,P033,test_unseen_nl
+butuh perlengkapan carrier 60l abu hitam include raincover segera,butuh perlengkapan carrier 60 liter abu hitam include raincover segera,P026,test_unseen_nl
+apakah tersedia carrier 45l putih eiger untuk disewa,apakah tersedia carrier 45 liter putih eiger untuk disewa,P021,test_unseen_nl
+saya perlu terpal serbaguna buat jadwal besok,saya perlu terpal serbaguna buat jadwal besok,P067,test_unseen_nl
+apakah tersedia penutup hujan tas gunung untuk disewa,apakah tersedia penutup hujan tas gunung untuk disewa,P032,test_unseen_nl
+apakah tersedia wadah air outdoor untuk disewa,apakah tersedia wadah air outdoor untuk disewa,P062,test_unseen_nl
+apakah tersedia senter kepala gunung untuk disewa,apakah tersedia senter kepala gunung untuk disewa,P054,test_unseen_nl
+butuh perlengkapan matras pendakian segera,butuh perlengkapan matras pendakian segera,P042,test_unseen_nl
+tolong carikan wajan grill bakr buat mendaki,tolong carikan wajan grill bakr buat mendaki,P051,test_unseen_typo
+butuh perlengkapan monte sigma 60l abu abu hitam segra,butuh perlengkapan monte sigma 60 liter abu abu hitam segra,P026,test_unseen_typo
+aapkah tersedia tenda premium tambora frame alloy untuk disewa,aapkah tersedia tenda premium tambora frame alloy untuk disewa,P019,test_unseen_typo
+apakah tersedia alas piknik outdoor untuk disewa,apakah tersedia alas piknik outdoor untuk disewa,P066,test_unseen_nl
+tolong carikan foot warmer outdoor buat mendaki,tolong carikan foot warmer outdoor buat mendaki,P070,test_unseen_nl
+tolong carikan tripod konten camping buat mendaki,tolong carikan tripod konten camping buat mendaki,P065,test_unseen_nl
+tolong carikan jas hujan hiking buat mendaki,tolong carikan jas hujan hiking buat mendaki,P073,test_unseen_nl
+ingin menyewa wadah air outdoor mnggu ini,ingin menyewa wadah air outdoor mnggu ini,P062,test_unseen_typo
+apakah tersedia hand warmer penghangat tangan unutk disewa,apakah tersedia hand warmer penghangat tangan unutk disewa,P068,test_unseen_typo
+saya perlu tempat teur isi anti pecah buat jadwal besok,saya perlu tempat teur isi anti pecah buat jadwal besok,P050,test_unseen_typo
+butuh perlengkapan senter led protable segera,butuh perlengkapan senter led protable segera,P053,test_unseen_typo
+apakah tersedia kacamata hitam gunung untuk disewa,apakah tersedia kacamata hitam gunung untuk disewa,P074,test_unseen_nl
+tolong carikan kursi lipat piknik buat mendaki,tolong carikan kursi lipat piknik buat mendaki,P059,test_unseen_nl
+apakah tersedia sarung tangan hiking untuk disewa,apakah tersedia sarung tangan hiking untuk disewa,P043,test_unseen_nl
+butuh perlengkpan senter gunung segera,butuh perlengkpan senter gunung segera,P053,test_unseen_typo
+ingin menyewa jaket gunung anti air minggu ini,ingin menyewa jaket gunung anti air minggu ini,P039,test_unseen_nl
+tolong carikan carrier 45l putih eiger buat mendaki,tolong carikan carrier 45 liter putih eiger buat mendaki,P021,test_unseen_nl
+saya perlu sarung tangan hiking buat jadwal besok,saya perlu sarung tangan hiking buat jadwal besok,P043,test_unseen_nl
+saya perlu tenda 2 orang alloy ringan pangrango buat jadwal besok,saya perlu tenda 2 orang alloy ringan pangrango buat jadwal besok,P020,test_unseen_nl
+butuh perlengkapan pb charger hp gunung full segra,butuh perlengkapan powerbank charger hp gunung full segra,P058,test_unseen_typo
+tolong carikan pb 10000mah camping buat mendaki,tolong carikan powerbank 10000mah camping buat mendaki,P058,test_unseen_nl
+butuh perlengkapan carrier 60l hitam include raincover segera,butuh perlengkapan carrier 60 liter hitam include raincover segera,P027,test_unseen_nl
+ingin menyewa geals minum camping stainless minggu ini,ingin menyewa geals minum camping stainless minggu ini,P075,test_unseen_typo
+butuh perlengkapan tenda kapasitas bsear 6 orang rombongan segera,butuh perlengkapan tenda kapasitas bsear 6 orang rombongan segera,P018,test_unseen_typo
+saya perlu eiger phalanger 35 liter buat jadwal bsok,saya perlu eiger phalanger 35 liter buat jadwal bsok,P023,test_unseen_typo
+apakah tersedia tenda besar buat rame rame 6 orang untuk disewa,apakah tersedia tenda besar buat rame rame 6 orang untuk disewa,P018,test_unseen_nl
+ingin menyewa jaket olahraga outdoor minggu ini,ingin menyewa jaket olahraga outdoor minggu ini,P044,test_unseen_nl
+apakah tersedia peralatan masak panci nesting camping untuk dsewa,apakah tersedia peralatan masak panci nesting camping untuk dsewa,P049,test_unseen_typo
+ingin menyewa lampu keplaa led mendaki tektok minggu ini,ingin menyewa lampu keplaa led mendaki tektok day hike 1 hari ringan minggu ini,P054,test_unseen_typo
+apakah tersedia lampu estetik camp ground untuk disewa,apakah tersedia lampu estetik camp ground untuk disewa,P056,test_unseen_nl
+ingin menyewa tripod konten camping minggu ini,ingin menyewa tripod konten camping minggu ini,P065,test_unseen_nl
+apakah tersedia emergency thrmal blanket gunung untuk disewa,apakah tersedia emergency thrmal blanket gunung untuk disewa,P069,test_unseen_typo
+tolong carikan lampu tembak camp buat mendaki,tolong carikan lampu tembak camp buat mendaki,P055,test_unseen_nl
+butuh perlengkapan wajan grill bakar segera,butuh perlengkapan wajan grill bakar segera,P051,test_unseen_nl
+apakah tersedia tenda kapasitas 2 orang tahan badai untuk disewa,apakah tersedia tenda kapasitas 2 orang tahan badai untuk disewa,P015,test_unseen_nl
+tlong carikan sewa keril gunung hemat buat mendaki,tlong carikan sewa carrier gunung hemat buat mendaki,P028,test_unseen_typo
+btuh perlengkapan tenda ultralight tambora 2p footprint segera,btuh perlengkapan tenda ultralight tambora 2 orang footprint segera,P019,test_unseen_typo
+butuh perlengkapan tas punggung hrian outdoor segera,butuh perlengkapan tas punggung hrian outdoor segera,P029,test_unseen_typo
+saya perlu tongkat pendakian gunung buat jadwal besok,saya perlu tongkat pendakian gunung buat jadwal besok,P037,test_unseen_nl
+tolong carikan trpod foto konten lipat buat mendaki,tolong carikan trpod foto konten lipat buat mendaki,P065,test_unseen_typo
+tolong carikan tongkat pendakian gunung buat mendaki,tolong carikan tongkat pendakian gunung buat mendaki,P037,test_unseen_nl
+apakah tersedia pisau outdoor potong sayur daging untk disewa,apakah tersedia pisau outdoor potong sayur daging untk disewa,P048,test_unseen_typo
+ingin menyewa mug stainless outdoor minggu ini,ingin menyewa mug stainless outdoor minggu ini,P075,test_unseen_nl
+ingin menyewa tas kecil puncak summit minggu ini,ingin menyewa tas kecil puncak summit attack puncak minggu ini,P031,test_unseen_nl
+butuh perlengkapan tenda 2 orang alloy ringan pangrango segera,butuh perlengkapan tenda 2 orang alloy ringan pangrango segera,P020,test_unseen_nl
+butuh perlengkapan carrier 45 liter arei segera,butuh perlengkapan carrier 45 liter arei segera,P024,test_unseen_nl
+tolong carikan tas punggung harian outdoor buat mendaki,tolong carikan tas punggung harian outdoor buat mendaki,P029,test_unseen_nl
+butuh perlengkapan pisau portable segera,butuh perlengkapan pisau portable segera,P048,test_unseen_nl

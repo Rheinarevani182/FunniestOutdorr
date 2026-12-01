@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "catalog_items": 64,
+    "train_pairs": 1792,
+    "test_pairs": 466,
+    "vocab_size": 1754,
+    "split_ratio": "80:20 (zero query overlap)"
+  },
+  "models": {
+    "model_a_mean_pool": {
+      "architecture": "Custom Embedding (96d) + Masked Mean Pooling + Dual Projection MLP (128d)",
+      "hit_at_1": 81.97,
+      "hit_at_3": 92.92,
+      "hit_at_5": 96.14,
+      "mrr": 0.8805,
+      "avg_latency_ms": 1.357,
+      "p95_latency_ms": 1.906,
+      "test_samples": 466,
+      "best_epoch": 15,
+      "train_time_s": 12.64,
+      "params": 255808
+    },
+    "model_b_bigru_attention": {
+      "architecture": "Custom Embedding (96d) + BiGRU (2x96d) + Attention/Max Pooling + Dual Projection MLP (128d)",
+      "hit_at_1": 67.6,
+      "hit_at_3": 81.33,
+      "hit_at_5": 84.12,
+      "mrr": 0.7563,
+      "avg_latency_ms": 7.522,
+      "p95_latency_ms": 8.775,
+      "test_samples": 466,
+      "best_epoch": 20,
+      "train_time_s": 169.6,
+      "params": 496769
+    }
+  },
+  "selected_model": {
+    "name": "Model A (Mean Pooling Bi-Encoder)",
+    "model_type": "mean_pool_biencoder",
+    "artifact_path": "models/best_custom_encoder.pt",
+    "hit_at_1": 81.97,
+    "hit_at_3": 92.92,
+    "hit_at_5": 96.14,
+    "mrr": 0.8805,
+    "avg_latency_ms": 1.357,
+    "p95_latency_ms": 1.906,
+    "test_samples": 466,
+    "best_epoch": 15,
+    "train_time_s": 12.64,
+    "params": 255808
+  }
+}

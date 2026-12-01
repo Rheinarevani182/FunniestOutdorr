@@ -61,6 +61,26 @@ def load_catalog() -> List[dict]:
         return json.load(f)
 
 
+HIKER_SLANG_EXPANSION: Dict[str, str] = {
+    "tektok": "tektok day hike pendakian 1 hari ringan tanpa menginap sepatu hydropack trekking pole headlamp",
+    "keril": "carrier keril tas ransel gunung",
+    "sb": "sleeping bag kantung tidur hangat",
+    "summit": "summit attack puncak headlamp jaket trekking pole",
+    "bbq": "grill pan kompor bakar daging piknik",
+}
+
+
+def expand_hiker_query(raw_query: str) -> str:
+    q = (raw_query or "").strip()
+    if not q:
+        return ""
+    tokens = set(tokenize(q))
+    expansions = [exp for key, exp in HIKER_SLANG_EXPANSION.items() if key in tokens]
+    # Remove generic filler word "alat" when specific hiker slang like tektok is present
+    cleaned = re.sub(r"\balat\b", "perlengkapan", q, flags=re.I) if "tektok" in tokens else q
+    return f"{cleaned} {' '.join(expansions)}".strip() if expansions else cleaned
+
+
 def tokenize(text: str) -> List[str]:
     return re.findall(r"[a-z0-9]+", (text or "").lower())
 
@@ -92,7 +112,7 @@ class CatalogEngine:
         }
 
     def search_mock(self, raw_query: str, top_k: int = 10, include_bundles: bool = False) -> Tuple[List[dict], List[str]]:
-        q = (raw_query or "").strip().lower()
+        q = expand_hiker_query(raw_query).lower()
         if not q:
             return [], []
 

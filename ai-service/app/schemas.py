@@ -5,9 +5,13 @@ from pydantic import BaseModel, ConfigDict, Field
 class HealthResponse(BaseModel):
     status: str = "ok"
     service: str = "funniest-outdoor-ai-service"
-    version: str = "1.0.0"
+    version: str = "2.0.0"
     search_mode: str
     recommend_mode: str
+    custom_encoder_loaded: bool = False
+    custom_encoder_name: str = "unloaded"
+    vocab_size: int = 0
+    side_quest_multilingual_enabled: bool = False
     catalog_items_loaded: int
     catalog_bundles_loaded: int
 
@@ -35,7 +39,7 @@ class ScoredProduct(BaseModel):
 
 class SearchResponse(BaseModel):
     ids: List[str] = Field(default_factory=list, description="Daftar ID produk terurut berdasarkan relevansi")
-    mode: str = Field(description="Mode mesin pencari aktif (mock-lexical | semantic)")
+    mode: str = Field(description="Mode mesin pencari aktif (custom-neural-biencoder | keyword-fallback | side-quest-multilingual)")
     suggestions: List[str] = Field(default_factory=list, description="Saran nama produk terdekat jika skor rendah")
     latency_ms: float = Field(default=0.0, description="Waktu inferensi dalam milidetik")
     results: List[ScoredProduct] = Field(default_factory=list, description="Detail skor opsional untuk debugging/evaluasi")

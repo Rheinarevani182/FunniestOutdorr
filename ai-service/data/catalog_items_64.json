@@ -1,0 +1,642 @@
+[
+  {
+    "product_id": "P015",
+    "name": "Tenda 2P (2 Orang)",
+    "category": "Tenda 2 Layer",
+    "product_type": "individual_rental",
+    "rincian": "Tenda dome double layer kapasitas 2 orang, pasak, frame, cover anti air",
+    "catatan": "Double layer anti embun dan hujan badai.",
+    "product_text": "Tenda 2P (2 Orang) | Tenda 2 Layer | Tenda dome double layer kapasitas 2 orang, pasak, frame, cover anti air | Double layer anti embun dan hujan badai. | tenda 2p tenda 2 orang tenda dome double layer berdua tenda couple anti embun hujan tenda kapasitas 2 orang tahan badai",
+    "normalized_text": "tenda 2 orang 2 orang tenda 2 layer tenda dome double layer kapasitas 2 orang pasak frame cover anti air double layer anti embun dan hujan badai tenda 2 orang tenda 2 orang tenda dome double layer berdua tenda couple anti embun hujan tenda kapasitas 2 orang tahan badai"
+  },
+  {
+    "product_id": "P016",
+    "name": "Tenda 3-4P (3-4 Orang)",
+    "category": "Tenda 2 Layer",
+    "product_type": "individual_rental",
+    "rincian": "Tenda dome double layer kapasitas 3-4 orang, pasak, frame, cover anti air",
+    "catatan": "Double layer anti embun dan hujan badai.",
+    "product_text": "Tenda 3-4P (3-4 Orang) | Tenda 2 Layer | Tenda dome double layer kapasitas 3-4 orang, pasak, frame, cover anti air | Double layer anti embun dan hujan badai. | tenda 3-4p tenda 3 orang tenda kapasitas 3 sampai 4 orang tenda dome 3-4p double layer anti hujan tenda grup kecil 3-4 orang",
+    "normalized_text": "tenda 3 4 orang 3 4 orang tenda 2 layer tenda dome double layer kapasitas 3 4 orang pasak frame cover anti air double layer anti embun dan hujan badai tenda 3 4 orang tenda 3 orang tenda kapasitas 3 sampai 4 orang tenda dome 3 4 orang double layer anti hujan tenda grup kecil 3 4 orang"
+  },
+  {
+    "product_id": "P017",
+    "name": "Tenda 4-5P (4-5 Orang)",
+    "category": "Tenda 2 Layer",
+    "product_type": "individual_rental",
+    "rincian": "Tenda dome double layer kapasitas 4-5 orang, pasak, frame, cover anti air",
+    "catatan": "Double layer kapasitas keluarga / kelompok.",
+    "product_text": "Tenda 4-5P (4-5 Orang) | Tenda 2 Layer | Tenda dome double layer kapasitas 4-5 orang, pasak, frame, cover anti air | Double layer kapasitas keluarga / kelompok. | tenda 4-5p tenda 4 orang tenda kapasitas 4-5 orang tahan badai tenda dome keluarga 4p double layer tenda rombongan 4 sampai 5 orang",
+    "normalized_text": "tenda 4 5 orang 4 5 orang tenda 2 layer tenda dome double layer kapasitas 4 5 orang pasak frame cover anti air double layer kapasitas keluarga kelompok tenda 4 5 orang tenda 4 orang tenda kapasitas 4 5 orang tahan badai tenda dome keluarga 4 orang double layer tenda rombongan 4 sampai 5 orang"
+  },
+  {
+    "product_id": "P018",
+    "name": "Tenda 6P (6 Orang)",
+    "category": "Tenda 2 Layer",
+    "product_type": "individual_rental",
+    "rincian": "Tenda dome double layer kapasitas 6 orang, pasak, frame, cover anti air",
+    "catatan": "Double layer kapasitas besar.",
+    "product_text": "Tenda 6P (6 Orang) | Tenda 2 Layer | Tenda dome double layer kapasitas 6 orang, pasak, frame, cover anti air | Double layer kapasitas besar. | tenda 6p tenda 6 orang tenda kapasitas besar 6 orang rombongan tenda dome 6p double layer keluarga tenda besar buat rame rame 6 orang",
+    "normalized_text": "tenda 6 orang 6 orang tenda 2 layer tenda dome double layer kapasitas 6 orang pasak frame cover anti air double layer kapasitas besar tenda 6 orang tenda 6 orang tenda kapasitas besar 6 orang rombongan tenda dome 6 orang double layer keluarga tenda besar buat rame rame 6 orang"
+  },
+  {
+    "product_id": "P019",
+    "name": "Big Adventure Tambora 2P",
+    "category": "Tenda Premium",
+    "product_type": "individual_rental",
+    "rincian": "Inner & outter, frame alloy, footprint, 10 pasak alloy",
+    "catatan": "",
+    "product_text": "Big Adventure Tambora 2P | Tenda Premium | Inner & outter, frame alloy, footprint, 10 pasak alloy | tenda tambora 2p big adventure tambora 2 orang tenda premium tambora frame alloy tenda ultralight tambora 2p footprint tenda 2 orang alloy ringan tambora",
+    "normalized_text": "big adventure tambora 2 orang tenda premium inner outter frame alloy footprint 10 pasak alloy tenda tambora 2 orang big adventure tambora 2 orang tenda premium tambora frame alloy tenda ultralight tambora 2 orang footprint tenda 2 orang alloy ringan tambora"
+  },
+  {
+    "product_id": "P020",
+    "name": "Big Adventure Pangrango 2P",
+    "category": "Tenda Premium",
+    "product_type": "individual_rental",
+    "rincian": "Inner & outter, frame alloy, footprint, 10 pasak alloy",
+    "catatan": "",
+    "product_text": "Big Adventure Pangrango 2P | Tenda Premium | Inner & outter, frame alloy, footprint, 10 pasak alloy | tenda pangrango 2p big adventure pangrango 2 orang tenda premium pangrango frame alloy tenda ultralight pangrango 2p footprint tenda 2 orang alloy ringan pangrango",
+    "normalized_text": "big adventure pangrango 2 orang tenda premium inner outter frame alloy footprint 10 pasak alloy tenda pangrango 2 orang big adventure pangrango 2 orang tenda premium pangrango frame alloy tenda ultralight pangrango 2 orang footprint tenda 2 orang alloy ringan pangrango"
+  },
+  {
+    "product_id": "P021",
+    "name": "Eiger Ecosavior 45L (Varian Putih/Cokelat)",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 45L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Eiger Ecosavior 45L (Varian Putih/Cokelat) | Carrier Premium | Carrier kapasitas 45L, include rain cover | Include Rain Cover. | carrier eiger ecosavior putih eiger ecosavior 45l putih cokelat keril eiger 45 liter putih include raincover tas gunung premium eiger ecosavior cokelat carrier 45l putih eiger",
+    "normalized_text": "eiger ecosavior 45 liter varian putih cokelat carrier premium carrier kapasitas 45 liter include rain cover include rain cover carrier eiger ecosavior putih eiger ecosavior 45 liter putih cokelat carrier eiger 45 liter putih include raincover tas gunung premium eiger ecosavior cokelat carrier 45 liter putih eiger"
+  },
+  {
+    "product_id": "P022",
+    "name": "Eiger Ecosavior 45L (Varian Kuning/Biru)",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 45L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Eiger Ecosavior 45L (Varian Kuning/Biru) | Carrier Premium | Carrier kapasitas 45L, include rain cover | Include Rain Cover. | carrier eiger ecosavior kuning eiger ecosavior 45l kuning biru keril eiger 45 liter kuning include raincover tas gunung premium eiger ecosavior biru carrier 45l kuning eiger",
+    "normalized_text": "eiger ecosavior 45 liter varian kuning biru carrier premium carrier kapasitas 45 liter include rain cover include rain cover carrier eiger ecosavior kuning eiger ecosavior 45 liter kuning biru carrier eiger 45 liter kuning include raincover tas gunung premium eiger ecosavior biru carrier 45 liter kuning eiger"
+  },
+  {
+    "product_id": "P023",
+    "name": "Eiger Phalanger 35L",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 35L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Eiger Phalanger 35L | Carrier Premium | Carrier kapasitas 35L, include rain cover | Include Rain Cover. | carrier eiger phalanger 35l eiger phalanger 35 liter keril eiger kecil 35l include raincover tas gunung semi carrier phalanger 35l carrier ringan eiger 35 liter",
+    "normalized_text": "eiger phalanger 35 liter carrier premium carrier kapasitas 35 liter include rain cover include rain cover carrier eiger phalanger 35 liter eiger phalanger 35 liter carrier eiger kecil 35 liter include raincover tas gunung semi carrier phalanger 35 liter carrier ringan eiger 35 liter"
+  },
+  {
+    "product_id": "P024",
+    "name": "Arei Sindoro 45L",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 45L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Arei Sindoro 45L | Carrier Premium | Carrier kapasitas 45L, include rain cover | Include Rain Cover. | carrier arei sindoro 45l arei sindoro 45 liter keril arei 45l include raincover tas gunung premium arei sindoro carrier 45 liter arei",
+    "normalized_text": "arei sindoro 45 liter carrier premium carrier kapasitas 45 liter include rain cover include rain cover carrier arei sindoro 45 liter arei sindoro 45 liter carrier arei 45 liter include raincover tas gunung premium arei sindoro carrier 45 liter arei"
+  },
+  {
+    "product_id": "P025",
+    "name": "Arei Sentani 55L",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 55L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Arei Sentani 55L | Carrier Premium | Carrier kapasitas 55L, include rain cover | Include Rain Cover. | carrier arei sentani 55l arei sentani 55 liter keril arei 55l besar include raincover tas gunung premium arei sentani carrier 55 liter arei",
+    "normalized_text": "arei sentani 55 liter carrier premium carrier kapasitas 55 liter include rain cover include rain cover carrier arei sentani 55 liter arei sentani 55 liter carrier arei 55 liter besar include raincover tas gunung premium arei sentani carrier 55 liter arei"
+  },
+  {
+    "product_id": "P026",
+    "name": "Monte Sigma 60L (Varian Abu-abu/Hitam)",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 60L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Monte Sigma 60L (Varian Abu-abu/Hitam) | Carrier Premium | Carrier kapasitas 60L, include rain cover | Include Rain Cover. | carrier monte sigma abu hitam monte sigma 60l abu abu hitam keril monte sigma 60 liter abu tas gunung besar 60l monte sigma abu carrier 60l abu hitam include raincover",
+    "normalized_text": "monte sigma 60 liter varian abu abu hitam carrier premium carrier kapasitas 60 liter include rain cover include rain cover carrier monte sigma abu hitam monte sigma 60 liter abu abu hitam carrier monte sigma 60 liter abu tas gunung besar 60 liter monte sigma abu carrier 60 liter abu hitam include raincover"
+  },
+  {
+    "product_id": "P027",
+    "name": "Monte Sigma 60L (Varian Hitam)",
+    "category": "Carrier Premium",
+    "product_type": "individual_rental",
+    "rincian": "Carrier kapasitas 60L, include rain cover",
+    "catatan": "Include Rain Cover.",
+    "product_text": "Monte Sigma 60L (Varian Hitam) | Carrier Premium | Carrier kapasitas 60L, include rain cover | Include Rain Cover. | carrier monte sigma hitam monte sigma 60l varian hitam keril monte sigma 60 liter full hitam tas gunung besar 60l monte sigma hitam carrier 60l hitam include raincover",
+    "normalized_text": "monte sigma 60 liter varian hitam carrier premium carrier kapasitas 60 liter include rain cover include rain cover carrier monte sigma hitam monte sigma 60 liter varian hitam carrier monte sigma 60 liter full hitam tas gunung besar 60 liter monte sigma hitam carrier 60 liter hitam include raincover"
+  },
+  {
+    "product_id": "P028",
+    "name": "Carrier (30L, 45L, 60L)",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Tas ransel carrier gunung kapasitas 30L/45L/60L",
+    "catatan": "Tidak termasuk raincover.",
+    "product_text": "Carrier (30L, 45L, 60L) | Carrier & Daypack | Tas ransel carrier gunung kapasitas 30L/45L/60L | Tidak termasuk raincover. | carrier reguler 30l 45l 60l keril gunung standar murah tas ransel carrier 30 45 60 liter carrier biasa tanpa raincover sewa keril gunung hemat",
+    "normalized_text": "carrier 30 liter 45 liter 60 liter carrier daypack tas ransel carrier gunung kapasitas 30 liter 45 liter 60 liter tidak termasuk raincover carrier reguler 30 liter 45 liter 60 liter carrier gunung standar murah tas ransel carrier 30 45 60 liter carrier biasa tanpa raincover sewa carrier gunung hemat"
+  },
+  {
+    "product_id": "P029",
+    "name": "Daypack",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Tas ransel harian / daypack outdoor",
+    "catatan": "",
+    "product_text": "Daypack | Carrier & Daypack | Tas ransel harian / daypack outdoor | daypack outdoor tas ransel harian daypack hiking tas kecil ringan buat tektok 1 hari ransel daypack pendakian singkat tas punggung harian outdoor",
+    "normalized_text": "daypack carrier daypack tas ransel harian daypack outdoor daypack outdoor tas ransel harian daypack hiking tas kecil ringan buat tektok day hike 1 hari ringan 1 hari ransel daypack pendakian singkat tas punggung harian outdoor"
+  },
+  {
+    "product_id": "P030",
+    "name": "Hydropack",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Tas punggung hydropack / running & hiking",
+    "catatan": "",
+    "product_text": "Hydropack | Carrier & Daypack | Tas punggung hydropack / running & hiking | hydropack running hiking tas hydropack trail running tektok tas punggung minum ringan buat tektok hydropack lari gunung 1 hari tas tektok hydropack",
+    "normalized_text": "hydropack carrier daypack tas punggung hydropack running hiking hydropack running hiking tas hydropack trail running tektok day hike 1 hari ringan tas punggung minum ringan buat tektok day hike 1 hari ringan hydropack lari gunung 1 hari tas tektok day hike 1 hari ringan hydropack"
+  },
+  {
+    "product_id": "P031",
+    "name": "Tas Summit",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Tas summit ringan untuk ke puncak",
+    "catatan": "",
+    "product_text": "Tas Summit | Carrier & Daypack | Tas summit ringan untuk ke puncak | tas summit ringan tas summit attack ke puncak tas lipat kecil buat muncak summit pack ringan gunung tas kecil puncak summit",
+    "normalized_text": "tas summit attack puncak carrier daypack tas summit attack puncak ringan untuk ke puncak tas summit attack puncak ringan tas summit attack puncak attack ke puncak tas lipat kecil buat muncak summit attack puncak pack ringan gunung tas kecil puncak summit attack puncak"
+  },
+  {
+    "product_id": "P032",
+    "name": "Rain Cover",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Cover pelindung hujan untuk tas carrier",
+    "catatan": "",
+    "product_text": "Rain Cover | Carrier & Daypack | Cover pelindung hujan untuk tas carrier | rain cover carrier cover hujan pelindung tas gunung rc pelindung tas carrier anti air mantel tas ransel carrier penutup hujan tas gunung",
+    "normalized_text": "rain cover carrier daypack cover pelindung hujan untuk tas carrier rain cover carrier cover hujan pelindung tas gunung rain cover pelindung tas carrier anti air mantel tas ransel carrier penutup hujan tas gunung"
+  },
+  {
+    "product_id": "P033",
+    "name": "Drybag",
+    "category": "Carrier & Daypack",
+    "product_type": "individual_rental",
+    "rincian": "Tas kantong kedap air / drybag",
+    "catatan": "",
+    "product_text": "Drybag | Carrier & Daypack | Tas kantong kedap air / drybag | drybag kedap air tas kantong waterproof drybag drybag anti basah pelindung barang kantong kedap air outdoor tas anti air drybag",
+    "normalized_text": "drybag carrier daypack tas kantong kedap air drybag drybag kedap air tas kantong waterproof drybag drybag anti basah pelindung barang kantong kedap air outdoor tas anti air drybag"
+  },
+  {
+    "product_id": "P034",
+    "name": "Sleeping Bag",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Sleeping bag hangat untuk tidur di gunung",
+    "catatan": "",
+    "product_text": "Sleeping Bag | Perlengkapan Pribadi | Sleeping bag hangat untuk tidur di gunung | sleeping bag hangat sb kantung tidur gunung sleeping bag polar tidur tenda kantung tidur anti dingin malam gunung sb hangat buat menginap",
+    "normalized_text": "sleeping bag perlengkapan pribadi sleeping bag hangat untuk tidur di gunung sleeping bag hangat sleeping bag kantung tidur gunung sleeping bag polar tidur tenda kantung tidur anti dingin malam gunung sleeping bag hangat buat menginap"
+  },
+  {
+    "product_id": "P035",
+    "name": "Sepatu",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Sepatu trekking / hiking outdoor",
+    "catatan": "",
+    "product_text": "Sepatu | Perlengkapan Pribadi | Sepatu trekking / hiking outdoor | sepatu gunung hiking sepatu trekking outdoor anti slip sepatu mendaki jalur licin tektok sepatu trail hiking gunung sepatu outdoor pendakian",
+    "normalized_text": "sepatu perlengkapan pribadi sepatu trekking hiking outdoor sepatu gunung hiking sepatu trekking outdoor anti slip sepatu mendaki jalur licin tektok day hike 1 hari ringan sepatu trail hiking gunung sepatu outdoor pendakian"
+  },
+  {
+    "product_id": "P036",
+    "name": "Jaket puffer",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Jaket puffer / bulu angsa penahan dingin",
+    "catatan": "",
+    "product_text": "Jaket puffer | Perlengkapan Pribadi | Jaket puffer / bulu angsa penahan dingin | jaket puffer bulu angsa jaket tebal bulu angsa penahan dingin jaket puffer hangat puncak ekstrem jaket gunung tebal anti dingin puffer jacket pendakian",
+    "normalized_text": "jaket puffer perlengkapan pribadi jaket puffer bulu angsa penahan dingin jaket puffer bulu angsa jaket tebal bulu angsa penahan dingin jaket puffer hangat puncak ekstrem jaket gunung tebal anti dingin puffer jacket pendakian"
+  },
+  {
+    "product_id": "P037",
+    "name": "Trekking Pole",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Tongkat mendaki / trekking pole",
+    "catatan": "",
+    "product_text": "Trekking Pole | Perlengkapan Pribadi | Tongkat mendaki / trekking pole | trekking pole tongkat mendaki tp tongkat gunung penopang lutut tongkat bantu jalan nanjak turun tektok trekking pole hiking outdoor tongkat pendakian gunung",
+    "normalized_text": "trekking pole perlengkapan pribadi tongkat mendaki trekking pole trekking pole tongkat mendaki trekking pole tongkat gunung penopang lutut tongkat bantu jalan nanjak turun tektok day hike 1 hari ringan trekking pole hiking outdoor tongkat pendakian gunung"
+  },
+  {
+    "product_id": "P038",
+    "name": "Topi",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Topi rimba / outdoor",
+    "catatan": "",
+    "product_text": "Topi | Perlengkapan Pribadi | Topi rimba / outdoor | topi rimba outdoor topi gunung pelindung panas matahari topi hiking rimba tektok topi lapangan pendakian topi outdoor anti panas",
+    "normalized_text": "topi perlengkapan pribadi topi rimba outdoor topi rimba outdoor topi gunung pelindung panas matahari topi hiking rimba tektok day hike 1 hari ringan topi lapangan pendakian topi outdoor anti panas"
+  },
+  {
+    "product_id": "P039",
+    "name": "Jaket gorpcore",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Jaket gorpcore windproof / waterproof",
+    "catatan": "",
+    "product_text": "Jaket gorpcore | Perlengkapan Pribadi | Jaket gorpcore windproof / waterproof | jaket gorpcore windproof jaket gorpcore waterproof tahan angin hujan jaket mendaki anti angin hujan jaket outdoor windproof gorpcore jaket gunung anti air",
+    "normalized_text": "jaket gorpcore perlengkapan pribadi jaket gorpcore windproof waterproof jaket gorpcore windproof jaket gorpcore waterproof tahan angin hujan jaket mendaki anti angin hujan jaket outdoor windproof gorpcore jaket gunung anti air"
+  },
+  {
+    "product_id": "P040",
+    "name": "Celana",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Celana lapangan / quickdry outdoor",
+    "catatan": "",
+    "product_text": "Celana | Perlengkapan Pribadi | Celana lapangan / quickdry outdoor | celana gunung quickdry celana lapangan trekking cepat kering celana hiking outdoor tektok celana panjang pendakian quickdry celana mendaki cepat kering",
+    "normalized_text": "celana perlengkapan pribadi celana lapangan quickdry outdoor celana gunung quickdry celana lapangan trekking cepat kering celana hiking outdoor tektok day hike 1 hari ringan celana panjang pendakian quickdry celana mendaki cepat kering"
+  },
+  {
+    "product_id": "P041",
+    "name": "Baselayer",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Pakaian baselayer / manset termal",
+    "catatan": "",
+    "product_text": "Baselayer | Perlengkapan Pribadi | Pakaian baselayer / manset termal | baselayer manset termal pakaian baselayer dalaman hangat manset termal gunung anti dingin kaos dalaman baselayer mendaki baselayer hiking",
+    "normalized_text": "baselayer perlengkapan pribadi pakaian baselayer manset termal baselayer manset termal pakaian baselayer dalaman hangat manset termal gunung anti dingin kaos dalaman baselayer mendaki baselayer hiking"
+  },
+  {
+    "product_id": "P042",
+    "name": "Matras",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Matras spons gulung outdoor",
+    "catatan": "",
+    "product_text": "Matras | Perlengkapan Pribadi | Matras spons gulung outdoor | matras spons gulung alas tidur matras tenda anti dingin matras gulung outdoor camping alas tidur gunung biar tidak dingin tanah matras pendakian",
+    "normalized_text": "matras perlengkapan pribadi matras spons gulung outdoor matras spons gulung alas tidur matras tenda anti dingin matras gulung outdoor camping alas tidur gunung biar tidak dingin tanah matras pendakian"
+  },
+  {
+    "product_id": "P043",
+    "name": "Sarung Tangan",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Sarung tangan gunung / polar",
+    "catatan": "",
+    "product_text": "Sarung Tangan | Perlengkapan Pribadi | Sarung tangan gunung / polar | sarung tangan gunung polar sarung tangan hangat anti dingin puncak sarung tangan mendaki polar pelindung tangan dingin gunung sarung tangan hiking",
+    "normalized_text": "sarung tangan perlengkapan pribadi sarung tangan gunung polar sarung tangan gunung polar sarung tangan hangat anti dingin puncak sarung tangan mendaki polar pelindung tangan dingin gunung sarung tangan hiking"
+  },
+  {
+    "product_id": "P044",
+    "name": "Jaket Fit body",
+    "category": "Perlengkapan Pribadi",
+    "product_type": "individual_rental",
+    "rincian": "Jaket fit body outdoor",
+    "catatan": "",
+    "product_text": "Jaket Fit body | Perlengkapan Pribadi | Jaket fit body outdoor | jaket fit body outdoor jaket fit body olahraga lari tektok jaket ringan fit body pendakian cepat jaket tektok fit body jaket olahraga outdoor",
+    "normalized_text": "jaket fit body perlengkapan pribadi jaket fit body outdoor jaket fit body outdoor jaket fit body olahraga lari tektok day hike 1 hari ringan jaket ringan fit body pendakian cepat jaket tektok day hike 1 hari ringan fit body jaket olahraga outdoor"
+  },
+  {
+    "product_id": "P045",
+    "name": "Kompor Besar",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Kompor portabel ukuran besar",
+    "catatan": "",
+    "product_text": "Kompor Besar | Peralatan Masak Camping | Kompor portabel ukuran besar | kompor besar portable kompor gas portable ukuran besar camping kompor bbq masak rombongan kompor koper portable besar kompor masak camp ground besar",
+    "normalized_text": "kompor besar peralatan masak camping kompor portabel ukuran besar kompor besar portable kompor gas portable ukuran besar camping kompor grill pan bakar daging masak rombongan kompor koper portable besar kompor masak camp ground besar"
+  },
+  {
+    "product_id": "P046",
+    "name": "Kompor Kecil",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Kompor mini portabel lipat",
+    "catatan": "",
+    "product_text": "Kompor Kecil | Peralatan Masak Camping | Kompor mini portabel lipat | kompor kecil mini lipat kompor portable mini bunga kotak kompor ringan masak gunung pendakian kompor mini lipat hemat tempat kompor kecil camping",
+    "normalized_text": "kompor kecil peralatan masak camping kompor mini portabel lipat kompor kecil mini lipat kompor portable mini bunga kotak kompor ringan masak gunung pendakian kompor mini lipat hemat tempat kompor kecil camping"
+  },
+  {
+    "product_id": "P047",
+    "name": "Kompor Bulat",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Kompor gas portable model bulat",
+    "catatan": "",
+    "product_text": "Kompor Bulat | Peralatan Masak Camping | Kompor gas portable model bulat | kompor bulat gas portable kompor portable model bulat kompor camping bulat masak outdoor kompor gas bulat outdoor kompor bulat",
+    "normalized_text": "kompor bulat peralatan masak camping kompor gas portable model bulat kompor bulat gas portable kompor portable model bulat kompor camping bulat masak outdoor kompor gas bulat outdoor kompor bulat"
+  },
+  {
+    "product_id": "P048",
+    "name": "Pisau",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Pisau lipat serbaguna outdoor",
+    "catatan": "",
+    "product_text": "Pisau | Peralatan Masak Camping | Pisau lipat serbaguna outdoor | pisau lipat serbaguna pisau outdoor potong sayur daging pisau lipat camping masak pisau gunung serbaguna pisau portable",
+    "normalized_text": "pisau peralatan masak camping pisau lipat serbaguna outdoor pisau lipat serbaguna pisau outdoor potong sayur daging pisau lipat camping masak pisau gunung serbaguna pisau portable"
+  },
+  {
+    "product_id": "P049",
+    "name": "Nesting 1 set",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Nesting / panci masak susun 1 set",
+    "catatan": "",
+    "product_text": "Nesting 1 set | Peralatan Masak Camping | Nesting / panci masak susun 1 set | nesting 1 set panci masak susun cookset gunung nesting panci teko masak air mie peralatan masak panci nesting camping cookset nesting outdoor",
+    "normalized_text": "nesting 1 set peralatan masak camping nesting panci masak susun 1 set nesting 1 set panci masak susun cookset gunung nesting panci teko masak air mie peralatan masak panci nesting camping cookset nesting outdoor"
+  },
+  {
+    "product_id": "P050",
+    "name": "Tempat Telor",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Kotak pelindung telur outdoor",
+    "catatan": "",
+    "product_text": "Tempat Telor | Peralatan Masak Camping | Kotak pelindung telur outdoor | tempat telor outdoor kotak pelindung telur anti pecah wadah bawa telur camping gunung tempat telur isi anti pecah kotak telur outdoor",
+    "normalized_text": "tempat telur telor peralatan masak camping kotak pelindung telur outdoor tempat telur telor outdoor kotak pelindung telur anti pecah wadah bawa telur camping gunung tempat telur isi anti pecah kotak telur outdoor"
+  },
+  {
+    "product_id": "P051",
+    "name": "Grill Pan",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Wajan pemanggang / grill pan barbeque",
+    "catatan": "",
+    "product_text": "Grill Pan | Peralatan Masak Camping | Wajan pemanggang / grill pan barbeque | grill pan wajan pemanggang wajan bakar daging bbq grill grill pan barbeque camp ground panggangan bbq portable outdoor wajan grill bakar",
+    "normalized_text": "grill pan peralatan masak camping wajan pemanggang grill pan barbeque grill pan wajan pemanggang wajan bakar daging grill pan bakar daging grill grill pan barbeque camp ground panggangan grill pan bakar daging portable outdoor wajan grill bakar"
+  },
+  {
+    "product_id": "P052",
+    "name": "Gas",
+    "category": "Alat Masak",
+    "product_type": "individual_rental",
+    "rincian": "Gas kaleng portabel untuk kompor outdoor",
+    "catatan": "Harga sewa gas Rp9.000, biaya refill Rp7.000.",
+    "product_text": "Gas | Peralatan Masak Camping | Gas kaleng portabel untuk kompor outdoor | Harga sewa gas Rp9.000, biaya refill Rp7.000. | gas kaleng portable tabung gas hi cook kompor outdoor gas sewa kompor gunung bahan bakar gas kaleng camping gas portable masak",
+    "normalized_text": "gas peralatan masak camping gas kaleng portabel untuk kompor outdoor harga sewa gas rp9 000 biaya refill rp7 000 gas kaleng portable tabung gas hi cook kompor outdoor gas sewa kompor gunung bahan bakar gas kaleng camping gas portable masak"
+  },
+  {
+    "product_id": "P053",
+    "name": "Senter",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Senter portabel LED",
+    "catatan": "Isi 3 baterai AAA, tidak termasuk baterai.",
+    "product_text": "Senter | Elektronik | Senter portabel LED | Isi 3 baterai AAA, tidak termasuk baterai. | senter led portable senter tangan penerangan malam gunung senter led camping baterai aaa lampu senter tangan outdoor senter gunung",
+    "normalized_text": "senter elektronik senter portabel led isi 3 baterai aaa tidak termasuk baterai senter led portable senter tangan penerangan malam gunung senter led camping baterai aaa lampu senter tangan outdoor senter gunung"
+  },
+  {
+    "product_id": "P054",
+    "name": "Headlamp",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Lampu kepala / headlamp outdoor",
+    "catatan": "Isi 3 baterai AAA, tidak termasuk baterai.",
+    "product_text": "Headlamp | Elektronik | Lampu kepala / headlamp outdoor | Isi 3 baterai AAA, tidak termasuk baterai. | headlamp lampu kepala hl senter kepala summit attack malam lampu kepala led mendaki tektok headlamp outdoor baterai aaa senter kepala gunung",
+    "normalized_text": "headlamp elektronik lampu kepala headlamp outdoor isi 3 baterai aaa tidak termasuk baterai headlamp lampu kepala headlamp senter kepala summit attack puncak attack malam lampu kepala led mendaki tektok day hike 1 hari ringan headlamp outdoor baterai aaa senter kepala gunung"
+  },
+  {
+    "product_id": "P055",
+    "name": "Lampu Sorot",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Lampu sorot penerangan tenda / camp",
+    "catatan": "Pakai listrik.",
+    "product_text": "Lampu Sorot | Elektronik | Lampu sorot penerangan tenda / camp | Pakai listrik. | lampu sorot camp listrik lampu sorot penerangan tenda terang lampu sorot outdoor pakai listrik penerangan camp lampu sorot lampu tembak camp",
+    "normalized_text": "lampu sorot elektronik lampu sorot penerangan tenda camp pakai listrik lampu sorot camp listrik lampu sorot penerangan tenda terang lampu sorot outdoor pakai listrik penerangan camp lampu sorot lampu tembak camp"
+  },
+  {
+    "product_id": "P056",
+    "name": "Lampu Hias",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Lampu tumblr / hias dekorasi camp",
+    "catatan": "Isi 3 baterai AA, tidak termasuk baterai.",
+    "product_text": "Lampu Hias | Elektronik | Lampu tumblr / hias dekorasi camp | Isi 3 baterai AA, tidak termasuk baterai. | lampu hias tumblr camp lampu dekorasi estetik tenda lampu tumblr hias camping baterai aa lampu hias tenda malam lampu estetik camp ground",
+    "normalized_text": "lampu hias elektronik lampu tumblr hias dekorasi camp isi 3 baterai aa tidak termasuk baterai lampu hias tumblr camp lampu dekorasi estetik tenda lampu tumblr hias camping baterai aa lampu hias tenda malam lampu estetik camp ground"
+  },
+  {
+    "product_id": "P057",
+    "name": "Lampu Tenda",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Lampu gantung penerangan dalam tenda",
+    "catatan": "Isi 3 baterai AAA, tidak termasuk baterai.",
+    "product_text": "Lampu Tenda | Elektronik | Lampu gantung penerangan dalam tenda | Isi 3 baterai AAA, tidak termasuk baterai. | lampu tenda gantung lentera penerangan dalam tenda malam lampu gantung camp baterai aaa lampu tenda camping penerangan dalam tenda",
+    "normalized_text": "lampu tenda elektronik lampu gantung penerangan dalam tenda isi 3 baterai aaa tidak termasuk baterai lampu tenda gantung lentera penerangan dalam tenda malam lampu gantung camp baterai aaa lampu tenda camping penerangan dalam tenda"
+  },
+  {
+    "product_id": "P058",
+    "name": "Powerbank",
+    "category": "Elektronik",
+    "product_type": "individual_rental",
+    "rincian": "Powerbank portabel kapasitas 10.000 mAh",
+    "catatan": "Isi full 10.000 mAh.",
+    "product_text": "Powerbank | Elektronik | Powerbank portabel kapasitas 10.000 mAh | Isi full 10.000 mAh. | powerbank 10000 mah pb charger hp gunung full powerbank portable isi penuh mendaki pengisi daya hp powerbank outdoor pb 10000mah camping",
+    "normalized_text": "powerbank elektronik powerbank portabel kapasitas 10 000 mah isi full 10 000 mah powerbank 10000 mah powerbank charger hp gunung full powerbank portable isi penuh mendaki pengisi daya hp powerbank outdoor powerbank 10000mah camping"
+  },
+  {
+    "product_id": "P059",
+    "name": "Kursi Lipat",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Kursi lipat santai outdoor",
+    "catatan": "",
+    "product_text": "Kursi Lipat | Perlengkapan Camp Ground | Kursi lipat santai outdoor | kursi lipat santai kursi camping portable duduk kursi lipat outdoor camp ground kursi santai ngopi gunung kursi lipat piknik",
+    "normalized_text": "kursi lipat perlengkapan camp ground kursi lipat santai outdoor kursi lipat santai kursi camping portable duduk kursi lipat outdoor camp ground kursi santai ngopi gunung kursi lipat piknik"
+  },
+  {
+    "product_id": "P060",
+    "name": "Meja Lipat",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Meja lipat portabel outdoor",
+    "catatan": "",
+    "product_text": "Meja Lipat | Perlengkapan Camp Ground | Meja lipat portabel outdoor | meja lipat portable meja camping makan ngopi outdoor meja lipat santai camp ground meja portable piknik meja lipat outdoor",
+    "normalized_text": "meja lipat perlengkapan camp ground meja lipat portabel outdoor meja lipat portable meja camping makan ngopi outdoor meja lipat santai camp ground meja portable piknik meja lipat outdoor"
+  },
+  {
+    "product_id": "P061",
+    "name": "Hammock",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Tempat tidur gantung / hammock outdoor",
+    "catatan": "",
+    "product_text": "Hammock | Perlengkapan Camp Ground | Tempat tidur gantung / hammock outdoor | hammock tempat tidur gantung ayunan hammock pohon santai outdoor hammock camping santai tempat tidur gantung hammock ayunan gunung hammock",
+    "normalized_text": "hammock perlengkapan camp ground tempat tidur gantung hammock outdoor hammock tempat tidur gantung ayunan hammock pohon santai outdoor hammock camping santai tempat tidur gantung hammock ayunan gunung hammock"
+  },
+  {
+    "product_id": "P062",
+    "name": "Jerigen",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Jerigen air lipat / wadah air camp",
+    "catatan": "",
+    "product_text": "Jerigen | Perlengkapan Camp Ground | Jerigen air lipat / wadah air camp | jerigen air lipat wadah air camp jerigen portable jerigen lipat bawa air masak galon lipat air camping wadah air outdoor",
+    "normalized_text": "jerigen perlengkapan camp ground jerigen air lipat wadah air camp jerigen air lipat wadah air camp jerigen portable jerigen lipat bawa air masak galon lipat air camping wadah air outdoor"
+  },
+  {
+    "product_id": "P063",
+    "name": "Flysheet",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Flysheet pelindung tenda / kanopi peneduh",
+    "catatan": "",
+    "product_text": "Flysheet | Perlengkapan Camp Ground | Flysheet pelindung tenda / kanopi peneduh | flysheet kanopi peneduh flysheet tarp pelindung hujan teras tenda peneduh hujan depan tenda flysheet kanopi shelter camping flysheet outdoor",
+    "normalized_text": "flysheet perlengkapan camp ground flysheet pelindung tenda kanopi peneduh flysheet kanopi peneduh flysheet tarp pelindung hujan teras tenda peneduh hujan depan tenda flysheet kanopi shelter camping flysheet outdoor"
+  },
+  {
+    "product_id": "P064",
+    "name": "Gaiter",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Pelindung kaki / gaiter anti pasir & lumpur",
+    "catatan": "",
+    "product_text": "Gaiter | Perlengkapan Camp Ground | Pelindung kaki / gaiter anti pasir & lumpur | gaiter pelindung kaki gaiter anti pasir lumpur pacet sepatu pelindung kaki jalur pasir semeru gaiter trekking gunung pelindung sepatu anti lumpur",
+    "normalized_text": "gaiter perlengkapan camp ground pelindung kaki gaiter anti pasir lumpur gaiter pelindung kaki gaiter anti pasir lumpur pacet sepatu pelindung kaki jalur pasir semeru gaiter trekking gunung pelindung sepatu anti lumpur"
+  },
+  {
+    "product_id": "P065",
+    "name": "Tripod",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Tripod foto / konten lipat",
+    "catatan": "",
+    "product_text": "Tripod | Perlengkapan Camp Ground | Tripod foto / konten lipat | tripod foto konten lipat tripod kamera hp gunung tripod lipat foto pemandangan penyangga kamera tripod outdoor tripod konten camping",
+    "normalized_text": "tripod perlengkapan camp ground tripod foto konten lipat tripod foto konten lipat tripod kamera hp gunung tripod lipat foto pemandangan penyangga kamera tripod outdoor tripod konten camping"
+  },
+  {
+    "product_id": "P066",
+    "name": "Tikar",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Tikar lipat santai outdoor",
+    "catatan": "",
+    "product_text": "Tikar | Perlengkapan Camp Ground | Tikar lipat santai outdoor | tikar lipat santai alas duduk piknik tikar outdoor tikar camp ground santai bbq tikar lipat camping alas piknik outdoor",
+    "normalized_text": "tikar perlengkapan camp ground tikar lipat santai outdoor tikar lipat santai alas duduk piknik tikar outdoor tikar camp ground santai grill pan bakar daging tikar lipat camping alas piknik outdoor"
+  },
+  {
+    "product_id": "P067",
+    "name": "Terpal",
+    "category": "Alat Tambahan",
+    "product_type": "individual_rental",
+    "rincian": "Terpal alas tenda serbaguna",
+    "catatan": "",
+    "product_text": "Terpal | Perlengkapan Camp Ground | Terpal alas tenda serbaguna | terpal alas tenda terpal footprint serbaguna anti basah alas bawah tenda terpal outdoor terpal pelindung tenda camping terpal serbaguna",
+    "normalized_text": "terpal perlengkapan camp ground terpal alas tenda serbaguna terpal alas tenda terpal footprint serbaguna anti basah alas bawah tenda terpal outdoor terpal pelindung tenda camping terpal serbaguna"
+  },
+  {
+    "product_id": "P068",
+    "name": "Hand warmer",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Penghangat tangan instan outdoor",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Hand warmer | Produk Dijual | Penghangat tangan instan outdoor | Produk dijual (beli putus). | hand warmer penghangat tangan penghangat tangan instan dingin gunung hand warmer tempel hangat penghangat jari tangan mendaki hand warmer outdoor",
+    "normalized_text": "hand warmer produk dijual penghangat tangan instan outdoor produk dijual beli putus hand warmer penghangat tangan penghangat tangan instan dingin gunung hand warmer tempel hangat penghangat jari tangan mendaki hand warmer outdoor"
+  },
+  {
+    "product_id": "P069",
+    "name": "Emergency blanket",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Selimut darurat / emergency thermal blanket",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Emergency blanket | Produk Dijual | Selimut darurat / emergency thermal blanket | Produk dijual (beli putus). | emergency blanket selimut darurat selimut darurat foil hipotermia emergency thermal blanket gunung selimut survival darurat pendakian selimut aluminium foil",
+    "normalized_text": "emergency blanket produk dijual selimut darurat emergency thermal blanket produk dijual beli putus emergency blanket selimut darurat selimut darurat foil hipotermia emergency thermal blanket gunung selimut survival darurat pendakian selimut aluminium foil"
+  },
+  {
+    "product_id": "P070",
+    "name": "Foot warmer",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Penghangat kaki instan outdoor",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Foot warmer | Produk Dijual | Penghangat kaki instan outdoor | Produk dijual (beli putus). | foot warmer penghangat kaki penghangat kaki instan suhu dingin foot warmer sepatu gunung penghangat telapak kaki mendaki foot warmer outdoor",
+    "normalized_text": "foot warmer produk dijual penghangat kaki instan outdoor produk dijual beli putus foot warmer penghangat kaki penghangat kaki instan suhu dingin foot warmer sepatu gunung penghangat telapak kaki mendaki foot warmer outdoor"
+  },
+  {
+    "product_id": "P071",
+    "name": "Body warmer",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Penghangat badan instan outdoor",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Body warmer | Produk Dijual | Penghangat badan instan outdoor | Produk dijual (beli putus). | body warmer penghangat badan penghangat badan instan tempel dingin body warmer punggung gunung koyo penghangat badan mendaki body warmer outdoor",
+    "normalized_text": "body warmer produk dijual penghangat badan instan outdoor produk dijual beli putus body warmer penghangat badan penghangat badan instan tempel dingin body warmer punggung gunung koyo penghangat badan mendaki body warmer outdoor"
+  },
+  {
+    "product_id": "P072",
+    "name": "Kaos kaki",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Kaos kaki tebal hangat outdoor",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Kaos kaki | Produk Dijual | Kaos kaki tebal hangat outdoor | Produk dijual (beli putus). | kaos kaki tebal hangat kaos kaki gunung trekking anti dingin kaos kaki panjang hiking outdoor kaos kaki tektok tebal kaus kaki pendakian",
+    "normalized_text": "kaos kaki produk dijual kaos kaki tebal hangat outdoor produk dijual beli putus kaos kaki tebal hangat kaos kaki gunung trekking anti dingin kaos kaki panjang hiking outdoor kaos kaki tektok day hike 1 hari ringan tebal kaus kaki pendakian"
+  },
+  {
+    "product_id": "P073",
+    "name": "Jas hujan",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Jas hujan ponco / darurat",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Jas hujan | Produk Dijual | Jas hujan ponco / darurat | Produk dijual (beli putus). | jas hujan ponco darurat mantel hujan gunung outdoor jas hujan plastik darurat mendaki ponco hujan trekking jas hujan hiking",
+    "normalized_text": "jas hujan produk dijual jas hujan ponco darurat produk dijual beli putus jas hujan ponco darurat mantel hujan gunung outdoor jas hujan plastik darurat mendaki ponco hujan trekking jas hujan hiking"
+  },
+  {
+    "product_id": "P074",
+    "name": "Kacamata",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Kacamata outdoor / sunglasses stylish",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Kacamata | Produk Dijual | Kacamata outdoor / sunglasses stylish | Produk dijual (beli putus). | kacamata outdoor sunglasses kacamata anti silau matahari gunung sunglasses stylish mendaki tektok kacamata hiking uv kacamata hitam gunung",
+    "normalized_text": "kacamata produk dijual kacamata outdoor sunglasses stylish produk dijual beli putus kacamata outdoor sunglasses kacamata anti silau matahari gunung sunglasses stylish mendaki tektok day hike 1 hari ringan kacamata hiking uv kacamata hitam gunung"
+  },
+  {
+    "product_id": "P075",
+    "name": "Gelas",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Gelas cangkir stainless / outdoor",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Gelas | Produk Dijual | Gelas cangkir stainless / outdoor | Produk dijual (beli putus). | gelas cangkir stainless gelas kopi teh camping outdoor cangkir logam gunung gelas minum camping stainless mug stainless outdoor",
+    "normalized_text": "gelas produk dijual gelas cangkir stainless outdoor produk dijual beli putus gelas cangkir stainless gelas kopi teh camping outdoor cangkir logam gunung gelas minum camping stainless mug stainless outdoor"
+  },
+  {
+    "product_id": "P076",
+    "name": "Bantal Tiup",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Bantal angin lipat / inflatable pillow",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Bantal Tiup | Produk Dijual | Bantal angin lipat / inflatable pillow | Produk dijual (beli putus). | bantal tiup angin lipat inflatable pillow tidur tenda nyaman bantal angin camping ringan bantal lipat tiup gunung bantal outdoor",
+    "normalized_text": "bantal tiup produk dijual bantal angin lipat inflatable pillow produk dijual beli putus bantal tiup angin lipat inflatable pillow tidur tenda nyaman bantal angin camping ringan bantal lipat tiup gunung bantal outdoor"
+  },
+  {
+    "product_id": "P077",
+    "name": "Baterai",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Baterai alkaline ukuran AA / AAA",
+    "catatan": "Produk dijual (beli putus).",
+    "product_text": "Baterai | Produk Dijual | Baterai alkaline ukuran AA / AAA | Produk dijual (beli putus). | baterai alkaline aa aaa baterai isi headlamp senter lampu tenda batre aaa penerangan gunung baterai cadangan headlamp baterai alkaline outdoor",
+    "normalized_text": "baterai produk dijual baterai alkaline ukuran aa aaa produk dijual beli putus baterai alkaline aa aaa baterai isi headlamp senter lampu tenda batre aaa penerangan gunung baterai cadangan headlamp baterai alkaline outdoor"
+  },
+  {
+    "product_id": "P078",
+    "name": "Refill Gas",
+    "category": "Produk Dijual",
+    "product_type": "sold_product",
+    "rincian": "Isi ulang / refill tabung gas kaleng portabel",
+    "catatan": "Refill gas kompor portabel.",
+    "product_text": "Refill Gas | Produk Dijual | Isi ulang / refill tabung gas kaleng portabel | Refill gas kompor portabel. | refill gas kompor portable isi ulang tabung gas kaleng refill gas hi cook camping isi ulang gas kompor gunung refill gas kaleng",
+    "normalized_text": "refill gas produk dijual isi ulang refill tabung gas kaleng portabel refill gas kompor portabel refill gas kompor portable isi ulang tabung gas kaleng refill gas hi cook camping isi ulang gas kompor gunung refill gas kaleng"
+  }
+]

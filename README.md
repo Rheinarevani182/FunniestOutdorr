@@ -47,7 +47,7 @@ Platform web terpadu (*standalone MVP*) untuk membantu operasional penyewaan per
 | **Frontend** | React 19, Vite 6, Lucide React, Custom CSS |
 | **Core Backend** | Node.js (ESM), Express v5, Zod, `bcryptjs`, `jsonwebtoken`, `helmet` |
 | **Database** | PostgreSQL 14+ (`pg`), `pgvector` (opsional/cloud), `pg_trgm` |
-| **AI Service *(Planned/WIP)*** | Python, FastAPI, Embedding Model (IndoBERT / MiniLM / Multilingual E5), Recommender Model |
+| **AI Service** | Python, FastAPI, Custom From-Scratch PyTorch Bi-Encoder (`best_custom_encoder.pt` + `vocab.json`), Recommender Model |
 
 ---
 
@@ -161,10 +161,22 @@ Tambahkan di **GitHub → Settings → Secrets and variables → Actions**:
 
 ---
 
-## Evaluasi Model AI *(Akan Dilengkapi pada Minggu 3–4)*
+## Evaluasi Model AI (Main Quest — 100% From Scratch PyTorch)
 
-* **Sistem Rekomendasi (*Gear Bundling*):** Perbandingan metrik `NDCG@K` & `Recall@K` terhadap *baseline* popularitas *(TBD)*.
-* **Pencarian Semantik (*Semantic Search*):** Perbandingan metrik `Hit@K` & `MRR` terhadap *baseline* pencarian kata kunci *(TBD)*.
+### 1. Pencarian Katalog Semantik (`ai-service/` — Custom PyTorch Bi-Encoder)
+* **Masalah Bisnis & Pengguna:** Membantu calon penyewa (web publik) dan staf kasir (POS) menemukan alat pendakian dari kueri bahasa natural, singkatan (*`sb`, `tp`, `4p`, `keril`, `tektok`*), dan *typo* (*`tnda campng 4p`*, *`septu treking`*) dengan latensi `<500 ms` tanpa model *pretrained* eksternal.
+* **Data & Preprocessing:** Katalog asli Funniest Outdoor (`Katalog Produk & Harga Sewa Perlengkapan Outdoor - Katalog Sewa.csv`, 64 item `P015–P078`), normalisasi bahasa Indonesia + singkatan gunung, tokenisasi *word + char 3-gram*, `models/vocab.json` mandiri (`1,754` token), serta split 80:20 bebas *leakage* (`1,792` latih / `466` uji, 0% irisan kueri).
+
+| Model (From Scratch, InfoNCE Loss) | Arsitektur | Params | Hit@1 | Hit@3 | Hit@5 | MRR | Avg Latency |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Model A (Baseline Neural — Terpilih)** | Custom Embedding + Masked Mean Pool + Dual Projection MLP | 255,808 | **81.97%** | **92.92%** | **96.14%** | **0.8805** | **1.36 ms** |
+| **Model B (Main Candidate)** | Custom Embedding + BiGRU + Attention/Max Pool + Dual Projection MLP | 496,769 | 67.60% | 81.33% | 84.12% | 0.7563 | 7.52 ms |
+
+* **Alasan Pemilihan:** **Model A (`MeanPoolBiEncoder`)** dipilih sebagai `models/best_custom_encoder.pt` karena unggul di seluruh metrik (`+14,37 pp` Hit@1, `+0,1242` MRR), bersifat *permutation-invariant* terhadap urutan kata/subword 3-gram pada kueri singkat pendaki, tidak mudah *overfit* pada dataset domain ringkas, serta **5,5× lebih cepat** (`1.36 ms`). Detail lengkap tersedia di [`ai-service/README.md`](./ai-service/README.md).
+
+### 2. Sistem Rekomendasi (*Gear Bundling* — Tim Data Science)
+* **Dataset Latih Anti-Leakage:** [`synthetic_order_details_v3.csv`](./synthetic_order_details_v3.csv) (4.000 basket, 98,8% unik, *group split* 80/20 dengan 0% *overlap* kombinasi).
+* **Benchmark Awal (`Group-Split Test`, n=800):** Popularitas `HitRate@5 = 44,0%` (`NDCG@5 = 28,1%`) vs Cosine Co-occurrence `HitRate@5 = 46,6%` (`NDCG@5 = 31,8%`). *(Model final Two-Tower / Co-occurrence akan disambungkan penuh pada Minggu 2–3.)*
 
 ---
 

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Funniest Outdoor AI Service",
-    "description": "Decoupled FastAPI service untuk Semantic Search Katalog (GenAI Side Quest), Gear Bundling Recommender Serving (DS Main Quest), dan Gear Safety Advisor (RAG Opsional).",
-    "version": "1.0.0"
+    "description": "Decoupled FastAPI service untuk Pencarian Katalog Semantik berbasis Custom PyTorch Bi-Encoder (100% dilatih dari nol tanpa pretrained model), Gear Bundling Recommender, dan Gear Safety Advisor.",
+    "version": "2.0.0"
   },
   "paths": {
     "/health": {
@@ -30,7 +30,7 @@
     "/search": {
       "post": {
         "tags": [
-          "Semantic Search"
+          "Semantic Search (From-Scratch PyTorch)"
         ],
         "summary": "Search Catalog",
         "operationId": "search_catalog_search_post",
@@ -279,7 +279,7 @@
           "version": {
             "type": "string",
             "title": "Version",
-            "default": "1.0.0"
+            "default": "2.0.0"
           },
           "search_mode": {
             "type": "string",
@@ -288,6 +288,26 @@
           "recommend_mode": {
             "type": "string",
             "title": "Recommend Mode"
+          },
+          "custom_encoder_loaded": {
+            "type": "boolean",
+            "title": "Custom Encoder Loaded",
+            "default": false
+          },
+          "custom_encoder_name": {
+            "type": "string",
+            "title": "Custom Encoder Name",
+            "default": "unloaded"
+          },
+          "vocab_size": {
+            "type": "integer",
+            "title": "Vocab Size",
+            "default": 0
+          },
+          "side_quest_multilingual_enabled": {
+            "type": "boolean",
+            "title": "Side Quest Multilingual Enabled",
+            "default": false
           },
           "catalog_items_loaded": {
             "type": "integer",
@@ -441,7 +461,7 @@
           "mode": {
             "type": "string",
             "title": "Mode",
-            "description": "Mode mesin pencari aktif (mock-lexical | semantic)"
+            "description": "Mode mesin pencari aktif (custom-neural-biencoder | keyword-fallback | side-quest-multilingual)"
           },
           "suggestions": {
             "items": {

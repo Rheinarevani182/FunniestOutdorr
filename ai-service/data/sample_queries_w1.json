@@ -190,5 +190,19 @@
       "P063"
     ],
     "notes": "Flysheet"
+  },
+  {
+    "id": "Q21",
+    "category": "natural_language",
+    "query": "alat alat untuk tektok",
+    "expected_ids": [
+      "P035",
+      "P030",
+      "P029",
+      "P037",
+      "P054",
+      "P044"
+    ],
+    "notes": "Feedback pendaki: tektok tidak membawa alat masak/tempat telor"
   }
 ]
