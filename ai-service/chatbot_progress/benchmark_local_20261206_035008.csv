@@ -1,0 +1,15 @@
+﻿id,question,history,expected_answer,expected_mode,actual_mode,http_status,structural_check,product_ids,server_latency_ms,roundtrip_ms,answer,warning,answer_correct,hallucination,review_notes
+L01,Harga tenda 4-5 orang 2 hari?,[],Tarif 2 hari Rp50.000; harga snapshot.,catalog-direct,catalog-direct,200,PASS,P017,4.86,7.51,"Tarif katalog Tenda 4-5P (4-5 Orang) untuk 2 hari adalah Rp50.000 per unit/paket.
+
+Harga ini merupakan snapshot katalog. Konfirmasi harga aktual dan stok melalui website atau admin.",,,,
+L02,Kalau disewa selama 3 hari berapa harganya?,"[{""role"": ""user"", ""content"": ""Harga tenda 4-5 orang 2 hari?""}, {""role"": ""assistant"", ""content"": ""Tarif katalog Tenda 4-5P untuk 2 hari Rp50.000.""}]",Tarif 3 hari Rp60.000 untuk P017.,catalog-direct,catalog-direct,200,PASS,P017,1.06,3.88,"Tarif katalog Tenda 4-5P (4-5 Orang) untuk 3 hari adalah Rp60.000 per unit/paket.
+
+Harga ini merupakan snapshot katalog. Konfirmasi harga aktual dan stok melalui website atau admin.",,,,
+L03,Apa isi Paket Tektok?,[],"Sepatu, Hydropack, Trekking Pole, Headlamp, Baterai AAA 3 pcs.",catalog-direct,catalog-direct,200,PASS,P001,0.39,3.22,"Isi Paket Tektok: Sepatu 1 pcs, Hydropack 1 pcs, Trekking Pole 1 pcs, Headlamp 1 pcs, Baterai AAA 3 pcs.
+
+Konfirmasi ketersediaan aktual melalui website atau admin.",,,,
+L04,Bagaimana cara reservasi?,[],"Pilih alat/tanggal, login untuk reservasi, DP 50% dan verifikasi.",faq-direct,faq-direct,200,PASS,,0.05,2.3,"Pilih alat dan tanggal, masukkan ke keranjang, lalu tanya lewat WhatsApp tanpa login atau masuk/daftar untuk membuat pesanan. Chat belum menahan stok.
+
+DP 50% dari biaya sewa. Admin memverifikasi DP. Barang baru di-keep setelah pembayaran terverifikasi dan stok tersedia.",,,,
+L05,Berapa DP reservasi?,[],DP 50% setelah verifikasi dan stok tersedia.,faq-direct,faq-direct,200,PASS,,0.03,2.89,DP 50% dari biaya sewa. Admin memverifikasi DP. Barang baru di-keep setelah pembayaran terverifikasi dan stok tersedia.,,,,
+L06,Apa jaminan saat pengambilan?,[],KTP/SIM asli saat pengambilan.,faq-direct,faq-direct,200,PASS,,0.05,3.6,"Datang sesuai jadwal, lunasi sisa sewa, dan serahkan KTP/SIM asli sebagai jaminan saat pengambilan. Jangan mengirim data identitas ke chatbot.",,,,
