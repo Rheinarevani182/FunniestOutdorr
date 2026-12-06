@@ -1,0 +1,9 @@
+[
+ {"id":"FAQ01","keywords":"reservasi booking pesan sewa cara daftar login whatsapp chat","answer":"Pilih alat dan tanggal, masukkan ke keranjang, lalu tanya lewat WhatsApp tanpa login atau masuk/daftar untuk membuat pesanan. Chat belum menahan stok."},
+ {"id":"FAQ02","keywords":"dp uang muka bayar pembayaran keep konfirmasi verifikasi","answer":"DP 50% dari biaya sewa. Admin memverifikasi DP. Barang baru di-keep setelah pembayaran terverifikasi dan stok tersedia."},
+ {"id":"FAQ03","keywords":"ambil pengambilan lunas pelunasan jaminan ktp sim identitas","answer":"Datang sesuai jadwal, lunasi sisa sewa, dan serahkan KTP/SIM asli sebagai jaminan saat pengambilan. Jangan mengirim data identitas ke chatbot."},
+ {"id":"FAQ04","keywords":"kembali pengembalian telat terlambat denda keterlambatan jaminan","answer":"Admin memeriksa alat ketika dikembalikan. Selesaikan biaya keterlambatan di tempat bila ada, lalu ambil kembali KTP/SIM. Nominal denda perlu dikonfirmasi ke admin."},
+ {"id":"FAQ05","keywords":"stok tersedia ketersediaan kosong habis tanggal jadwal","answer":"Ketersediaan alat diperiksa menurut tanggal sewa pada website. Prototipe chatbot tidak terhubung dengan stok real-time dan tidak dapat memastikan ketersediaan."},
+ {"id":"FAQ06","keywords":"funniest outdoor layanan usaha katalog alat gunung camping pendakian","answer":"Funniest Outdoor menyediakan penyewaan perlengkapan pendakian dan camping, katalog alat dan paket sewa."},
+ {"id":"FAQ07","keywords":"harga tarif biaya sewa berapa rupiah hari harga terbaru","answer":"Tarif dalam katalog JSON merupakan snapshot dataset. Harga aktual, diskon dan total tagihan final perlu diperiksa melalui website/admin."}
+]
