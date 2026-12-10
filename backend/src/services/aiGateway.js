@@ -22,6 +22,23 @@ async function callAiService(endpoint, payload) {
   }
 }
 
+const TEKTOK_PREFERRED_IDS = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"];
+const TEKTOK_EXCLUDED_IDS = new Set([
+  "P015", "P016", "P017", "P018", "P019", "P020",
+  "P034", "P042", "P043",
+  "P045", "P046", "P047", "P048", "P049", "P050", "P051", "P052", "P053",
+  "P059", "P060",
+]);
+
+export function isTektokIntent(rawQuery) {
+  const q = String(rawQuery || "").toLowerCase();
+  const hasTektok = ["tektok", "tek-tok", "day hike", "dayhike", "1 hari", "satu hari"].some((k) =>
+    q.includes(k),
+  );
+  const wantsCamp = ["tenda", "camping", "kemah", "menginap", "nginep"].some((k) => q.includes(k));
+  return hasTektok && !wantsCamp;
+}
+
 /**
  * Semantic Search Gateway:
  * 1. Tries FastAPI Semantic Search (embedding + pgvector) within AI_TIMEOUT_MS (default 1000ms).
@@ -33,12 +50,52 @@ export async function searchCatalog(rawQuery) {
     return { ids: [], mode: "keyword-fallback", suggestions: [] };
   }
 
-  const aiResp = await callAiService("/search", { query: q });
+  const tektok = isTektokIntent(q);
+
+  const aiResp = await callAiService("/search", { query: q, top_k: 10 });
   if (aiResp && Array.isArray(aiResp.ids)) {
+    const filteredIds = tektok
+      ? aiResp.ids.filter((id) => !TEKTOK_EXCLUDED_IDS.has(id))
+      : aiResp.ids;
     return {
-      ids: aiResp.ids,
+      ids: filteredIds,
       mode: aiResp.mode || "semantic",
       suggestions: Array.isArray(aiResp.suggestions) ? aiResp.suggestions : [],
+    };
+  }
+
+  // Domain-aware fallback for "tektok" (day-hike 1 hari) so PostgreSQL fallback never returns tents
+  if (tektok) {
+    const { rows } = await query(
+      `SELECT id FROM items
+       WHERE active = TRUE
+         AND id = ANY($1::text[])`,
+      [TEKTOK_PREFERRED_IDS],
+    );
+    if (rows.length > 0) {
+      const existingSet = new Set(rows.map((r) => r.id));
+      const ordered = TEKTOK_PREFERRED_IDS.filter((id) => existingSet.has(id)).slice(0, 5);
+      return {
+        ids: ordered,
+        mode: "keyword-fallback",
+        suggestions: [],
+      };
+    }
+    // Fallback for default seed IDs (non-CSV)
+    const { rows: seedRows } = await query(
+      `SELECT id FROM items
+       WHERE active = TRUE
+         AND category <> 'Tenda'
+         AND (
+           LOWER(name || ' ' || tags) ~ '(hydropack|daypack|trekking pole|headlamp|sepatu|jaket|carrier)'
+         )
+       ORDER BY price ASC
+       LIMIT 5`,
+    );
+    return {
+      ids: seedRows.map((r) => r.id),
+      mode: "keyword-fallback",
+      suggestions: [],
     };
   }
 

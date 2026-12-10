@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { computePeakAllocated, parseDateRange } from "../src/services/availability.js";
 import { calculateDays, normalizeLines, resolveTierFactor } from "../src/services/pricing.js";
 import { computeLateMetrics, computePaymentStatus } from "../src/services/bookings.js";
+import { isTektokIntent } from "../src/services/aiGateway.js";
 
 test("computePeakAllocated: non-overlapping future booking returns 0 allocated", () => {
   const existing = [
@@ -86,4 +87,12 @@ test("payment status & late fee computation", () => {
   assert.equal(late.late_days, 2);
   assert.equal(late.late_rate, 61000);
   assert.equal(late.late_fee, 122000);
+});
+
+test("isTektokIntent detects day-hike queries and excludes explicit tent/camping queries", () => {
+  assert.equal(isTektokIntent("tektok"), true);
+  assert.equal(isTektokIntent("rekomendasi tektok"), true);
+  assert.equal(isTektokIntent("perlengkapan day hike 1 hari"), true);
+  assert.equal(isTektokIntent("tenda 4p buat camping"), false);
+  assert.equal(isTektokIntent("tektok tapi butuh tenda"), false);
 });
