@@ -6,6 +6,7 @@ export class AiHandler {
     this.postSearchHandler = this.postSearchHandler.bind(this);
     this.postRecommendHandler = this.postRecommendHandler.bind(this);
     this.postAdviseHandler = this.postAdviseHandler.bind(this);
+    this.postChatHandler = this.postChatHandler.bind(this);
     this.getHistoryHandler = this.getHistoryHandler.bind(this);
   }
 
@@ -28,6 +29,12 @@ export class AiHandler {
   async postAdviseHandler(req, res) {
     const payload = this._validator.validateAdvisePayload(req.body);
     const result = await this._service.adviseGear(payload, req.user?.id || null);
+    res.json(result);
+  }
+
+  async postChatHandler(req, res) {
+    const payload = this._validator.validateChatPayload(req.body);
+    const result = await this._service.chatWithAssistant(payload, req.user?.id || null);
     res.json(result);
   }
 

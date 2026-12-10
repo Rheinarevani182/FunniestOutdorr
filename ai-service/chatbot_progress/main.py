@@ -27,34 +27,47 @@ class ChatRequest(BaseModel):
 
 def generate(context, message, history):
     key=os.getenv('GEMINI_API_KEY') or os.getenv('GOOGLE_API_KEY')
-    model=os.getenv('GEMINI_MODEL','gemini-3.8-flash').removeprefix('models/')
+    primary=os.getenv('GEMINI_MODEL','gemini-3.8-flash').removeprefix('models/')
     if not key: raise HTTPException(503,'GEMINI_API_KEY belum tersedia di ai-service/.env')
-    if not re.fullmatch(r'[A-Za-z0-9._-]+',model): raise HTTPException(503,'Nama model tidak valid')
-    payload={'systemInstruction':{'parts':[{'text':SYSTEM_PROMPT+' Jawab maksimal sekitar 120 kata, tanpa Markdown, kecuali pengguna meminta detail.'}]},'contents':[{'role':'user','parts':[{'text':json.dumps({'context':context,'history':history,'question':message},ensure_ascii=False)}]}],'generationConfig':{'temperature':0.2,'maxOutputTokens':2048}}
-    if model.startswith('gemini-3.'):
-        payload['generationConfig']['thinkingConfig']={'thinkingLevel':'LOW'}
-    try:
-        with httpx.Client(timeout=60) as client:
-            response=client.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',headers={'x-goog-api-key':key},json=payload)
-        if response.status_code!=200:
-            code=response.status_code
-            raise HTTPException(503,f'Gemini HTTP {code}. Periksa API key, model, kuota, atau akses akun.')
-        data=response.json()
-        candidates=data.get('candidates') or []
-        candidate=candidates[0] if candidates else {}
-        reason=candidate.get('finishReason') or data.get('promptFeedback',{}).get('blockReason') or 'UNKNOWN'
-        parts=candidate.get('content',{}).get('parts',[])
-        answer='\n'.join(p['text'] for p in parts if 'text' in p and not p.get('thought')).strip()
-        if not answer or reason=='MAX_TOKENS':
-            raise HTTPException(503,f'Respons Gemini kosong atau terpotong (finishReason: {reason}).')
-        return answer,model
-    except HTTPException: raise
-    except httpx.TimeoutException:
-        raise HTTPException(503,'Gemini timeout setelah 60 detik.')
-    except httpx.HTTPError:
-        raise HTTPException(503,'Koneksi ke Gemini gagal.')
-    except (ValueError,KeyError,IndexError,TypeError):
-        raise HTTPException(503,'Format respons Gemini tidak valid.')
+    if not re.fullmatch(r'[A-Za-z0-9._-]+',primary): raise HTTPException(503,'Nama model tidak valid')
+    fallbacks=[m for m in ('gemini-3.7-flash','gemini-3.5-flash','gemini-2.5-flash') if m!=primary]
+    candidates_models=[primary]+fallbacks
+    last_error=None
+    for model in candidates_models:
+        payload={'systemInstruction':{'parts':[{'text':SYSTEM_PROMPT+' Jawab maksimal sekitar 120 kata, tanpa Markdown, kecuali pengguna meminta detail.'}]},'contents':[{'role':'user','parts':[{'text':json.dumps({'context':context,'history':history,'question':message},ensure_ascii=False)}]}],'generationConfig':{'temperature':0.2,'maxOutputTokens':2048}}
+        if model.startswith('gemini-3.'):
+            payload['generationConfig']['thinkingConfig']={'thinkingLevel':'LOW'}
+        try:
+            with httpx.Client(timeout=25) as client:
+                response=client.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',headers={'x-goog-api-key':key},json=payload)
+            if response.status_code!=200:
+                code=response.status_code
+                detail=''
+                try: detail=response.json().get('error',{}).get('message','')
+                except Exception: pass
+                print(f'[chatbot] Gemini HTTP {code} ({model}): {detail}',flush=True)
+                last_error=HTTPException(503,f'Gemini HTTP {code}. {detail or "Periksa API key, model, kuota, atau akses akun."}')
+                if code in (429,503):
+                    continue
+                raise last_error
+            data=response.json()
+            candidates=data.get('candidates') or []
+            candidate=candidates[0] if candidates else {}
+            reason=candidate.get('finishReason') or data.get('promptFeedback',{}).get('blockReason') or 'UNKNOWN'
+            parts=candidate.get('content',{}).get('parts',[])
+            answer='\n'.join(p['text'] for p in parts if 'text' in p and not p.get('thought')).strip()
+            if not answer or reason=='MAX_TOKENS':
+                raise HTTPException(503,f'Respons Gemini kosong atau terpotong (finishReason: {reason}).')
+            return answer,model
+        except HTTPException: raise
+        except httpx.TimeoutException:
+            last_error=HTTPException(503,'Gemini timeout setelah 25 detik.')
+            continue
+        except httpx.HTTPError:
+            raise HTTPException(503,'Koneksi ke Gemini gagal.')
+        except (ValueError,KeyError,IndexError,TypeError):
+            raise HTTPException(503,'Format respons Gemini tidak valid.')
+    raise last_error or HTTPException(503,'Semua model Gemini sedang tidak tersedia.')
 
 @app.get('/',response_class=HTMLResponse)
 def home(): return (HERE/'index.html').read_text(encoding='utf-8')

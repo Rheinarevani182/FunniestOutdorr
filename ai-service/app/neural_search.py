@@ -12,9 +12,10 @@ MODEL_PATH = ROOT / "models" / "best_custom_encoder.pt"
 VOCAB_PATH = ROOT / "models" / "vocab.json"
 CATALOG_64_PATH = ROOT / "data" / "catalog_items_64.json"
 
-# Domain-aware guardrails for single-day hike ("tektok") queries:
+# Domain-aware guardrails for single-day hike ("tektok") & beginner ("pemula") queries:
 # Tektok = day hike 1 hari tanpa menginap -> tenda, sleeping bag, matras, alat masak/grill tidak relevan.
 TEKTOK_CORE_IDS: List[str] = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"]
+PEMULA_CORE_IDS: List[str] = ["P015", "P028", "P034", "P042", "P054", "P035", "P037"]
 NON_TEKTOK_IDS = {
     "P015", "P016", "P017", "P018", "P019", "P020",  # Semua tenda
     "P034", "P042", "P043",                          # Sleeping bag & matras
@@ -28,6 +29,11 @@ def _is_tektok_intent(raw_query: str) -> bool:
     has_tektok = any(k in q for k in ("tektok", "tek-tok", "day hike", "dayhike", "1 hari", "satu hari"))
     wants_camp = any(k in q for k in ("tenda", "camping", "kemah", "menginap", "nginep"))
     return has_tektok and not wants_camp
+
+
+def _is_pemula_intent(raw_query: str) -> bool:
+    q = (raw_query or "").lower()
+    return any(k in q for k in ("pemula", "beginner", "pertama kali", "baru pertama", "pendaki baru", "newbie"))
 
 
 class CustomNeuralSearchEngine:
@@ -105,6 +111,7 @@ class CustomNeuralSearchEngine:
         sims = (q_emb @ self.catalog_embeddings.T).squeeze(0)  # [64]
         all_scores = sims.tolist()
         is_tektok = _is_tektok_intent(q)
+        is_pemula = _is_pemula_intent(q) and not is_tektok
 
         scored_items = []
         for idx, score_val in enumerate(all_scores):
@@ -131,17 +138,18 @@ class CustomNeuralSearchEngine:
                 )
                 seen_ids.add(item["product_id"])
 
-        # Untuk intent multi-item "tektok", pastikan 5 perlengkapan esensial tektok tetap muncul
-        # berdasarkan urutan skor neuralnya (tidak terpotong jadi hanya 1-2 item).
-        if is_tektok and len(results) < min(5, top_k):
+        # Untuk intent multi-item "tektok" atau "pemula", pastikan minimal 5 perlengkapan esensial muncul
+        # berdasarkan urutan skor neuralnya (tidak terpotong atau kosong).
+        intent_core_ids = TEKTOK_CORE_IDS if is_tektok else (PEMULA_CORE_IDS if is_pemula else None)
+        if intent_core_ids and len(results) < min(5, top_k):
             score_by_pid = {item["product_id"]: (sc, item) for sc, item in scored_items}
-            tektok_candidates = [
+            intent_candidates = [
                 score_by_pid[pid]
-                for pid in TEKTOK_CORE_IDS
+                for pid in intent_core_ids
                 if pid in score_by_pid and pid not in seen_ids
             ]
-            tektok_candidates.sort(key=lambda x: x[0], reverse=True)
-            for sc, item in tektok_candidates:
+            intent_candidates.sort(key=lambda x: x[0], reverse=True)
+            for sc, item in intent_candidates:
                 if len(results) >= min(5, top_k):
                     break
                 results.append(

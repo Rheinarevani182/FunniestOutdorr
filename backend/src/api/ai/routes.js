@@ -6,6 +6,7 @@ export default function routes(handler) {
   router.post("/search", handler.postSearchHandler);
   router.post("/recommend", handler.postRecommendHandler);
   router.post("/advise", handler.postAdviseHandler);
+  router.post("/chat", handler.postChatHandler);
   router.get("/ai/history", requireStaff, handler.getHistoryHandler);
   return router;
 }

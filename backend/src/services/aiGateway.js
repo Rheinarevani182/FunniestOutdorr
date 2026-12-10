@@ -1,11 +1,11 @@
 import { env } from "../config/env.js";
 import { query } from "../config/db.js";
 
-async function callAiService(endpoint, payload) {
+async function callAiService(endpoint, payload, timeoutMs = env.AI_TIMEOUT_MS) {
   if (!env.AI_SERVICE_URL) return null;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), env.AI_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${env.AI_SERVICE_URL}${endpoint}`, {
       method: "POST",
@@ -55,6 +55,7 @@ export async function checkAiHealth() {
 }
 
 const TEKTOK_PREFERRED_IDS = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"];
+const PEMULA_PREFERRED_IDS = ["P015", "P028", "P034", "P042", "P054", "P035", "P037"];
 const TEKTOK_EXCLUDED_IDS = new Set([
   "P015", "P016", "P017", "P018", "P019", "P020",
   "P034", "P042", "P043",
@@ -71,6 +72,13 @@ export function isTektokIntent(rawQuery) {
   return hasTektok && !wantsCamp;
 }
 
+export function isPemulaIntent(rawQuery) {
+  const q = String(rawQuery || "").toLowerCase();
+  return ["pemula", "beginner", "pertama kali", "baru pertama", "pendaki baru", "newbie"].some((k) =>
+    q.includes(k),
+  );
+}
+
 /**
  * Semantic Search Gateway:
  * 1. Tries FastAPI Semantic Search (embedding + pgvector) within AI_TIMEOUT_MS (default 1000ms).
@@ -83,6 +91,7 @@ export async function searchCatalog(rawQuery) {
   }
 
   const tektok = isTektokIntent(q);
+  const pemula = isPemulaIntent(q) && !tektok;
 
   const aiResp = await callAiService("/search", { query: q, top_k: 20 });
   if (aiResp && Array.isArray(aiResp.ids)) {
@@ -151,6 +160,24 @@ export async function searchCatalog(rawQuery) {
       mode: "keyword-fallback",
       suggestions: [],
     };
+  }
+
+  // Domain-aware fallback for "pemula" (pendaki pemula)
+  if (pemula) {
+    const { rows } = await query(
+      `SELECT id FROM items
+       WHERE active = TRUE
+         AND id = ANY($1::text[])`,
+      [PEMULA_PREFERRED_IDS],
+    );
+    if (rows.length > 0) {
+      const existingSet = new Set(rows.map((r) => r.id));
+      return {
+        ids: PEMULA_PREFERRED_IDS.filter((id) => existingSet.has(id)).slice(0, 6),
+        mode: "keyword-fallback",
+        suggestions: [],
+      };
+    }
   }
 
   // Fallback 1: PostgreSQL pg_trgm (typo-tolerant) + ILIKE
@@ -368,5 +395,57 @@ export async function adviseGear(mountain = "Gunung Penanggungan", cartItemIds =
       "Periksa ulang kelengkapan pasak, frame tenda, dan baterai headlamp sebelum berangkat.",
     ],
     note: "Penilaian menggunakan mode fallback lokal karena layanan AI sedang tidak terjangkau.",
+  };
+}
+
+/**
+ * Hybrid RAG Chatbot Gateway (Gemini 3.8 Flash + Semantic Retrieval):
+ * 1. Calls FastAPI POST /chat with 25s timeout (LLM generation).
+ * 2. Gracefully degrades to local PostgreSQL catalog search summary if AI Service is offline.
+ */
+export async function chatWithAssistant(message, history = []) {
+  const cleanMsg = String(message || "").trim();
+  if (!cleanMsg) {
+    return {
+      answer: "Halo! Tanyakan kebutuhan perlengkapan pendakian, harga sewa, atau cara reservasi di Funniest Outdoor.",
+      model: null,
+      mode: "chat-fallback",
+      warning: null,
+      retrieved_product_ids: [],
+    };
+  }
+
+  const aiResp = await callAiService("/chat", { message: cleanMsg, history }, 25000);
+  if (aiResp && typeof aiResp.answer === "string") {
+    return aiResp;
+  }
+
+  // Fallback: cari kandidat produk relevan dari PostgreSQL
+  const searchRes = await searchCatalog(cleanMsg);
+  const topIds = (searchRes.ids || []).slice(0, 4);
+  if (topIds.length > 0) {
+    const { rows } = await query(
+      "SELECT id, name, price FROM items WHERE id = ANY($1::text[]) AND active = TRUE",
+      [topIds],
+    );
+    const listText = rows
+      .map((r) => `- ${r.name} (Rp${Number(r.price).toLocaleString("id-ID")}/hari)`)
+      .join("\n");
+    return {
+      answer: `Layanan AI Chatbot sedang offline. Berikut perlengkapan relevan di katalog kami:\n${listText}\n\nSilakan pilih di halaman Katalog atau hubungi admin via WhatsApp untuk info stok & DP 50%.`,
+      model: null,
+      mode: "chat-fallback",
+      warning: "AI Service tidak terjangkau — menampilkan fallback katalog lokal.",
+      retrieved_product_ids: rows.map((r) => r.id),
+    };
+  }
+
+  return {
+    answer:
+      "Maaf, layanan AI Chatbot sedang tidak tersedia saat ini. Anda tetap bisa mencari alat di menu Katalog atau langsung klik Tanya Admin via WhatsApp.",
+    model: null,
+    mode: "chat-fallback",
+    warning: "AI Service tidak terjangkau.",
+    retrieved_product_ids: [],
   };
 }

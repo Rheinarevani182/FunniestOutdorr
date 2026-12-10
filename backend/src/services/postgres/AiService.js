@@ -1,5 +1,5 @@
 import { query } from "../../config/db.js";
-import { adviseGear, recommendGear, searchCatalog } from "../aiGateway.js";
+import { adviseGear, chatWithAssistant, recommendGear, searchCatalog } from "../aiGateway.js";
 
 export class AiService {
   async _logInference({ userId, feature, inputPayload, outputPayload, mode, latencyMs }) {
@@ -83,11 +83,32 @@ export class AiService {
     return result;
   }
 
+  async chatWithAssistant({ message, history = [] }, userId = null) {
+    const start = performance.now();
+    const result = await chatWithAssistant(message, history);
+    const latencyMs = performance.now() - start;
+
+    await this._logInference({
+      userId,
+      feature: "chat",
+      inputPayload: { message, history_len: history.length },
+      outputPayload: {
+        mode: result.mode,
+        model: result.model || null,
+        retrieved_product_ids: result.retrieved_product_ids || [],
+      },
+      mode: result.mode || "rag-gemini",
+      latencyMs,
+    });
+
+    return result;
+  }
+
   async getInferenceHistory({ feature = null, limit = 30 } = {}) {
     const safeLimit = Math.min(100, Math.max(1, Number(limit) || 30));
     const params = [];
     let where = "";
-    if (feature && ["search", "recommend", "advise"].includes(feature)) {
+    if (feature && ["search", "recommend", "advise", "chat"].includes(feature)) {
       params.push(feature);
       where = `WHERE feature = $1`;
     }

@@ -15,3 +15,16 @@ export const AdvisePayloadSchema = Joi.object({
   duration_days: Joi.number().integer().min(1).max(14).default(1),
 });
 
+export const ChatPayloadSchema = Joi.object({
+  message: Joi.string().trim().min(1).max(1000).required(),
+  history: Joi.array()
+    .items(
+      Joi.object({
+        role: Joi.string().valid("user", "assistant").required(),
+        content: Joi.string().min(1).max(2000).required(),
+      }),
+    )
+    .max(8)
+    .default([]),
+});
+

@@ -1,7 +1,13 @@
 import os
+import sys
 import time
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from app.catalog import CatalogEngine
 from app.neural_search import CustomNeuralSearchEngine
@@ -16,6 +22,7 @@ from app.schemas import (
     SearchResponse,
 )
 from app.side_quest_multilingual import OptionalMultilingualSideQuest, is_side_quest_enabled
+from chatbot_progress.main import ChatRequest as RagChatRequest, chat as rag_chat_handler
 
 RECOMMEND_MODE = os.getenv("AI_RECOMMEND_MODE", "mock-complementary")
 SIMILARITY_THRESHOLD = float(os.getenv("AI_SIMILARITY_THRESHOLD", "0.35"))
@@ -50,6 +57,15 @@ neural_engine = CustomNeuralSearchEngine(similarity_threshold=SIMILARITY_THRESHO
 
 # 3. Isolated optional Side Quest (disabled by default: ENABLE_SIDE_QUEST_MULTILINGUAL=false)
 side_quest_engine = OptionalMultilingualSideQuest(catalog_items=engine.items_only)
+
+# 4. Load Data Science Hybrid Two-Tower + PMI Gear Bundling Recommender (recommender/artifacts/)
+try:
+    from recommender.api import RecommenderService as _DSRecommenderService
+    ds_recommender = _DSRecommenderService()
+    RECOMMEND_MODE = "hybrid-two-tower-fe-pmi-v1"
+except Exception as _rec_err:
+    print(f"[ai-service] DS Recommender tidak dimuat (fallback ke mock): {_rec_err}", flush=True)
+    ds_recommender = None
 
 
 @app.get("/", tags=["System"])
@@ -135,6 +151,28 @@ def search_catalog(payload: SearchRequest) -> SearchResponse:
 @app.post("/recommend", response_model=RecommendResponse, tags=["Gear Recommender"])
 def recommend_gear(payload: RecommendRequest) -> RecommendResponse:
     t0 = time.perf_counter()
+    if ds_recommender is not None:
+        ds_resp = ds_recommender.recommend(
+            cart_items=payload.item_ids,
+            top_k=payload.top_k,
+            available_product_ids=[it["product_id"] for it in engine.items_only],
+        )
+        results = [
+            ScoredProduct(
+                product_id=r.product_id,
+                name=r.product_name,
+                category=r.category,
+                score=r.score,
+            )
+            for r in ds_resp.recommendations
+        ]
+        return RecommendResponse(
+            ids=[r.product_id for r in results],
+            mode="hybrid-two-tower-fallback" if ds_resp.fallback_used else ds_resp.model_version,
+            latency_ms=ds_resp.latency_ms,
+            results=results,
+        )
+
     matches = engine.recommend_mock(item_ids=payload.item_ids, top_k=payload.top_k)
     latency_ms = round((time.perf_counter() - t0) * 1000, 2)
     return RecommendResponse(
@@ -153,3 +191,8 @@ def advise_gear(payload: AdviseRequest) -> AdviseResponse:
         duration_days=payload.duration_days,
     )
     return AdviseResponse(**data)
+
+
+@app.post("/chat", tags=["Hybrid RAG Chatbot (Gemini)"])
+def chat_rag(payload: RagChatRequest):
+    return rag_chat_handler(payload)

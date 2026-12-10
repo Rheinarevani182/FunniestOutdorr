@@ -7,13 +7,17 @@ Models included:
 4. HybridRecommender (Weighted fusion of Two-Tower FE + Co-occurrence PMI + Anti-Substitution)
 """
 
-from typing import Dict, List, Optional, Tuple
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 import numpy as np
 import torch
 import torch.nn as nn
 
-from .data import BasketRecord, FeatureEncoder
 from .rules import filter_recommendations
+
+if TYPE_CHECKING:
+    from .data import BasketRecord, FeatureEncoder
 
 
 class PopularityBaseline:
