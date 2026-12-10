@@ -54,7 +54,7 @@ export function Shell({ children }) {
           </div>
         </div>
       </header>
-      <main>{children}</main>
+      <main key={path} className="page-transition">{children}</main>
       <footer>
         <div className="container footer-grid">
           <div>

@@ -8,6 +8,7 @@ export * from "./LiveStatus";
 export * from "./Loading";
 export * from "./Modal";
 export * from "./Notice";
+export * from "./Pagination";
 export * from "./Panel";
 export * from "./Title";
 export * from "./Toast";

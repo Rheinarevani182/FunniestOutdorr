@@ -2864,3 +2864,296 @@ td strong {
 
 /* Compact rental rows preserve large touch targets without oversized cards. */
 .rental-list{border:1px solid #dce0d4;border-radius:16px;background:#fffefb;overflow:hidden}.rental-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.55fr) auto;align-items:center;gap:22px;padding:17px 20px}.rental-row+.rental-row{border-top:1px solid #e5e7de}.rental-main{min-width:0}.rental-main>strong,.rental-main>a{font-size:16px}.rental-items{font-size:14px;line-height:1.5;margin:6px 0}.rental-main small,.rental-state small{font-size:14px;color:#657365}.rental-state{display:flex;align-items:flex-start;flex-direction:column;gap:7px}.rental-state strong{font-size:14px}.rental-detail{min-height:44px;padding:10px 16px;white-space:nowrap}.rental-status-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}.rental-status-tabs button{font:inherit;font-size:14px;padding:11px 16px;background:#fffefb;border:1px solid #c8d0bf;border-radius:22px;cursor:pointer}.rental-status-tabs button.active{color:white;background:#153e35;border-color:#153e35}.live-status{font-size:14px;margin:12px 0 18px}.payment-ok{color:#286242}@media(max-width:760px){.rental-row{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:15px}.rental-main{grid-column:1/-1}.rental-state{min-width:0}.rental-detail{white-space:normal;text-align:center}.rental-items{margin:5px 0}.rental-status-tabs button{padding:10px 12px}}
+
+/* Interactive hover, click, and AI result transition animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.smart-search {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.smart-search:hover,
+.smart-search:focus-within {
+  border-color: #153e3566;
+  box-shadow: 0 8px 22px #153e3514;
+}
+
+.smart-search > span {
+  transition: background-color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+.smart-search > span:hover {
+  background: #cdd9b8;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 3px 10px #153e3518;
+}
+.smart-search > span:active {
+  transform: scale(0.96);
+}
+.smart-search > span svg {
+  transition: transform 0.25s ease;
+}
+.smart-search > span:hover svg {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.smart-search .icon-btn {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background-color 0.18s ease;
+  border-radius: 50%;
+}
+.smart-search .icon-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  background: #dce4cd66;
+}
+.smart-search .icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.categories button {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.categories button:hover {
+  transform: translateY(-2px);
+  border-color: var(--forest, #153e35);
+  box-shadow: 0 4px 12px #153e3514;
+}
+.categories button:active {
+  transform: scale(0.96);
+}
+
+.search-mode {
+  animation: fadeSlideUp 0.24s ease-out;
+}
+.search-mode button {
+  background: #fffefb;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.search-mode button:hover {
+  background: #153e35;
+  color: #fffefb;
+  border-color: #153e35;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #153e3522;
+}
+.search-mode button:active {
+  transform: scale(0.95);
+}
+
+.product-grid > * {
+  animation: fadeSlideUp 0.28s ease-out both;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.product-grid > *:hover {
+  transform: translateY(-3px);
+}
+.product-grid > *:active {
+  transform: scale(0.985);
+}
+
+.btn {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px #153e3520;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-search,
+  .smart-search > span,
+  .smart-search .icon-btn,
+  .categories button,
+  .search-mode,
+  .search-mode button,
+  .product-grid > *,
+  .btn,
+  .page-transition,
+  .nav-inner nav a,
+  .nav-inner nav a:after,
+  .cart-link,
+  .mobile-toggle,
+  .bottom-nav a {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Navigation button & page transition animations */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-inner nav a {
+  transition: color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+.nav-inner nav a:after {
+  content: "";
+  height: 3px;
+  width: 100%;
+  background: currentColor;
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-inner nav a:hover {
+  transform: translateY(-1px);
+  color: #edb66f;
+}
+.nav-inner nav a:hover:after,
+.nav-inner nav a.active:after {
+  transform: scaleX(1);
+}
+.nav-inner nav a:active {
+  transform: scale(0.95);
+}
+
+.nav-inner nav.open {
+  animation: navDropIn 0.2s ease-out;
+}
+
+.cart-link,
+.mobile-toggle {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, color 0.18s ease;
+}
+.cart-link:hover,
+.mobile-toggle:hover {
+  transform: translateY(-2px) scale(1.06);
+  color: #edb66f;
+}
+.cart-link:active,
+.mobile-toggle:active {
+  transform: scale(0.92);
+}
+
+.bottom-nav a {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+.bottom-nav a:hover {
+  transform: translateY(-2px);
+}
+.bottom-nav a:active {
+  transform: scale(0.92);
+}
+
+/* Align package cards so divider, price, and CTA button sit on the same baseline */
+.package-card {
+  display: flex;
+  flex-direction: column;
+}
+.package-card .product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.package-card .package-items {
+  margin-bottom: 14px;
+}
+.package-card .package-footer {
+  margin-top: auto;
+}
+.package-card .package-footer hr {
+  margin: 0 0 18px;
+}
+.package-card .package-footer .price {
+  margin: 0 0 18px;
+}
+
+/* Pagination controls matching forest/paper theme */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 34px 0 10px;
+}
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pagination button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #c8d0bf;
+  background: var(--paper, #fffefb);
+  color: var(--ink, #17271c);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pagination button:hover:not(:disabled):not(.active) {
+  transform: translateY(-2px);
+  border-color: var(--forest, #153e35);
+  box-shadow: 0 4px 12px #153e3514;
+}
+.pagination button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.pagination button.active {
+  background: var(--forest, #153e35);
+  color: var(--cream, #f6f4ec);
+  border-color: var(--forest, #153e35);
+}
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pagination-ellipsis {
+  padding: 0 6px;
+  color: #657365;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .pagination-nav span {
+    display: none;
+  }
+  .pagination-nav {
+    padding: 0 10px;
+  }
+}

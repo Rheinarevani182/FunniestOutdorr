@@ -62,11 +62,17 @@ export function App() {
           <Loading />
         )
       ) : path.startsWith("/admin") ? (
-        <Admin />
+        <div key="/admin" className="page-transition">
+          <Admin />
+        </div>
       ) : path.startsWith("/nota/") ? (
-        <Invoice token={path.split("/")[2]} />
+        <div key={path} className="page-transition">
+          <Invoice token={path.split("/")[2]} />
+        </div>
       ) : path === "/masuk" ? (
-        <Login />
+        <div key="/masuk" className="page-transition">
+          <Login />
+        </div>
       ) : (
         <Shell>
           {path === "/" ? (

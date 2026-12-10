@@ -13,10 +13,42 @@ async function callAiService(endpoint, payload) {
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[aiGateway] ${endpoint} merespons HTTP ${res.status}, beralih ke fallback.`);
+      return null;
+    }
     return await res.json();
-  } catch {
+  } catch (err) {
+    console.warn(`[aiGateway] Gagal memanggil ${endpoint} (${err?.message || err}), beralih ke fallback.`);
     return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function checkAiHealth() {
+  if (!env.AI_SERVICE_URL) {
+    return { status: "fallback-only", url: null };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.min(env.AI_TIMEOUT_MS, 800));
+  try {
+    const res = await fetch(`${env.AI_SERVICE_URL}/health`, {
+      method: "GET",
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      return { status: "unreachable", url: env.AI_SERVICE_URL };
+    }
+    const data = await res.json();
+    return {
+      status: data?.status === "ok" ? "connected" : "degraded",
+      url: env.AI_SERVICE_URL,
+      search_mode: data?.search_mode || null,
+    };
+  } catch {
+    return { status: "unreachable", url: env.AI_SERVICE_URL };
   } finally {
     clearTimeout(timer);
   }
@@ -226,10 +258,13 @@ export async function recommendGear(itemIds, limit = 4) {
 
   const aiResp = await callAiService("/recommend", { item_ids: uniqueIds, top_k: limit });
   if (aiResp && Array.isArray(aiResp.ids)) {
-    return {
-      ids: aiResp.ids.filter((id) => !uniqueIds.includes(id)).slice(0, limit),
-      mode: aiResp.mode || "ml-recommender",
-    };
+    const filteredAiIds = aiResp.ids.filter((id) => !uniqueIds.includes(id)).slice(0, limit);
+    if (filteredAiIds.length > 0) {
+      return {
+        ids: filteredAiIds,
+        mode: aiResp.mode || "ml-recommender",
+      };
+    }
   }
 
   // Determine categories of items currently in cart to avoid recommending substitutes

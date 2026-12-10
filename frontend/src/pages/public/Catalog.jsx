@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Dates } from "../../components/booking";
 import { ProductCard, SearchBox } from "../../components/product";
-import { Button, Empty, Field, Link, Modal, Title } from "../../components/ui";
+import { Button, Empty, Field, Link, Modal, Pagination, Title } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
 import { api } from "../../services/api";
 import { money } from "../../utils";
@@ -17,34 +17,42 @@ export function Catalog() {
     [sort, setSort] = useState("popular"),
     [result, setResult] = useState(null),
     [searching, setSearching] = useState(false),
-    [filters, setFilters] = useState(false);
+    [filters, setFilters] = useState(false),
+    [page, setPage] = useState(1),
+    PER_PAGE = 9;
+  const runAiSearch = (rawQuery) => {
+    const queryText = String(rawQuery ?? q).trim();
+    if (!queryText) {
+      setResult(null);
+      return Promise.resolve();
+    }
+    setSearching(true);
+    return api("/search", { query: queryText })
+      .then((x) => setResult(x))
+      .catch(() =>
+        setResult({
+          ids: items
+            .filter((p) => p.name.toLowerCase().includes(queryText.toLowerCase()))
+            .map((p) => p.id),
+          mode: "keyword-fallback",
+        }),
+      )
+      .finally(() => setSearching(false));
+  };
+
+  const handleQueryChange = (val) => {
+    setQ(val);
+    if (!val.trim()) {
+      setResult(null);
+    }
+  };
+
   useEffect(() => {
-    let alive = true;
-    const t = setTimeout(() => {
-      if (!q.trim()) {
-        setResult(null);
-        return;
-      }
-      setSearching(true);
-      api("/search", { query: q })
-        .then((x) => alive && setResult(x))
-        .catch(
-          () =>
-            alive &&
-            setResult({
-              ids: items
-                .filter((p) => p.name.toLowerCase().includes(q.toLowerCase()))
-                .map((p) => p.id),
-              mode: "keyword-fallback",
-            }),
-        )
-        .finally(() => alive && setSearching(false));
-    }, 250);
-    return () => {
-      alive = false;
-      clearTimeout(t);
-    };
-  }, [q]);
+    const initialQ = params.get("q") || "";
+    if (initialQ.trim()) {
+      runAiSearch(initialQ);
+    }
+  }, []);
   let list = items.filter(
     (p) =>
       p.active &&
@@ -58,6 +66,14 @@ export function Catalog() {
     list.sort((a, b) => result.ids.indexOf(a.id) - result.ids.indexOf(b.id));
   if (sort === "low") list.sort((a, b) => a.price - b.price);
   if (sort === "high") list.sort((a, b) => b.price - a.price);
+
+  useEffect(() => {
+    setPage(1);
+  }, [q, cat, max, only, sort, result]);
+
+  const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const pagedList = list.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
   const reset = () => {
     setQ("");
     setCat("Semua");
@@ -123,7 +139,12 @@ export function Catalog() {
       <div className="catalog-layout">
         <aside className="panel catalog-filter">{filter("side")}</aside>
         <div>
-          <SearchBox value={q} onChange={setQ} />
+          <SearchBox
+            value={q}
+            onChange={handleQueryChange}
+            onSearch={runAiSearch}
+            loading={searching}
+          />
           <div className="toolbar">
             <span>
               {searching ? "Mencari…" : list.length + " perlengkapan"}
@@ -153,21 +174,36 @@ export function Catalog() {
                 ? "Mungkin yang kamu cari:"
                 : result.mode === "custom-neural-biencoder" ||
                     result.mode === "semantic"
-                  ? "Pencarian AI Semantik"
-                  : "Pencarian Kata Kunci"}
+                  ? `Rekomendasi AI untuk "${q.trim()}" · ${list.length} produk cocok`
+                  : `Pencarian Kata Kunci · ${list.length} produk cocok`}
               {result.suggestions?.map((t) => (
-                <button key={t} className="text-button" onClick={() => setQ(t)}>
+                <button
+                  key={t}
+                  className="text-button"
+                  onClick={() => {
+                    setQ(t);
+                    runAiSearch(t);
+                  }}
+                >
                   {t}
                 </button>
               ))}
             </p>
           ) : null}
-          {list.length ? (
-            <div className="product-grid catalog-grid">
-              {list.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
+          {pagedList.length ? (
+            <>
+              <div className="product-grid catalog-grid" key={`cat-page-${safePage}`}>
+                {pagedList.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+              <Pagination
+                page={safePage}
+                totalItems={list.length}
+                perPage={PER_PAGE}
+                onChange={setPage}
+              />
+            </>
           ) : (
             <Empty
               title="Belum ada perlengkapan yang cocok"

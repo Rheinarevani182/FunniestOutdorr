@@ -52,6 +52,18 @@ neural_engine = CustomNeuralSearchEngine(similarity_threshold=SIMILARITY_THRESHO
 side_quest_engine = OptionalMultilingualSideQuest(catalog_items=engine.items_only)
 
 
+@app.get("/", tags=["System"])
+def root_info() -> dict:
+    return {
+        "status": "ok",
+        "service": "funniest-outdoor-ai-service",
+        "version": app.version,
+        "docs": "/docs",
+        "health": "/health",
+        "endpoints": ["POST /search", "POST /recommend", "POST /advise"],
+    }
+
+
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 def health_check() -> HealthResponse:
     active_search_mode = "custom-neural-biencoder" if neural_engine.loaded else "keyword-fallback"

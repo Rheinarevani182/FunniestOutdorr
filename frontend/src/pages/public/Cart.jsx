@@ -1,6 +1,6 @@
 import React from "react";
 import { CartLines, Dates, Summary } from "../../components/booking";
-import { GearAdvisor, Recommendations } from "../../components/product";
+import { Recommendations } from "../../components/product";
 import { Button, Empty, Field, Link, Panel, Title } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
 import { useQuote } from "../../hooks";
@@ -75,9 +75,6 @@ export function Cart() {
             terverifikasi.
           </p>
         </Summary>
-      </div>
-      <div style={{ marginTop: 20 }}>
-        <GearAdvisor lines={cart} days={quote?.days || 1} />
       </div>
       <Recommendations lines={cart} />
     </div>

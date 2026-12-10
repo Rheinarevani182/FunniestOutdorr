@@ -1,5 +1,5 @@
 import { pool } from "../../config/db.js";
-import { env } from "../../config/env.js";
+import { checkAiHealth } from "../../services/aiGateway.js";
 
 export class HealthHandler {
   constructor() {
@@ -16,12 +16,16 @@ export class HealthHandler {
       dbStatus = "error";
     }
 
+    const aiHealth = await checkAiHealth();
+
     res.status(dbStatus === "connected" ? 200 : 503).json({
       status: dbStatus === "connected" ? "ok" : "degraded",
       service: "funniest-outdoor-backend",
       version: "1.0.0",
       db: dbStatus,
-      ai_gateway: env.AI_SERVICE_URL ? "configured" : "fallback-only",
+      ai_gateway: aiHealth.status,
+      ai_service_url: aiHealth.url,
+      ...(aiHealth.search_mode ? { ai_search_mode: aiHealth.search_mode } : {}),
       timestamp: new Date().toISOString(),
     });
   }

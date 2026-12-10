@@ -20,6 +20,11 @@ export function Recommendations({ lines }) {
     [rec, setRec] = useState([]),
     [mode, setMode] = useState("");
   useEffect(() => {
+    if (!ids.length) {
+      setRec([]);
+      setMode("");
+      return;
+    }
     let alive = true;
     api("/recommend", { item_ids: ids })
       .then((r) => {

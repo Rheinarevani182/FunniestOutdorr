@@ -1,19 +1,57 @@
 import React, { useState } from "react";
-import { CalendarDays, CheckCircle2, Tent } from "lucide-react";
+import { CalendarDays, CheckCircle2, Sparkles, Tent } from "lucide-react";
 import { Dates } from "../../components/booking";
 import { RentalGuide } from "../../components/common";
 import { Categories, ProductCard, SearchBox } from "../../components/product";
-import { Empty, Link } from "../../components/ui";
+import { Button, Empty, Link } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
-import { go, money } from "../../utils";
+import { api } from "../../services/api";
+import { money } from "../../utils";
 
 export function Home() {
   const { items, settings, bundles } = useApp(),
     [q, setQ] = useState(""),
-    [cat, setCat] = useState("Semua");
-  const featured = items
-    .filter((p) => cat === "Semua" || p.category === cat)
-    .slice(0, 4);
+    [cat, setCat] = useState("Semua"),
+    [result, setResult] = useState(null),
+    [searching, setSearching] = useState(false);
+
+  const runAiSearch = (rawQuery) => {
+    const queryText = String(rawQuery ?? q).trim();
+    if (!queryText) {
+      setResult(null);
+      return Promise.resolve();
+    }
+    setSearching(true);
+    return api("/search", { query: queryText })
+      .then((x) => setResult(x))
+      .catch(() =>
+        setResult({
+          ids: items
+            .filter((p) => p.name.toLowerCase().includes(queryText.toLowerCase()))
+            .map((p) => p.id),
+          mode: "keyword-fallback",
+        }),
+      )
+      .finally(() => setSearching(false));
+  };
+
+  const handleQueryChange = (val) => {
+    setQ(val);
+    if (!val.trim()) {
+      setResult(null);
+    }
+  };
+
+  const filtered = items.filter(
+    (p) =>
+      p.active &&
+      (cat === "Semua" || p.category === cat) &&
+      (!result || result.ids.includes(p.id)),
+  );
+  if (result) {
+    filtered.sort((a, b) => result.ids.indexOf(a.id) - result.ids.indexOf(b.id));
+  }
+  const featured = result ? filtered.slice(0, 8) : filtered.slice(0, 4);
   return (
     <>
       <section className="hero">
@@ -43,8 +81,9 @@ export function Home() {
         <Dates />
         <SearchBox
           value={q}
-          onChange={setQ}
-          onSearch={() => go("/katalog?q=" + encodeURIComponent(q))}
+          onChange={handleQueryChange}
+          onSearch={runAiSearch}
+          loading={searching}
         />
       </div>
       <div className="container home-content">
@@ -64,6 +103,29 @@ export function Home() {
             Lihat semua perlengkapan
           </Link>
         </div>
+        {q && result ? (
+          <p className="muted search-mode">
+            <Sparkles size={15} />
+            {result.suggestions?.length
+              ? "Mungkin yang kamu cari:"
+              : result.mode === "custom-neural-biencoder" ||
+                  result.mode === "semantic"
+                ? `Rekomendasi AI untuk "${q.trim()}" · ${featured.length} produk cocok`
+                : `Pencarian Kata Kunci · ${featured.length} produk cocok`}
+            {result.suggestions?.map((t) => (
+              <button
+                key={t}
+                className="text-button"
+                onClick={() => {
+                  setQ(t);
+                  runAiSearch(t);
+                }}
+              >
+                {t}
+              </button>
+            ))}
+          </p>
+        ) : null}
         {featured.length ? (
           <div className="product-grid">
             {featured.map((p) => (
@@ -72,9 +134,20 @@ export function Home() {
           </div>
         ) : (
           <Empty
-            title="Belum ada perlengkapan di kategori ini"
-            description="Coba kategori lain atau lihat semua perlengkapan."
-          />
+            title="Belum ada perlengkapan yang cocok"
+            description="Coba kata kunci atau kategori lain."
+          >
+            {q ? (
+              <Button
+                onClick={() => {
+                  setQ("");
+                  setResult(null);
+                }}
+              >
+                Reset pencarian
+              </Button>
+            ) : null}
+          </Empty>
         )}
         <div className="bundle-banner">
           <Tent size={88} strokeWidth={1} />
