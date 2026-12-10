@@ -9,7 +9,7 @@ import { api } from "../../services/api";
 import { datePayload, defaultDates, go, wibDateParts } from "../../utils";
 
 export function OrderEditor({ existing, onSaved }) {
-  const { items, reload, notify } = useApp(),
+  const { items, bundles = [], reload, notify } = useApp(),
     [lines, setLines] = useState(
       existing
         ? existing.items.map((l) => ({
@@ -197,9 +197,11 @@ export function OrderEditor({ existing, onSaved }) {
                 onChange={(e) => setBundle(e.target.value)}
               >
                 <option value="">Tanpa paket</option>
-                <option value="camping4">Camping Bareng 4 Orang</option>
-                <option value="hiker">Pendaki Ringkas</option>
-                <option value="rest">Istirahat di Alam</option>
+                {bundles.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
               </select>
             </Field>
             <small className="muted">

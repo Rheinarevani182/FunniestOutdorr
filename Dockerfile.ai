@@ -1,0 +1,23 @@
+# Build from repository root so both ai-service/ and recommender/ are bundled:
+#   docker build -f Dockerfile.ai -t funniest-outdoor-ai .
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY ai-service/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY ai-service/app ./app
+COPY ai-service/chatbot_progress ./chatbot_progress
+COPY ai-service/data ./data
+COPY ai-service/models ./models
+COPY recommender ./recommender
+
+ENV PYTHONPATH=/app
+ENV PORT=7860
+ENV GEMINI_MODEL=gemini-3.8-flash
+ENV ENABLE_SIDE_QUEST_MULTILINGUAL=false
+
+EXPOSE 7860
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]

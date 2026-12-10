@@ -47,7 +47,7 @@ def generate(context, message, history):
                 except Exception: pass
                 print(f'[chatbot] Gemini HTTP {code} ({model}): {detail}',flush=True)
                 last_error=HTTPException(503,f'Gemini HTTP {code}. {detail or "Periksa API key, model, kuota, atau akses akun."}')
-                if code in (429,503):
+                if code in (400,404,429,503):
                     continue
                 raise last_error
             data=response.json()
