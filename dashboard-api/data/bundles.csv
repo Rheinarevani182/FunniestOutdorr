@@ -1,0 +1,15 @@
+id,name,description,category,image,photo_url,discount_per_day,active
+P001,Paket Tektok,"Sepatu 1 pcs, Hydropack 1 pcs, Trekking Pole 1 pcs, Headlamp 1 pcs, Baterai AAA 3 pcs",Paket,3,,0,True
+P002,Paket Pendakian,"Carrier (30-65L) 1 pcs, Sepatu 1 pcs, Sleeping Bag 1 pcs, Trekking Pole 1 pcs, Headlamp 1 pcs, Matras 1 pcs, Baterai AAA 3 pcs",Paket,3,,0,True
+P003,Paket Flysheet,"Flysheet 3x4 meter, 2 tiang flysheet, 8 tali flysheet, 8 pasak",Paket,3,,0,True
+P004,Paket 2 Orang,"Tenda 2 Orang 1 pcs, Sleeping Bag 2 pcs, Matras 2 pcs, Nesting isi 2 pcs, Kompor 1 pcs, Gas Sewa 1 pcs, Lampu Tenda",Paket,3,,0,True
+P005,Paket 3 Orang,"Tenda 3-4 Orang 1 pcs, Sleeping Bag 3 pcs, Matras 3 pcs, Nesting 1 set, Kompor 1 pcs, Gas Sewa 1 pcs, Lampu Tenda, Baterai 3 pcs",Paket,3,,0,True
+P006,Paket 4 Orang,"Tenda 4-5 Orang 1 pcs, Sleeping Bag 4 pcs, Matras 4 pcs, Nesting 1 set, Kompor 1 pcs, Gas Sewa 1 pcs, Lampu Tenda, Baterai 3 pcs",Paket,3,,0,True
+P007,Paket 6 Orang,"Tenda 6 Orang 1 pcs, Sleeping Bag 6 pcs, Matras 5 pcs, Nesting isi 1 set, Kompor 1 pcs, Gas Sewa 1 pcs, Lampu Tenda, Baterai 3 pcs",Paket,3,,0,True
+P008,Paket Grill A,"Kompor portabel, grill pan, capit makanan, spatula, kuas, mangkok 2 pcs, sumpit 2 pcs",Paket,3,,0,True
+P009,Paket Grill B,"Kompor portabel, grill pan, gas tabung, capit makanan, spatula, kuas, mangkok 2 pcs, sumpit 2 pcs",Paket,3,,0,True
+P010,Paket Grill C,"Kompor portabel, grill pan, gas tabung, tikar, capit makanan, spatula, kuas, mangkok 2 pcs, sumpit 2 pcs",Paket,3,,0,True
+P011,Paket Kursi 1,2 kursi lipat outdoor,Paket,3,,0,True
+P012,Paket Kursi 2,"2 kursi lipat, 1 meja lipat",Paket,3,,0,True
+P013,Paket Kursi 3,"2 kursi lipat, 1 meja lipat, tripod",Paket,3,,0,True
+P014,Paket Kursi 4,"Tenda 2 orang, 2 kursi lipat, 1 meja lipat, tripod",Paket,3,,0,True
