@@ -1,11 +1,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pool, withTransaction } from "../config/db.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvPath = path.resolve(__dirname, "../../data/synthetic_order_details_v3.csv");
+const localCsvPath = path.resolve(__dirname, "../../data/synthetic_order_details_v3.csv");
+const rootCsvPath = path.resolve(__dirname, "../../../synthetic_order_details_v3.csv");
+const csvPath = existsSync(localCsvPath) ? localCsvPath : rootCsvPath;
 
 // Komposisi komponen alat untuk 14 paket di CSV (P001 - P014)
 const BUNDLE_RECIPES = {

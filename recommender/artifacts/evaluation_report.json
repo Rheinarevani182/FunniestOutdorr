@@ -1,0 +1,85 @@
+{
+  "dataset": "synthetic_order_details_v3.csv",
+  "train_transactions": 3200,
+  "test_transactions": 800,
+  "eval_cases": 800,
+  "results": {
+    "1_Baseline_Popularity_Raw": {
+      "Recall@3": 0.2981,
+      "NDCG@3": 0.2593,
+      "HitRate@3": 0.4275,
+      "Recall@5": 0.4263,
+      "NDCG@5": 0.3188,
+      "HitRate@5": 0.5725,
+      "CatalogCoverage@5": 0.1282,
+      "SubViolationRate": 0.0302,
+      "AvgLatencyMs": 0.015
+    },
+    "2_Baseline_Popularity_Rules": {
+      "Recall@3": 0.3069,
+      "NDCG@3": 0.2648,
+      "HitRate@3": 0.4375,
+      "Recall@5": 0.4363,
+      "NDCG@5": 0.3248,
+      "HitRate@5": 0.5837,
+      "CatalogCoverage@5": 0.1667,
+      "SubViolationRate": 0.0,
+      "AvgLatencyMs": 0.011
+    },
+    "3_CoOccurrence_PMI_Raw": {
+      "Recall@3": 0.3469,
+      "NDCG@3": 0.301,
+      "HitRate@3": 0.4888,
+      "Recall@5": 0.4562,
+      "NDCG@5": 0.3524,
+      "HitRate@5": 0.6025,
+      "CatalogCoverage@5": 0.5128,
+      "SubViolationRate": 0.02,
+      "AvgLatencyMs": 0.036
+    },
+    "4_CoOccurrence_PMI_Rules": {
+      "Recall@3": 0.3513,
+      "NDCG@3": 0.3058,
+      "HitRate@3": 0.4938,
+      "Recall@5": 0.4662,
+      "NDCG@5": 0.3598,
+      "HitRate@5": 0.6138,
+      "CatalogCoverage@5": 0.5256,
+      "SubViolationRate": 0.0,
+      "AvgLatencyMs": 0.029
+    },
+    "5_TwoTower_Base_NoFE": {
+      "Recall@3": 0.3344,
+      "NDCG@3": 0.291,
+      "HitRate@3": 0.4738,
+      "Recall@5": 0.4713,
+      "NDCG@5": 0.3555,
+      "HitRate@5": 0.6188,
+      "CatalogCoverage@5": 0.3846,
+      "SubViolationRate": 0.0,
+      "AvgLatencyMs": 0.222
+    },
+    "6_TwoTower_Enhanced_FE": {
+      "Recall@3": 0.335,
+      "NDCG@3": 0.2894,
+      "HitRate@3": 0.4725,
+      "Recall@5": 0.4719,
+      "NDCG@5": 0.3529,
+      "HitRate@5": 0.6138,
+      "CatalogCoverage@5": 0.5513,
+      "SubViolationRate": 0.0,
+      "AvgLatencyMs": 0.232
+    },
+    "7_Hybrid_TwoTowerFE_PMI": {
+      "Recall@3": 0.3469,
+      "NDCG@3": 0.3025,
+      "HitRate@3": 0.4875,
+      "Recall@5": 0.475,
+      "NDCG@5": 0.3618,
+      "HitRate@5": 0.6138,
+      "CatalogCoverage@5": 0.4615,
+      "SubViolationRate": 0.0,
+      "AvgLatencyMs": 0.272
+    }
+  }
+}

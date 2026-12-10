@@ -107,8 +107,8 @@ export function BookingStatus({ token }) {
             </a>
           ) : (
             <Notice>
-              Staf akan mengonfirmasi reservasi. Nomor WhatsApp usaha belum
-              diatur pada versi uji ini.
+              Simpan kode {b.code}. Staf akan mengonfirmasi reservasimu, dan
+              statusnya otomatis diperbarui di halaman ini.
             </Notice>
           )}
           <div className="actions">

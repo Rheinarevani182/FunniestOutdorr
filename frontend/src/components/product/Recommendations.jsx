@@ -17,11 +17,16 @@ export function Recommendations({ lines }) {
       ),
     ],
     key = ids.join(","),
-    [rec, setRec] = useState([]);
+    [rec, setRec] = useState([]),
+    [mode, setMode] = useState("");
   useEffect(() => {
     let alive = true;
     api("/recommend", { item_ids: ids })
-      .then((r) => alive && setRec(r.ids))
+      .then((r) => {
+        if (!alive) return;
+        setRec(r.ids || []);
+        setMode(r.mode || "");
+      })
       .catch(() => {});
     return () => {
       alive = false;
@@ -30,7 +35,11 @@ export function Recommendations({ lines }) {
   return rec.length ? (
     <section className="recommendations">
       <h2>Lengkapi perjalananmu</h2>
-      <p className="muted">Perlengkapan yang bisa melengkapi pilihanmu.</p>
+      <p className="muted">
+        {mode && !mode.includes("fallback")
+          ? "Rekomendasi AI berdasarkan kecocokan perlengkapan di keranjangmu."
+          : "Perlengkapan yang bisa melengkapi pilihanmu."}
+      </p>
       <div className="product-grid">
         {rec.map((id) => {
           const p = items.find((p) => p.id === id);

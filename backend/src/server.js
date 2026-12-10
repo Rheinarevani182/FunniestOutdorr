@@ -6,8 +6,9 @@ const app = createApp();
 
 const server = app.listen(env.PORT, () => {
   console.log(`Funniest Outdoor Core Backend berjalan di http://127.0.0.1:${env.PORT}`);
-  console.log(`  Health check : http://127.0.0.1:${env.PORT}/api/health`);
-  console.log(`  OpenAPI spec : http://127.0.0.1:${env.PORT}/api/openapi.json`);
+  console.log(`  API v1 Base  : http://127.0.0.1:${env.PORT}/api/v1`);
+  console.log(`  Health check : http://127.0.0.1:${env.PORT}/api/v1/health`);
+  console.log(`  OpenAPI spec : http://127.0.0.1:${env.PORT}/api/v1/openapi.json`);
   console.log(
     `  AI Gateway   : ${env.AI_SERVICE_URL || "Mode fallback PostgreSQL (AI_SERVICE_URL kosong)"}`,
   );

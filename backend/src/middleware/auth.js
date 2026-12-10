@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { query } from "../config/db.js";
-import { AppError } from "./errorHandler.js";
+import { AuthenticationError, AuthorizationError } from "../exceptions/index.js";
 
 export function signSessionToken(user) {
   return jwt.sign(
@@ -63,27 +63,27 @@ export async function attachUser(req, _res, next) {
 
 export function requireAuth(req, _res, next) {
   if (!req.user) {
-    return next(new AppError(401, "Silakan masuk terlebih dahulu."));
+    return next(new AuthenticationError("Silakan masuk terlebih dahulu."));
   }
   return next();
 }
 
 export function requireStaff(req, _res, next) {
   if (!req.user) {
-    return next(new AppError(401, "Silakan masuk untuk mengakses panel staf."));
+    return next(new AuthenticationError("Silakan masuk untuk mengakses panel staf."));
   }
   if (!["admin", "cashier"].includes(req.user.role)) {
-    return next(new AppError(403, "Halaman ini hanya tersedia untuk staf yang berwenang."));
+    return next(new AuthorizationError("Halaman ini hanya tersedia untuk staf yang berwenang."));
   }
   return next();
 }
 
 export function requireAdmin(req, _res, next) {
   if (!req.user) {
-    return next(new AppError(401, "Silakan masuk sebagai administrator."));
+    return next(new AuthenticationError("Silakan masuk sebagai administrator."));
   }
   if (req.user.role !== "admin") {
-    return next(new AppError(403, "Akses ditolak. Fitur ini khusus administrator."));
+    return next(new AuthorizationError("Akses ditolak. Fitur ini khusus administrator."));
   }
   return next();
 }

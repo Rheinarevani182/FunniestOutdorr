@@ -3,13 +3,17 @@ import { CalendarDays, CheckCircle2, Tent } from "lucide-react";
 import { Dates } from "../../components/booking";
 import { RentalGuide } from "../../components/common";
 import { Categories, ProductCard, SearchBox } from "../../components/product";
-import { Link } from "../../components/ui";
+import { Empty, Link } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
 import { go, money } from "../../utils";
 
 export function Home() {
   const { items, settings, bundles } = useApp(),
-    [q, setQ] = useState("");
+    [q, setQ] = useState(""),
+    [cat, setCat] = useState("Semua");
+  const featured = items
+    .filter((p) => cat === "Semua" || p.category === cat)
+    .slice(0, 4);
   return (
     <>
       <section className="hero">
@@ -44,24 +48,34 @@ export function Home() {
         />
       </div>
       <div className="container home-content">
-        <Categories
-          value="Semua"
-          onChange={(c) => go("/katalog?category=" + encodeURIComponent(c))}
-        />
+        <Categories value={cat} onChange={setCat} />
         <div className="section-heading">
           <div>
             <h2>Perlengkapan Pilihan</h2>
             <p>Teman perjalanan yang siap menemani langkahmu.</p>
           </div>
-          <Link to="/katalog" className="text-button">
+          <Link
+            to={
+              "/katalog" +
+              (cat === "Semua" ? "" : "?category=" + encodeURIComponent(cat))
+            }
+            className="text-button"
+          >
             Lihat semua perlengkapan
           </Link>
         </div>
-        <div className="product-grid">
-          {items.slice(0, 4).map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
+        {featured.length ? (
+          <div className="product-grid">
+            {featured.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        ) : (
+          <Empty
+            title="Belum ada perlengkapan di kategori ini"
+            description="Coba kategori lain atau lihat semua perlengkapan."
+          />
+        )}
         <div className="bundle-banner">
           <Tent size={88} strokeWidth={1} />
           <div>

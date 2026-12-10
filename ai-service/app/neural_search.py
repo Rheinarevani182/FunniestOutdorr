@@ -12,6 +12,23 @@ MODEL_PATH = ROOT / "models" / "best_custom_encoder.pt"
 VOCAB_PATH = ROOT / "models" / "vocab.json"
 CATALOG_64_PATH = ROOT / "data" / "catalog_items_64.json"
 
+# Domain-aware guardrails for single-day hike ("tektok") queries:
+# Tektok = day hike 1 hari tanpa menginap -> tenda, sleeping bag, matras, alat masak/grill tidak relevan.
+TEKTOK_CORE_IDS: List[str] = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"]
+NON_TEKTOK_IDS = {
+    "P015", "P016", "P017", "P018", "P019", "P020",  # Semua tenda
+    "P034", "P042", "P043",                          # Sleeping bag & matras
+    "P045", "P046", "P047", "P048", "P049", "P050", "P051", "P052", "P053",  # Masak & grill
+    "P059", "P060",                                  # Kursi & meja camping
+}
+
+
+def _is_tektok_intent(raw_query: str) -> bool:
+    q = (raw_query or "").lower()
+    has_tektok = any(k in q for k in ("tektok", "tek-tok", "day hike", "dayhike", "1 hari", "satu hari"))
+    wants_camp = any(k in q for k in ("tenda", "camping", "kemah", "menginap", "nginep"))
+    return has_tektok and not wants_camp
+
 
 class CustomNeuralSearchEngine:
     """
@@ -86,19 +103,80 @@ class CustomNeuralSearchEngine:
         q_tensor = torch.tensor([self.vocab.encode(q, max_len=self.max_query_len)], dtype=torch.long)
         q_emb = self.model.encode_query(q_tensor)  # [1, D]
         sims = (q_emb @ self.catalog_embeddings.T).squeeze(0)  # [64]
-        top_vals, top_idxs = torch.topk(sims, k=min(top_k, len(self.catalog_items)))
+        all_scores = sims.tolist()
+        is_tektok = _is_tektok_intent(q)
 
-        top_score = float(top_vals[0].item()) if len(top_vals) > 0 else 0.0
+        scored_items = []
+        for idx, score_val in enumerate(all_scores):
+            item = self.catalog_items[idx]
+            pid = item["product_id"]
+            if is_tektok and pid in NON_TEKTOK_IDS:
+                continue
+            scored_items.append((float(score_val), item))
+
+        scored_items.sort(key=lambda x: x[0], reverse=True)
+        top_score = scored_items[0][0] if scored_items else 0.0
+
         results: List[dict] = []
-        for score_t, idx_t in zip(top_vals.tolist(), top_idxs.tolist()):
-            if score_t >= self.similarity_threshold:
-                item = self.catalog_items[idx_t]
+        seen_ids = set()
+        for score_val, item in scored_items[:top_k]:
+            if score_val >= self.similarity_threshold:
                 results.append(
                     {
                         "product_id": item["product_id"],
                         "name": item["name"],
                         "category": item["category"],
-                        "score": round(float(score_t), 4),
+                        "score": round(score_val, 4),
                     }
                 )
+                seen_ids.add(item["product_id"])
+
+        # Untuk intent multi-item "tektok", pastikan 5 perlengkapan esensial tektok tetap muncul
+        # berdasarkan urutan skor neuralnya (tidak terpotong jadi hanya 1-2 item).
+        if is_tektok and len(results) < min(5, top_k):
+            score_by_pid = {item["product_id"]: (sc, item) for sc, item in scored_items}
+            tektok_candidates = [
+                score_by_pid[pid]
+                for pid in TEKTOK_CORE_IDS
+                if pid in score_by_pid and pid not in seen_ids
+            ]
+            tektok_candidates.sort(key=lambda x: x[0], reverse=True)
+            for sc, item in tektok_candidates:
+                if len(results) >= min(5, top_k):
+                    break
+                results.append(
+                    {
+                        "product_id": item["product_id"],
+                        "name": item["name"],
+                        "category": item["category"],
+                        "score": round(max(sc, self.similarity_threshold), 4),
+                    }
+                )
+                seen_ids.add(item["product_id"])
+            if results:
+                top_score = max(top_score, self.similarity_threshold)
+
+        # Untuk kueri kategori / kata kunci singkat (1-2 kata seperti "tenda", "carrier", "jaket"),
+        # pastikan produk yang nama/kategorinya mengandung kata kunci tersebut tidak terpotong oleh threshold InfoNCE.
+        q_lower = q.lower()
+        q_words = q_lower.split()
+        if not is_tektok and 1 <= len(q_words) <= 2 and len(q_lower) >= 3:
+            for sc, item in scored_items:
+                if len(results) >= top_k:
+                    break
+                pid = item["product_id"]
+                if pid in seen_ids:
+                    continue
+                hay = f"{item['name']} {item['category']}".lower()
+                if all(w in hay for w in q_words):
+                    results.append(
+                        {
+                            "product_id": pid,
+                            "name": item["name"],
+                            "category": item["category"],
+                            "score": round(max(sc, self.similarity_threshold), 4),
+                        }
+                    )
+                    seen_ids.add(pid)
+
         return results, top_score

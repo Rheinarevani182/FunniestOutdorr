@@ -22,6 +22,23 @@ async function callAiService(endpoint, payload) {
   }
 }
 
+const TEKTOK_PREFERRED_IDS = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"];
+const TEKTOK_EXCLUDED_IDS = new Set([
+  "P015", "P016", "P017", "P018", "P019", "P020",
+  "P034", "P042", "P043",
+  "P045", "P046", "P047", "P048", "P049", "P050", "P051", "P052", "P053",
+  "P059", "P060",
+]);
+
+export function isTektokIntent(rawQuery) {
+  const q = String(rawQuery || "").toLowerCase();
+  const hasTektok = ["tektok", "tek-tok", "day hike", "dayhike", "1 hari", "satu hari"].some((k) =>
+    q.includes(k),
+  );
+  const wantsCamp = ["tenda", "camping", "kemah", "menginap", "nginep"].some((k) => q.includes(k));
+  return hasTektok && !wantsCamp;
+}
+
 /**
  * Semantic Search Gateway:
  * 1. Tries FastAPI Semantic Search (embedding + pgvector) within AI_TIMEOUT_MS (default 1000ms).
@@ -33,12 +50,74 @@ export async function searchCatalog(rawQuery) {
     return { ids: [], mode: "keyword-fallback", suggestions: [] };
   }
 
-  const aiResp = await callAiService("/search", { query: q });
+  const tektok = isTektokIntent(q);
+
+  const aiResp = await callAiService("/search", { query: q, top_k: 20 });
   if (aiResp && Array.isArray(aiResp.ids)) {
+    let mergedIds = tektok
+      ? aiResp.ids.filter((id) => !TEKTOK_EXCLUDED_IDS.has(id))
+      : [...aiResp.ids];
+
+    // Hybrid recall boost: untuk kueri singkat/kategori (1-2 kata seperti "tenda", "carrier"),
+    // lengkapi hasil neural dengan produk di DB yang nama/kategorinya cocok persis agar tidak ada yang terpotong.
+    const qLower = q.toLowerCase();
+    const qWords = qLower.split(/\s+/).filter(Boolean);
+    if (!tektok && qWords.length >= 1 && qWords.length <= 2 && qLower.length >= 3) {
+      const { rows: exactRows } = await query(
+        `SELECT id FROM items
+         WHERE active = TRUE
+           AND (LOWER(name) LIKE '%' || $1 || '%' OR LOWER(category) LIKE '%' || $1 || '%')
+         ORDER BY name ASC`,
+        [qLower],
+      );
+      const seen = new Set(mergedIds);
+      for (const r of exactRows) {
+        if (!seen.has(r.id)) {
+          mergedIds.push(r.id);
+          seen.add(r.id);
+        }
+      }
+    }
+
     return {
-      ids: aiResp.ids,
+      ids: mergedIds,
       mode: aiResp.mode || "semantic",
       suggestions: Array.isArray(aiResp.suggestions) ? aiResp.suggestions : [],
+    };
+  }
+
+  // Domain-aware fallback for "tektok" (day-hike 1 hari) so PostgreSQL fallback never returns tents
+  if (tektok) {
+    const { rows } = await query(
+      `SELECT id FROM items
+       WHERE active = TRUE
+         AND id = ANY($1::text[])`,
+      [TEKTOK_PREFERRED_IDS],
+    );
+    if (rows.length > 0) {
+      const existingSet = new Set(rows.map((r) => r.id));
+      const ordered = TEKTOK_PREFERRED_IDS.filter((id) => existingSet.has(id)).slice(0, 5);
+      return {
+        ids: ordered,
+        mode: "keyword-fallback",
+        suggestions: [],
+      };
+    }
+    // Fallback for default seed IDs (non-CSV)
+    const { rows: seedRows } = await query(
+      `SELECT id FROM items
+       WHERE active = TRUE
+         AND category <> 'Tenda'
+         AND (
+           LOWER(name || ' ' || tags) ~ '(hydropack|daypack|trekking pole|headlamp|sepatu|jaket|carrier)'
+         )
+       ORDER BY price ASC
+       LIMIT 5`,
+    );
+    return {
+      ids: seedRows.map((r) => r.id),
+      mode: "keyword-fallback",
+      suggestions: [],
     };
   }
 
@@ -210,5 +289,49 @@ export async function recommendGear(itemIds, limit = 4) {
   return {
     ids: recommended.slice(0, limit),
     mode: "cooccurrence-fallback",
+  };
+}
+
+/**
+ * Gear Safety Advisor Gateway:
+ * 1. Tries FastAPI /advise endpoint within AI_TIMEOUT_MS.
+ * 2. Gracefully degrades to a deterministic readiness check if AI Service is unavailable.
+ */
+export async function adviseGear(mountain = "Gunung Penanggungan", cartItemIds = [], durationDays = 1) {
+  const cleanIds = [...new Set((cartItemIds || []).filter(Boolean))];
+  const aiResp = await callAiService("/advise", {
+    mountain,
+    cart_item_ids: cleanIds,
+    duration_days: durationDays,
+  });
+  if (aiResp && typeof aiResp.readiness_score === "number") {
+    return aiResp;
+  }
+
+  // Fallback readiness assessment from PostgreSQL item categories
+  const { rows } = cleanIds.length
+    ? await query("SELECT id, name, category FROM items WHERE id = ANY($1)", [cleanIds])
+    : { rows: [] };
+  const categories = new Set(rows.map((r) => r.category));
+  const missingCritical = [];
+  if (!categories.has("Tenda")) missingCritical.push("Tenda / shelter");
+  if (!categories.has("Carrier")) missingCritical.push("Tas Carrier / Daypack");
+  if (!categories.has("Perlengkapan")) missingCritical.push("Perlengkapan tidur / penerangan");
+
+  const readinessScore = Math.max(25, Math.min(95, 100 - missingCritical.length * 25));
+  return {
+    mountain,
+    trip_type: durationDays >= 2 ? "Pendakian Menginap" : "Tektok / Harian",
+    mode: "advisor-fallback",
+    readiness_score: readinessScore,
+    missing_critical: missingCritical,
+    warnings: missingCritical.length
+      ? [`Beberapa kategori perlengkapan penting belum ada di keranjang untuk ${mountain}.`]
+      : [],
+    tips: [
+      `Sesuaikan kapasitas air dan logistik untuk durasi ${durationDays} hari.`,
+      "Periksa ulang kelengkapan pasak, frame tenda, dan baterai headlamp sebelum berangkat.",
+    ],
+    note: "Penilaian menggunakan mode fallback lokal karena layanan AI sedang tidak terjangkau.",
   };
 }

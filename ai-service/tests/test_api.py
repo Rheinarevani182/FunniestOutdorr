@@ -58,6 +58,12 @@ def test_search_synonym_and_tektok():
     assert "P049" not in top5
     assert "P050" not in top5
 
+    tektok_short = client.post("/search", json={"query": "rekomendasi tektok", "top_k": 5})
+    assert tektok_short.status_code == 200
+    short_ids = tektok_short.json()["ids"]
+    assert len(short_ids) >= 4
+    assert not (set(short_ids) & TENTS)
+
 
 def test_search_empty_and_off_topic_fallback():
     empty_res = client.post("/search", json={"query": "   "})

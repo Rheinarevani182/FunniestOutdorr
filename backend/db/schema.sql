@@ -217,3 +217,21 @@ CREATE TABLE IF NOT EXISTS booking_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_booking_logs_booking_id ON booking_logs (booking_id, created_at DESC);
+
+-- ============================================================================
+-- 8. AI Inference History (Semantic Search & Gear Bundling Logs)
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS ai_inference_logs (
+  id             BIGSERIAL PRIMARY KEY,
+  user_id        TEXT REFERENCES users(id) ON DELETE SET NULL,
+  feature        TEXT NOT NULL CHECK (feature IN ('search', 'recommend', 'advise')),
+  input_payload  JSONB NOT NULL,
+  output_payload JSONB NOT NULL,
+  mode           TEXT NOT NULL,
+  latency_ms     INTEGER NOT NULL DEFAULT 0 CHECK (latency_ms >= 0),
+  is_fallback    BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_inference_logs_feature_created
+  ON ai_inference_logs (feature, created_at DESC);
