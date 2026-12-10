@@ -1,4 +1,4 @@
-import json
+importimport json
 import os
 import re
 import time
@@ -34,7 +34,7 @@ def generate(context, message, history):
     if model.startswith('gemini-3.'):
         payload['generationConfig']['thinkingConfig']={'thinkingLevel':'LOW'}
     try:
-        with httpx.Client(timeout=25) as client:
+        with httpx.Client(timeout=60) as client:
             response=client.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',headers={'x-goog-api-key':key},json=payload)
         if response.status_code!=200:
             code=response.status_code
@@ -50,7 +50,7 @@ def generate(context, message, history):
         return answer,model
     except HTTPException: raise
     except httpx.TimeoutException:
-        raise HTTPException(503,'Gemini timeout setelah 25 detik.')
+        raise HTTPException(503,'Gemini timeout setelah 60 detik.')
     except httpx.HTTPError:
         raise HTTPException(503,'Koneksi ke Gemini gagal.')
     except (ValueError,KeyError,IndexError,TypeError):

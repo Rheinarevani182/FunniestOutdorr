@@ -40,6 +40,20 @@ def route(message, history, catalog=None, faq=None):
     catalog=load_catalog() if catalog is None else catalog
     faq=load_faq() if faq is None else faq
     q=normalize(message)
+    # FUNO_FINAL: exact greetings and simple package explanations, without network.
+    q = re.sub(r'^(?:halo|hai|halp|hello|hi)(?: funo)?(?: |$)', '', q, count=1).strip()
+    if not q or re.fullmatch(r'(?:kamu siapa|siapa kamu|siapa funo|apa itu funo|funo itu apa|perkenalkan diri)', q):
+        return {'answer':'Halo, Sobat Outdoor! Aku FUNO, asisten Funniest Outdoor. Aku siap membantu mencari perlengkapan, tarif sewa, dan panduan reservasi. Kamu mau merencanakan perjalanan ke mana?', 'mode':'faq-direct','product_ids':[],'faq_ids':[]}
+    package_query = re.sub(r' (?:ya|dong|kah|nih)$', '', q)
+    p, alias = product_match(package_query, catalog)
+    if p and p.get('product_type') == 'bundle' and p.get('rincian'):
+        rest = package_query.replace(alias, '', 1).strip()
+        if rest in ('apa', 'itu apa', 'apa itu', 'apa isinya', 'isinya apa', 'apa saja isinya', 'jelaskan', 'jelasin', 'apa isi', 'apa saja isi', 'isi', 'rincian'):
+            prices = [f"{d} hari: {rupiah(p[f'price_{d}d'])}" for d in range(1,5) if isinstance(p.get(f'price_{d}d'), (int,float)) and p[f'price_{d}d'] >= 0]
+            lines = [f"{p['name']} berisi perlengkapan berikut:", str(p['rincian']).rstrip('. ') + '.']
+            if prices: lines.extend(['', 'Tarif pada katalog:', *prices])
+            lines.extend(['', 'Harga dan ketersediaan aktual perlu dikonfirmasi melalui website atau admin. Mau sewa untuk berapa hari?'])
+            return {'answer':'\n'.join(lines),'mode':'catalog-direct','product_ids':[p['product_id']],'faq_ids':[]}
     fs={f['id']:f['answer'] for f in faq}
     # Explicit phrases only; do not treat payment status or availability as confirmed.
     for pattern, ids in [
