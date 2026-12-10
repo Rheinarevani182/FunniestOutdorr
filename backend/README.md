@@ -28,8 +28,8 @@ Core Backend REST API berbasis **Node.js + Express v5 + Zod + PostgreSQL (`pg`)*
    npm run db:setup
    ```
    Akun bawaan hasil seed (dapat diubah di `.env`):
-   - Admin: `admin@funniestoutdoor.id` / `AdminFunniest2026!`
-   - Kasir: `kasir@funniestoutdoor.id` / `KasirFunniest2026!`
+   - Admin:
+   - Kasir:
 
 4. **Jalankan server development:**
    ```bash
