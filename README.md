@@ -68,6 +68,16 @@ FunniestOutdoor/
 │   │   ├── services/       # availability (sweep-line), pricing, bookings, aiGateway
 │   │   └── scripts/        # migrate.js & seed.js
 │   └── tests/              # Unit test core logic (node --test)
+├── recommender/            # Model Rekomendasi Gear Bundling & FastAPI Serving
+│   ├── artifacts/          # Artefak terlatih (two_tower_fe.pt, cooc_score_matrix.npy, catalog_metadata.json)
+│   ├── api.py              # FastAPI serving endpoint (POST /api/v1/recommend)
+│   ├── data.py             # Loader dataset, split train/test, dan Feature Engineering
+│   ├── models.py           # Popularity, Co-occurrence/PMI, PyTorch Two-Tower (Base & FE), Hybrid
+│   ├── rules.py            # Aturan bisnis anti-substitusi & eksklusi komponen bundle
+│   ├── evaluate.py         # Metrik evaluasi (Recall@K, NDCG@K, HitRate@K, SubViolationRate)
+│   ├── train.py            # Pipeline training, evaluasi, dan ekspor artefak
+│   └── test_api.py         # Automated tests API (pytest)
+├── Model_Recommender_Experiment.ipynb  # Notebook eksperimen & perbandingan model rekomendasi
 └── README.md
 ```
 
@@ -174,9 +184,32 @@ Tambahkan di **GitHub → Settings → Secrets and variables → Actions**:
 
 * **Alasan Pemilihan:** **Model A (`MeanPoolBiEncoder`)** dipilih sebagai `models/best_custom_encoder.pt` karena unggul di seluruh metrik (`+14,37 pp` Hit@1, `+0,1242` MRR), bersifat *permutation-invariant* terhadap urutan kata/subword 3-gram pada kueri singkat pendaki, tidak mudah *overfit* pada dataset domain ringkas, serta **5,5× lebih cepat** (`1.36 ms`). Detail lengkap tersedia di [`ai-service/README.md`](./ai-service/README.md).
 
-### 2. Sistem Rekomendasi (*Gear Bundling* — Tim Data Science)
-* **Dataset Latih Anti-Leakage:** [`synthetic_order_details_v3.csv`](./synthetic_order_details_v3.csv) (4.000 basket, 98,8% unik, *group split* 80/20 dengan 0% *overlap* kombinasi).
-* **Benchmark Awal (`Group-Split Test`, n=800):** Popularitas `HitRate@5 = 44,0%` (`NDCG@5 = 28,1%`) vs Cosine Co-occurrence `HitRate@5 = 46,6%` (`NDCG@5 = 31,8%`). *(Model final Two-Tower / Co-occurrence akan disambungkan penuh pada Minggu 2–3.)*
+### 2. Sistem Rekomendasi (*Gear Bundling* — `recommender/` — Tim Data Science)
+* **Masalah Bisnis & Pengguna:** Saat pelanggan memasukkan perlengkapan ke keranjang sewa (sebelum checkout), sistem menyarankan **Top-K produk pelengkap (komplementer)** dan **bukan produk substitusi** (contoh: jika user memilih *Tenda 4-5P*, sistem menyarankan pelengkap seperti *Matras, Sleeping Bag, Lampu Tenda, Flysheet*, bukan tenda lain).
+* **Dataset & Protokol Evaluasi:** [`synthetic_order_details_v3.csv`](./synthetic_order_details_v3.csv) (**4.000 transaksi**, 19.146 baris item, 78 SKU unik; split 80/20: **3.200 train / 800 test unseen**). Evaluasi menggunakan *pre-checkout masked basket* pada 800 transaksi `test` (~30% item ditahan sebagai *ground-truth target*).
+* **Feature Engineering:**
+  * *Cart Context Features (20 dim):* `cart_size`, `duration_days` (log-normalized), flag domain (`has_bundle`, `has_tent`, `has_carrier`, `has_kompor`, `has_electronics`, `has_sold`), serta *multi-hot* kategori keranjang.
+  * *Item Metadata Features (17 dim):* *one-hot* kategori & tipe produk, `log_price`, dan `log_popularity` (dihitung hanya dari `train` untuk mencegah *data leakage*).
+  * *Domain Rules:* filter anti-substitusi (*Tenda, Carrier, Kompor, Jaket, Bundle*) dan eksklusi komponen yang sudah termasuk di dalam paket bundle yang dipilih.
+
+| Model | Recall@3 | Recall@5 | NDCG@5 | HitRate@5 | SubViolationRate | Avg Latency |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: |
+| Baseline — Popularity (Raw) | 0.2981 | 0.4263 | 0.3188 | 0.5725 | 3.02% | 0.015 ms |
+| Baseline — Popularity + Rules | 0.3069 | 0.4363 | 0.3248 | 0.5837 | **0.00%** | 0.011 ms |
+| Co-occurrence + PMI (Raw) | 0.3469 | 0.4562 | 0.3524 | 0.6025 | 2.00% | 0.036 ms |
+| Co-occurrence + PMI + Rules | **0.3513** | 0.4662 | 0.3598 | 0.6138 | **0.00%** | 0.029 ms |
+| Two-Tower Neural (Base — tanpa FE) | 0.3344 | 0.4713 | 0.3555 | **0.6188** | **0.00%** | 0.222 ms |
+| Two-Tower Neural (Enhanced — dengan FE) | 0.3350 | 0.4719 | 0.3529 | 0.6138 | **0.00%** | 0.232 ms |
+| **Hybrid (Two-Tower FE + PMI + Rules — Terpilih)** | 0.3469 | **0.4750** | **0.3618** | 0.6138 | **0.00%** | **0.272 ms** |
+
+* **Alasan Pemilihan:** **Hybrid (Two-Tower FE + Co-occurrence/PMI + Rules)** dipilih sebagai model produksi karena mencapai **Recall@5 tertinggi (0.4750, +11,4% vs baseline)** dan **NDCG@5 tertinggi (0.3618, +13,5% vs baseline)**, **0% pelanggaran substitusi**, serta latensi **0.272 ms** (jauh di bawah target `<500 ms`).
+* **Keterbatasan Model:** (1) Dilatih dan dievaluasi pada data sintetis (`synthetic_order_details_v3.csv`) sehingga perlu validasi ulang dengan transaksi riil UMKM pasca-peluncuran; (2) SKU baru di luar 78 katalog saat ini mengalami *cold-start* hingga *retraining* berkala; (3) Rekomendasi berbasis profil gunung/cuaca ditangani terpisah oleh modul *Gear Safety Advisor*.
+* **Menjalankan Serving API Recommender (Lokal):**
+  ```powershell
+  uvicorn recommender.api:app --host 0.0.0.0 --port 8000 --reload
+  # Endpoint: POST /api/v1/recommend | Swagger UI: http://localhost:8000/docs
+  # Unit test: pytest recommender/test_api.py -v
+  ```
 
 ---
 
