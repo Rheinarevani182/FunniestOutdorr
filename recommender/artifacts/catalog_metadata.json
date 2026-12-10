@@ -1,0 +1,631 @@
+{
+  "catalog": {
+    "P001": {
+      "product_id": "P001",
+      "product_name": "Paket Tektok",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 47000.0
+    },
+    "P002": {
+      "product_id": "P002",
+      "product_name": "Paket Pendakian",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 65000.0
+    },
+    "P003": {
+      "product_id": "P003",
+      "product_name": "Paket Flysheet",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 25000.0
+    },
+    "P004": {
+      "product_id": "P004",
+      "product_name": "Paket 2 Orang",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 80000.0
+    },
+    "P005": {
+      "product_id": "P005",
+      "product_name": "Paket 3 Orang",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 105000.0
+    },
+    "P006": {
+      "product_id": "P006",
+      "product_name": "Paket 4 Orang",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 120000.0
+    },
+    "P007": {
+      "product_id": "P007",
+      "product_name": "Paket 6 Orang",
+      "category": "Paket Bundle",
+      "product_type": "bundle",
+      "base_price": 155000.0
+    },
+    "P008": {
+      "product_id": "P008",
+      "product_name": "Paket Grill A",
+      "category": "Paket Grill",
+      "product_type": "bundle",
+      "base_price": 35000.0
+    },
+    "P009": {
+      "product_id": "P009",
+      "product_name": "Paket Grill B",
+      "category": "Paket Grill",
+      "product_type": "bundle",
+      "base_price": 40000.0
+    },
+    "P010": {
+      "product_id": "P010",
+      "product_name": "Paket Grill C",
+      "category": "Paket Grill",
+      "product_type": "bundle",
+      "base_price": 50000.0
+    },
+    "P011": {
+      "product_id": "P011",
+      "product_name": "Paket Kursi 1",
+      "category": "Paket Kursi",
+      "product_type": "bundle",
+      "base_price": 10000.0
+    },
+    "P012": {
+      "product_id": "P012",
+      "product_name": "Paket Kursi 2",
+      "category": "Paket Kursi",
+      "product_type": "bundle",
+      "base_price": 23000.0
+    },
+    "P013": {
+      "product_id": "P013",
+      "product_name": "Paket Kursi 3",
+      "category": "Paket Kursi",
+      "product_type": "bundle",
+      "base_price": 30000.0
+    },
+    "P014": {
+      "product_id": "P014",
+      "product_name": "Paket Kursi 4",
+      "category": "Paket Kursi",
+      "product_type": "bundle",
+      "base_price": 60000.0
+    },
+    "P015": {
+      "product_id": "P015",
+      "product_name": "Tenda 2P (2 Orang)",
+      "category": "Tenda 2 Layer",
+      "product_type": "individual_rental",
+      "base_price": 30000.0
+    },
+    "P016": {
+      "product_id": "P016",
+      "product_name": "Tenda 3-4P (3-4 Orang)",
+      "category": "Tenda 2 Layer",
+      "product_type": "individual_rental",
+      "base_price": 35000.0
+    },
+    "P017": {
+      "product_id": "P017",
+      "product_name": "Tenda 4-5P (4-5 Orang)",
+      "category": "Tenda 2 Layer",
+      "product_type": "individual_rental",
+      "base_price": 40000.0
+    },
+    "P018": {
+      "product_id": "P018",
+      "product_name": "Tenda 6P (6 Orang)",
+      "category": "Tenda 2 Layer",
+      "product_type": "individual_rental",
+      "base_price": 55000.0
+    },
+    "P019": {
+      "product_id": "P019",
+      "product_name": "Big Adventure Tambora 2P",
+      "category": "Tenda Premium",
+      "product_type": "individual_rental",
+      "base_price": 50000.0
+    },
+    "P020": {
+      "product_id": "P020",
+      "product_name": "Big Adventure Pangrango 2P",
+      "category": "Tenda Premium",
+      "product_type": "individual_rental",
+      "base_price": 50000.0
+    },
+    "P021": {
+      "product_id": "P021",
+      "product_name": "Eiger Ecosavior 45L (Varian Putih/Cokelat)",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 50000.0
+    },
+    "P022": {
+      "product_id": "P022",
+      "product_name": "Eiger Ecosavior 45L (Varian Kuning/Biru)",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 50000.0
+    },
+    "P023": {
+      "product_id": "P023",
+      "product_name": "Eiger Phalanger 35L",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 35000.0
+    },
+    "P024": {
+      "product_id": "P024",
+      "product_name": "Arei Sindoro 45L",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 35000.0
+    },
+    "P025": {
+      "product_id": "P025",
+      "product_name": "Arei Sentani 55L",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 30000.0
+    },
+    "P026": {
+      "product_id": "P026",
+      "product_name": "Monte Sigma 60L (Varian Abu-abu/Hitam)",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 30000.0
+    },
+    "P027": {
+      "product_id": "P027",
+      "product_name": "Monte Sigma 60L (Varian Hitam)",
+      "category": "Carrier Premium",
+      "product_type": "individual_rental",
+      "base_price": 30000.0
+    },
+    "P028": {
+      "product_id": "P028",
+      "product_name": "Carrier (30L, 45L, 60L)",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 20000.0
+    },
+    "P029": {
+      "product_id": "P029",
+      "product_name": "Daypack",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P030": {
+      "product_id": "P030",
+      "product_name": "Hydropack",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P031": {
+      "product_id": "P031",
+      "product_name": "Tas Summit",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P032": {
+      "product_id": "P032",
+      "product_name": "Rain Cover",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 3000.0
+    },
+    "P033": {
+      "product_id": "P033",
+      "product_name": "Drybag",
+      "category": "Carrier & Daypack",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P034": {
+      "product_id": "P034",
+      "product_name": "Sleeping Bag",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 8000.0
+    },
+    "P035": {
+      "product_id": "P035",
+      "product_name": "Sepatu",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 20000.0
+    },
+    "P036": {
+      "product_id": "P036",
+      "product_name": "Jaket puffer",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 20000.0
+    },
+    "P037": {
+      "product_id": "P037",
+      "product_name": "Trekking Pole",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P038": {
+      "product_id": "P038",
+      "product_name": "Topi",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P039": {
+      "product_id": "P039",
+      "product_name": "Jaket gorpcore",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 20000.0
+    },
+    "P040": {
+      "product_id": "P040",
+      "product_name": "Celana",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P041": {
+      "product_id": "P041",
+      "product_name": "Baselayer",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P042": {
+      "product_id": "P042",
+      "product_name": "Matras",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P043": {
+      "product_id": "P043",
+      "product_name": "Sarung Tangan",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P044": {
+      "product_id": "P044",
+      "product_name": "Jaket Fit body",
+      "category": "Perlengkapan Pribadi",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P045": {
+      "product_id": "P045",
+      "product_name": "Kompor Besar",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P046": {
+      "product_id": "P046",
+      "product_name": "Kompor Kecil",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 5000.0
+    },
+    "P047": {
+      "product_id": "P047",
+      "product_name": "Kompor Bulat",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P048": {
+      "product_id": "P048",
+      "product_name": "Pisau",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 3000.0
+    },
+    "P049": {
+      "product_id": "P049",
+      "product_name": "Nesting 1 set",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P050": {
+      "product_id": "P050",
+      "product_name": "Tempat Telor",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 3000.0
+    },
+    "P051": {
+      "product_id": "P051",
+      "product_name": "Grill Pan",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P052": {
+      "product_id": "P052",
+      "product_name": "Gas",
+      "category": "Alat Masak",
+      "product_type": "individual_rental",
+      "base_price": 9000.0
+    },
+    "P053": {
+      "product_id": "P053",
+      "product_name": "Senter",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P054": {
+      "product_id": "P054",
+      "product_name": "Headlamp",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P055": {
+      "product_id": "P055",
+      "product_name": "Lampu Sorot",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P056": {
+      "product_id": "P056",
+      "product_name": "Lampu Hias",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P057": {
+      "product_id": "P057",
+      "product_name": "Lampu Tenda",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P058": {
+      "product_id": "P058",
+      "product_name": "Powerbank",
+      "category": "Elektronik",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P059": {
+      "product_id": "P059",
+      "product_name": "Kursi Lipat",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 5000.0
+    },
+    "P060": {
+      "product_id": "P060",
+      "product_name": "Meja Lipat",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 13000.0
+    },
+    "P061": {
+      "product_id": "P061",
+      "product_name": "Hammock",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P062": {
+      "product_id": "P062",
+      "product_name": "Jerigen",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 4000.0
+    },
+    "P063": {
+      "product_id": "P063",
+      "product_name": "Flysheet",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P064": {
+      "product_id": "P064",
+      "product_name": "Gaiter",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 18000.0
+    },
+    "P065": {
+      "product_id": "P065",
+      "product_name": "Tripod",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 10000.0
+    },
+    "P066": {
+      "product_id": "P066",
+      "product_name": "Tikar",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 12000.0
+    },
+    "P067": {
+      "product_id": "P067",
+      "product_name": "Terpal",
+      "category": "Alat Tambahan",
+      "product_type": "individual_rental",
+      "base_price": 15000.0
+    },
+    "P068": {
+      "product_id": "P068",
+      "product_name": "Hand warmer",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 13000.0
+    },
+    "P069": {
+      "product_id": "P069",
+      "product_name": "Emergency blanket",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 10000.0
+    },
+    "P070": {
+      "product_id": "P070",
+      "product_name": "Foot warmer",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 13000.0
+    },
+    "P071": {
+      "product_id": "P071",
+      "product_name": "Body warmer",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 13000.0
+    },
+    "P072": {
+      "product_id": "P072",
+      "product_name": "Kaos kaki",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 10000.0
+    },
+    "P073": {
+      "product_id": "P073",
+      "product_name": "Jas hujan",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 8000.0
+    },
+    "P074": {
+      "product_id": "P074",
+      "product_name": "Kacamata",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 10000.0
+    },
+    "P075": {
+      "product_id": "P075",
+      "product_name": "Gelas",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 5000.0
+    },
+    "P076": {
+      "product_id": "P076",
+      "product_name": "Bantal Tiup",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 13000.0
+    },
+    "P077": {
+      "product_id": "P077",
+      "product_name": "Baterai",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 1000.0
+    },
+    "P078": {
+      "product_id": "P078",
+      "product_name": "Refill Gas",
+      "category": "Produk Dijual",
+      "product_type": "sold_product",
+      "base_price": 7000.0
+    }
+  },
+  "pop_fallback": [
+    "P035",
+    "P077",
+    "P054",
+    "P037",
+    "P040",
+    "P030",
+    "P042",
+    "P039",
+    "P017",
+    "P044",
+    "P058",
+    "P034",
+    "P038",
+    "P029",
+    "P069",
+    "P052",
+    "P074",
+    "P073",
+    "P057",
+    "P068",
+    "P041",
+    "P065",
+    "P043",
+    "P028",
+    "P072",
+    "P053",
+    "P046",
+    "P059",
+    "P049",
+    "P001",
+    "P060",
+    "P036",
+    "P045",
+    "P070",
+    "P018",
+    "P078",
+    "P047",
+    "P009",
+    "P066",
+    "P015",
+    "P012",
+    "P031",
+    "P051",
+    "P010",
+    "P063",
+    "P076",
+    "P011",
+    "P050",
+    "P062",
+    "P004",
+    "P019",
+    "P024",
+    "P027",
+    "P008",
+    "P071",
+    "P061",
+    "P021",
+    "P048",
+    "P003",
+    "P023",
+    "P002",
+    "P006",
+    "P026",
+    "P013",
+    "P020",
+    "P075",
+    "P032",
+    "P014",
+    "P025",
+    "P033",
+    "P056",
+    "P022",
+    "P005",
+    "P067",
+    "P016",
+    "P007",
+    "P055",
+    "P064"
+  ],
+  "hybrid_weight_nn": 0.65
+}
