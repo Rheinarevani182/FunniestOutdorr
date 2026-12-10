@@ -1,4 +1,4 @@
-const assets=Object.fromEntries(["idle","wave","happy","think","confused","avatar"].map(k=>[k,`/assets/funo-widget/${k}.webp`]));
+const assets=Object.fromEntries(["idle","wave","happy","think","confused","avatar"].map(k=>[k,`/assets/funo/${k}.webp`]));
 const sizes={idle:[472,657],wave:[220,268],happy:[197,260],think:[168,264],confused:[105,76],avatar:[106,76]};let serial=0;
 export function rig(target,motion){const key=motion==='wave'?'wave':motion==='typing'||motion==='thinking'?'think':motion==='happy'?'happy':'idle';const [w,h]=sizes[key];const id='r'+(++serial);const im=`<image href="${assets[key]}" width="${w}" height="${h}"/>`;let content=im;
 if(key==='wave'){const poly='171,94 177,71 187,56 209,57 220,66 219,92 199,108 187,106';content=`<defs><mask id="${id}m"><rect width="220" height="268" fill="white"/><polygon points="${poly}" fill="black"/></mask><clipPath id="${id}c"><polygon points="${poly}"/></clipPath></defs><g mask="url(#${id}m)">${im}</g><g class="wave-hand"><g clip-path="url(#${id}c)">${im}</g></g>`;}

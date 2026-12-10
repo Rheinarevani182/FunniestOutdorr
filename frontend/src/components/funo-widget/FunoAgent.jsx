@@ -3,7 +3,7 @@ import { MessageCircle, Send, X, Minus, RotateCcw, Tent, Mountain, CalendarDays 
 import { rig } from './funoRig.js';
 import './funo.css';
 
-const avatar='/assets/funo-widget/avatar.webp';
+const avatar='/assets/funo/avatar.webp';
 const welcome='Halo, Sobat Outdoor! Aku FUNO, asisten pintar Funniest Outdoor. Aku bisa membantu mencari perlengkapan, memahami tarif sewa, dan menjelaskan cara reservasi. Ada yang bisa kubantu?';
 const suggestions=[['Cari tenda','Saya mencari tenda untuk camping keluarga',Tent],['Rekomendasi perlengkapan','Rekomendasikan perlengkapan untuk pendakian 2 hari',Mountain],['Cara reservasi','Bagaimana cara reservasi dan membayar DP?',CalendarDays]];
 const labels={idle:'Siap membantu',wave:'Halo, Sobat Outdoor!',hover:'Ayo bertualang!',click:'Ayo mulai!',typing:'FUNO memperhatikan',thinking:'FUNO sedang berpikir…',recommend:'Ini rekomendasiku!',happy:'Senang bisa membantu!',error:'Ada kendala, Sobat Outdoor'};
