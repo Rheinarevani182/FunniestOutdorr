@@ -55,13 +55,13 @@ export async function getVariantAvailability(client, { startAt, endAt, excludeBo
   const { startMs, endMs } = parseDateRange(startAt, endAt);
 
   const variantSql = variantIds?.length
-    ? `SELECT id, item_id, label, stock, maintenance FROM item_variants WHERE id = ANY($1) ORDER BY item_id, id`
-    : `SELECT id, item_id, label, stock, maintenance FROM item_variants ORDER BY item_id, id`;
+    ? `SELECT v.id, v.item_id, v.label, v.stock, v.maintenance, i.active FROM item_variants v JOIN items i ON i.id = v.item_id WHERE v.id = ANY($1) ORDER BY v.item_id, v.id`
+    : `SELECT v.id, v.item_id, v.label, v.stock, v.maintenance, i.active FROM item_variants v JOIN items i ON i.id = v.item_id ORDER BY v.item_id, v.id`;
 
   const variantRes = await client.query(variantSql, variantIds?.length ? [variantIds] : []);
 
   const overlapParams = [endAt, startAt];
-  let overlapWhere = `b.status IN ('confirmed', 'rented') AND b.start_at < $1 AND b.end_at > $2`;
+  let overlapWhere = `b.status IN ('confirmed', 'rented') AND b.start_at < $1 AND (b.end_at > $2 OR (b.status = 'rented' AND b.end_at < NOW()))`;
   if (excludeBookingId) {
     overlapParams.push(excludeBookingId);
     overlapWhere += ` AND b.id <> $${overlapParams.length}`;
@@ -72,7 +72,7 @@ export async function getVariantAvailability(client, { startAt, endAt, excludeBo
   }
 
   const overlapRes = await client.query(
-    `SELECT bi.variant_id, bi.quantity, b.start_at, b.end_at
+    `SELECT bi.variant_id, bi.quantity, b.start_at, CASE WHEN b.status = 'rented' AND b.end_at < NOW() THEN GREATEST(b.end_at, $1::timestamptz) ELSE b.end_at END AS end_at
      FROM booking_items bi
      JOIN bookings b ON b.id = bi.booking_id
      WHERE ${overlapWhere}`,
@@ -99,7 +99,7 @@ export async function getVariantAvailability(client, { startAt, endAt, excludeBo
       startMs,
       endMs,
     );
-    const available = Math.max(0, stock - maintenance - allocated);
+    const available = v.active === false ? 0 : Math.max(0, stock - maintenance - allocated);
     return {
       id: v.id,
       item_id: v.item_id,
@@ -153,7 +153,7 @@ export async function assertAvailability(client, { requestedLines, startAt, endA
       const label = nameMap.get(line.variant_id) || line.variant_id;
       throw new AppError(
         409,
-        `Stok ${label} tidak tersedia pada rentang tanggal yang dipilih (tersisa ${info.available} unit).`,
+        `Stok ${label} tidak tersedia pada rentang tanggal yang dipilih.`,
       );
     }
   }

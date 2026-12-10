@@ -6,7 +6,7 @@ import { Button, Empty, Field, Panel, Title } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
 import { useQuote, useResource } from "../../hooks";
 import { api } from "../../services/api";
-import { datePayload, defaultDates, go } from "../../utils";
+import { datePayload, defaultDates, go, wibDateParts } from "../../utils";
 
 export function OrderEditor({ existing, onSaved }) {
   const { items, reload, notify } = useApp(),
@@ -21,8 +21,10 @@ export function OrderEditor({ existing, onSaved }) {
     [dates, setDates] = useState(
       existing
         ? {
-            start: existing.start_at.slice(0, 10),
-            end: existing.end_at.slice(0, 10),
+            start: wibDateParts(existing.start_at).date,
+            end: wibDateParts(existing.end_at).date,
+            time: wibDateParts(existing.start_at).time,
+            endTime: wibDateParts(existing.end_at).time,
           }
         : defaultDates,
     ),
@@ -174,12 +176,7 @@ export function OrderEditor({ existing, onSaved }) {
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
               />
             </div>
-            <Field label="Alamat penyewa">
-              <textarea
-                value={form.address}
-                onChange={(e) => setForm({ ...form, address: e.target.value })}
-              />
-            </Field>
+
             <Field label="Jaminan pengambilan">
               <select
                 value={form.identity_type}

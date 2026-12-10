@@ -9,6 +9,7 @@ export class BookingsHandler {
     this.postBookingHandler = this.postBookingHandler.bind(this);
     this.patchBookingHandler = this.patchBookingHandler.bind(this);
     this.postPaymentHandler = this.postPaymentHandler.bind(this);
+    this.patchOverdueHandler = this.patchOverdueHandler.bind(this);
     this.postReturnHandler = this.postReturnHandler.bind(this);
     this.getPublicBookingByTokenHandler = this.getPublicBookingByTokenHandler.bind(this);
     this.getPublicInvoiceByTokenHandler = this.getPublicInvoiceByTokenHandler.bind(this);
@@ -46,6 +47,8 @@ export class BookingsHandler {
     const updated = await this._service.recordPayment(req.params.id, payload, req.user);
     res.json({ booking: updated });
   }
+
+  async patchOverdueHandler(req,res) {const updated=await this._service.classifyOverdue(req.params.id,req.body,req.user);res.json({booking:updated});}
 
   async postReturnHandler(req, res) {
     const payload = this._validator.validateReturnPayload(req.body);

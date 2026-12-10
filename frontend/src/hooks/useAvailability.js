@@ -1,22 +1,13 @@
-import { useEffect, useState } from "react";
-import { api } from "../services/api";
-import { datePayload } from "../utils";
-
-export function useAvailability(dates, data) {
-  const [availability, setAvailability] = useState([]);
-  useEffect(() => {
-    let alive = true;
-    api(
-      "/availability?start=" +
-        encodeURIComponent(datePayload(dates).start_at) +
-        "&end=" +
-        encodeURIComponent(datePayload(dates).end_at),
-    )
-      .then((r) => alive && setAvailability(r.variants))
-      .catch(() => alive && setAvailability([]));
-    return () => {
-      alive = false;
-    };
-  }, [dates, data]);
-  return availability;
+import {useEffect,useState} from 'react';
+import {api} from '../services/api';
+import {datePayload} from '../utils';
+export function useAvailability(dates,data){
+ const p=datePayload(dates),key=p.start_at+'|'+p.end_at,ready=!!data;
+ const [state,setState]=useState({key:'',variants:[]});
+ useEffect(()=>{if(!ready)return;let alive=true,pending=false;
+ const refresh=async()=>{if(pending||document.visibilityState==='hidden')return;pending=true;try{const r=await api('/availability?start='+encodeURIComponent(p.start_at)+'&end='+encodeURIComponent(p.end_at));if(alive)setState({key,variants:r.variants||[]});}catch{if(alive)setState({key,variants:[]});}finally{pending=false;}};
+ refresh();const timer=setInterval(refresh,5000);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
+ return()=>{alive=false;clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
+ },[key,ready]);
+ return state.key===key?state.variants:[];
 }

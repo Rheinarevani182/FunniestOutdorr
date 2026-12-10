@@ -12,7 +12,7 @@ export function RentalGuide() {
           ],
           [
             "Tanya atau reservasi",
-            "Tanya lewat WhatsApp tanpa login, atau masuk/daftar untuk membuat pesanan. Chat belum menahan stok.",
+            "Tanya lewat WhatsApp atau buat reservasi langsung tanpa akun. Chat belum menahan stok.",
           ],
           [
             "Bayar DP 50%",

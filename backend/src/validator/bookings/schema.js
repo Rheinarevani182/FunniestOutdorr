@@ -51,6 +51,7 @@ export const PaymentPayloadSchema = Joi.object({
 });
 
 export const ReturnPayloadSchema = Joi.object({
+  fee_breakdown: Joi.object({late:Joi.number().integer().min(0).required(),damage:Joi.number().integer().min(0).required(),other:Joi.number().integer().min(0).required()}).optional(),
   fee: Joi.number().integer().min(0).default(0),
   note: Joi.string().trim().max(1000).allow("").optional().default(""),
   conditions: Joi.object().pattern(Joi.string(), Joi.boolean()).default({}),

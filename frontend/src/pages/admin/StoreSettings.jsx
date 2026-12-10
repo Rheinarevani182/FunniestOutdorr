@@ -22,14 +22,16 @@ export function StoreSettings() {
     <>
       <Title
         title="Pengaturan Usaha"
-        description="Perbarui identitas usaha dan aturan tarif sebelum operasional."
+        description="Kelola profil usaha, kontak, dan akun staf."
       />
       <form
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
           try {
-            await api("/settings", form, "PUT");
+            const keys=["name","phone","address","hours","instagram","tiktok","maps","bank_name","bank_account","bank_holder","late_daily","tiers","terms"];
+            const payload=Object.fromEntries(keys.map(k=>[k,form[k]]));
+            await api("/settings", payload, "PUT");
             await reload();
             notify("Pengaturan usaha disimpan.");
             setError("");
@@ -40,7 +42,7 @@ export function StoreSettings() {
           }
         }}
       >
-        <div className="two-col">
+        <div className="fo41-settings-profile">
           <Panel title="Profil usaha">
             <Field
               label="Nama usaha"
@@ -82,85 +84,7 @@ export function StoreSettings() {
               />
             ))}
           </Panel>
-          <Panel title="Tarif & ketentuan">
-            <Notice>
-              DP 50% dari biaya sewa. Tanpa deposit uang. Jaminan KTP/SIM saat
-              pengambilan.
-            </Notice>
-            {[
-              ["bank_name", "Nama bank"],
-              ["bank_account", "Nomor rekening DP"],
-              ["bank_holder", "Atas nama"],
-            ].map(([k, l]) => (
-              <Field
-                key={k}
-                label={l}
-                value={form[k] || ""}
-                onChange={(e) => change(k, e.target.value)}
-              />
-            ))}
-            <Field
-              label="Biaya keterlambatan / hari / pesanan (Rp)"
-              type="number"
-              min="0"
-              value={form.late_daily || 0}
-              onChange={(e) => change("late_daily", Number(e.target.value))}
-            />
-            <p className="muted">
-              Isi 0 untuk mengikuti jumlah tarif harian seluruh barang dalam
-              pesanan. Bagian hari dihitung satu hari.
-            </p>
-            <h4>Pengali tarif menurut durasi</h4>
-            {form.tiers.map((t, i) => (
-              <div className="two-col" key={i}>
-                <Field
-                  label="Mulai hari ke-"
-                  required
-                  type="number"
-                  min="1"
-                  value={t.min_days}
-                  onChange={(e) =>
-                    change(
-                      "tiers",
-                      form.tiers.map((x, j) =>
-                        j === i
-                          ? { ...x, min_days: Number(e.target.value) }
-                          : x,
-                      ),
-                    )
-                  }
-                />
-                <Field
-                  label="Pengali harga"
-                  required
-                  type="number"
-                  min="0.01"
-                  max="2"
-                  step="0.01"
-                  value={t.factor}
-                  onChange={(e) =>
-                    change(
-                      "tiers",
-                      form.tiers.map((x, j) =>
-                        j === i ? { ...x, factor: Number(e.target.value) } : x,
-                      ),
-                    )
-                  }
-                />
-              </div>
-            ))}
-            <small className="muted">
-              0,9 berarti 90% × harga harian × durasi. Sesuaikan dengan tarif
-              asli UMKM.
-            </small>
-            <Field label="Ketentuan sewa">
-              <textarea
-                rows="4"
-                value={form.terms}
-                onChange={(e) => change("terms", e.target.value)}
-              />
-            </Field>
-          </Panel>
+
         </div>
         {error ? <p className="error">{error}</p> : null}
         <div className="save-bar">

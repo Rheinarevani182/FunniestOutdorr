@@ -44,9 +44,9 @@ export function Dashboard() {
       </Title>
       <div className="metrics">
         <Metric
-          label="Pendapatan sewa"
+          label="Total penerimaan"
           value={money(d.revenue)}
-          description="Pendapatan sewa dari pesanan lunas"
+          description="Pembayaran sewa dan biaya tambahan diterima"
           icon={ChartNoAxesCombined}
         />
         <Metric
@@ -70,7 +70,7 @@ export function Dashboard() {
       </div>
       <div className="dashboard-grid">
         <Panel
-          title="Pendapatan sewa"
+          title="Total penerimaan"
           action={<Badge status="available">7 hari terakhir</Badge>}
         >
           <Chart data={d.daily} />
@@ -109,7 +109,7 @@ export function Dashboard() {
           </Link>
         }
       >
-        <BookTable rows={b.data?.bookings.slice(0, 5) || []} />
+        <BookTable rows={b.data?.bookings || []} />
       </Panel>
     </>
   );

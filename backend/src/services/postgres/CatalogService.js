@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { pool, withTransaction } from "../../config/db.js";
-import { InvariantError } from "../../exceptions/index.js";
+import { InvariantError, NotFoundError } from "../../exceptions/index.js";
 import { getVariantAvailability } from "../availability.js";
 import { calculateQuote, getStoreSettings } from "../pricing.js";
 
@@ -123,6 +123,7 @@ export class CatalogService {
     });
   }
 
+  async setActive(id,active){if(typeof active!=='boolean')throw new InvariantError('Status aktif tidak valid.');return withTransaction(async client=>{await client.query('SELECT id FROM item_variants WHERE item_id=$1 ORDER BY id FOR UPDATE',[id]);const {rows}=await client.query('UPDATE items SET active=$2,updated_at=NOW() WHERE id=$1 RETURNING id,active',[id,active]);if(!rows.length)throw new NotFoundError('Produk tidak ditemukan.');return rows[0];});}
   async upsertItem(payload) {
     for (const v of payload.variants) {
       if (v.maintenance > v.stock) {

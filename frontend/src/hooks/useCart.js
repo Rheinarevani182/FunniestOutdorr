@@ -1,42 +1,27 @@
-import { useEffect, useState } from "react";
-import { defaultDates, go, stored } from "../utils";
+import { useEffect, useMemo, useState } from 'react';
+import { defaultDates, go, stored } from '../utils';
+import { loadCart, combinedCart, selectCartPackage, editCombinedCart } from '../utils/cartState';
 
 export function useCart(notify) {
-  const [cart, setCart] = useState(() => stored("fo-cart-v2", [])),
-    [dates, setDates] = useState(() => stored("fo-dates-v2", defaultDates)),
-    [bundle, setBundle] = useState(() => stored("fo-bundle-v2", ""));
-  useEffect(() => {
+  const [state,setState] = useState(()=>loadCart(stored('fo-cart-origin-v1',null),stored('fo-cart-v2',[]),stored('fo-bundle-v2','')));
+  const [dates,setDates] = useState(()=>stored('fo-dates-v2',defaultDates));
+  const cart=useMemo(()=>combinedCart(state),[state]);
+  useEffect(()=>{
     try {
-      localStorage.setItem("fo-cart-v2", JSON.stringify(cart));
-      localStorage.setItem("fo-dates-v2", JSON.stringify(dates));
-      localStorage.setItem("fo-bundle-v2", JSON.stringify(bundle));
+      localStorage.setItem('fo-cart-origin-v1',JSON.stringify({...state,version:1}));
+      localStorage.setItem('fo-cart-v2',JSON.stringify(cart));
+      localStorage.setItem('fo-bundle-v2',JSON.stringify(state.bundle));
+      localStorage.setItem('fo-dates-v2',JSON.stringify(dates));
     } catch {}
-  }, [cart, dates, bundle]);
-  const add = (variant_id, quantity = 1) => {
-    setCart((prev) =>
-      prev.some((x) => x.variant_id === variant_id)
-        ? prev.map((x) =>
-            x.variant_id === variant_id
-              ? { ...x, quantity: Math.min(100, x.quantity + quantity) }
-              : x,
-          )
-        : [...prev, { variant_id, quantity }],
-    );
-    notify("Perlengkapan ditambahkan ke keranjang.");
+  },[state,cart,dates]);
+  const setCart=next=>setState(s=>editCombinedCart(s,typeof next==='function'?next(combinedCart(s)):next));
+  const setBundle=id=>{if(!id)setState(s=>selectCartPackage(s,null));};
+  const add=(variant_id,quantity=1)=>{
+    setCart(prev=>prev.some(x=>x.variant_id===variant_id)?prev.map(x=>x.variant_id===variant_id?{...x,quantity:Math.min(100,x.quantity+Number(quantity))}:x):[...prev,{variant_id,quantity:Number(quantity)}]);
+    notify('Perlengkapan ditambahkan ke keranjang.');
   };
-  const addBundle = (b) => {
-    setCart((prev) => {
-      const m = new Map(prev.map((x) => [x.variant_id, x.quantity]));
-      for (const l of b.recipe)
-        m.set(
-          l.variant_id,
-          Math.min(100, (m.get(l.variant_id) || 0) + l.quantity),
-        );
-      return [...m].map(([variant_id, quantity]) => ({ variant_id, quantity }));
-    });
-    setBundle(b.id);
-    notify("Paket ditambahkan. Stok diperiksa sesuai jadwalmu.");
-    go("/keranjang");
-  };
-  return { cart, setCart, dates, setDates, bundle, setBundle, add, addBundle };
+  const selectPackage=b=>setState(s=>selectCartPackage(s,b));
+  const previewPackage=b=>combinedCart(selectCartPackage(state,b));
+  const addBundle=b=>{selectPackage(b);go('/keranjang');};
+  return {cart,setCart,dates,setDates,bundle:state.bundle,setBundle,add,addBundle,selectPackage,previewPackage,legacyPackage:state.legacy};
 }

@@ -1,3 +1,4 @@
+import { getRevenueReport } from "../revenue.js";
 import { pool } from "../../config/db.js";
 
 function toWibDateKey(date) {
@@ -5,7 +6,7 @@ function toWibDateKey(date) {
 }
 
 export class AdminService {
-  async getAnalytics({ from: rawFrom, to: rawTo }) {
+  async getAnalytics({ from: rawFrom, to: rawTo, receiptKind, receiptPage, receiptExport }) {
     const from =
       typeof rawFrom === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawFrom) ? rawFrom : null;
     const to =
@@ -75,14 +76,14 @@ export class AdminService {
       });
     }
 
+    const receipts=await getRevenueReport(pool,from,to,{kind:receiptKind,page:receiptPage,export:receiptExport});
     return {
-      revenue: Number(s.revenue),
+      ...receipts,
       orders: Number(s.orders),
       pending: Number(s.pending),
       active: Number(s.active),
       unreturned: Number(s.unreturned),
       averageRental: Number(s.average_rental),
-      daily,
       top: topRes.rows.map((r) => ({
         id: r.id,
         name: r.name,

@@ -26,7 +26,7 @@ export function Choose({ product, onClose, onAdd, stock }) {
       </div>
       <p className="muted">
         {v
-          ? v.available + " unit tersedia untuk jadwalmu."
+          ? (v.available > 0 && product.active ? "Tersedia" : "Stok Full Disewa")
           : "Stok diperiksa saat transaksi disimpan."}
       </p>
       <Field
@@ -43,7 +43,7 @@ export function Choose({ product, onClose, onAdd, stock }) {
           !Number.isInteger(qty) ||
           qty < 1 ||
           qty > 100 ||
-          !v ||
+          !product.active || !v ||
           qty > v.available
         }
         onClick={() => {

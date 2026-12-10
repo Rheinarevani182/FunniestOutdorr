@@ -44,7 +44,6 @@ export function Home() {
 
   const filtered = items.filter(
     (p) =>
-      p.active &&
       (cat === "Semua" || p.category === cat) &&
       (!result || result.ids.includes(p.id)),
   );
@@ -191,7 +190,7 @@ export function Home() {
             [
               CheckCircle2,
               "Reservasi atau tanya admin",
-              "Tanya lewat WhatsApp, atau masuk dan bayar DP 50% agar alat di-keep.",
+              "Reservasi tanpa akun atau tanya WhatsApp. Bayar DP 50% agar alat di-keep.",
             ],
             [
               Tent,

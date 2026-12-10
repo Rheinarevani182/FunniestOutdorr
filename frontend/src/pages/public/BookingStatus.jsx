@@ -1,143 +1,24 @@
-import React from "react";
-import { CheckCircle2, Copy } from "lucide-react";
-import { Summary } from "../../components/booking";
-import {
-  Badge,
-  Button,
-  Empty,
-  Link,
-  Loading,
-  Notice,
-  Panel,
-} from "../../components/ui";
-import { useApp } from "../../context/AppContext";
-import { useResource } from "../../hooks";
-import { fmt, money } from "../../utils";
-
-export function BookingStatus({ token }) {
-  const { data, error, refresh } = useResource("/booking/" + token, {
-      pollMs: 5000,
-    }),
-    { notify } = useApp();
-  if (error) return <Empty title={error} />;
-  if (!data) return <Loading />;
-  const b = data.booking,
-    s = data.settings;
-  return (
-    <div className="container page status-page">
-      <div className="success-mark">
-        <CheckCircle2 size={42} />
-      </div>
-      <h1>
-        {b.status === "pending"
-          ? "Selesaikan DP untuk mengamankan alat"
-          : "Reservasimu sudah tercatat!"}
-      </h1>
-      <p className="muted">
-        Simpan kode dan tautan ini untuk melihat perkembangan pesanan.
-      </p>
-      <h2>{b.code}</h2>
-      <Badge status={b.status} />
-      <div className="checkout-grid">
-        <Panel title="Detail reservasi">
-          <div className="pair">
-            <span>Penyewa</span>
-            <strong>{b.customer_name}</strong>
-          </div>
-          <div className="pair">
-            <span>Ambil</span>
-            <strong>{fmt(b.start_at)}</strong>
-          </div>
-          <div className="pair">
-            <span>Kembali</span>
-            <strong>{fmt(b.end_at)}</strong>
-          </div>
-          {b.items.map((l) => (
-            <div className="pair" key={l.variant_id}>
-              <span>
-                {l.name} · {l.label}
-              </span>
-              <strong>× {l.quantity}</strong>
-            </div>
-          ))}
-          <hr />
-          <Notice>
-            {b.status === "pending"
-              ? `DP 50%: ${money(Math.ceil(b.rental / 2))}. Belum di-keep; stok dicek kembali saat admin memverifikasi DP.`
-              : "DP sudah tercatat, alat di-keep sesuai jadwal."}
-          </Notice>
-          {b.status === "pending" && (
-            <Panel title="Pembayaran DP via transfer">
-              {s.bank_account ? (
-                <>
-                  <p>
-                    {s.bank_name} · <strong>{s.bank_account}</strong>
-                  </p>
-                  <p>Atas nama {s.bank_holder}</p>
-                  <p>
-                    Transfer DP {money(Math.ceil(b.rental / 2))}, lalu
-                    konfirmasi kepada admin dengan kode {b.code}. Admin
-                    memeriksa penerimaan dana sebelum mengaktifkan reservasi.
-                  </p>
-                </>
-              ) : (
-                <p>
-                  Hubungi admin untuk cek ketersediaan terakhir dan memperoleh
-                  rekening DP. Pembayaran diverifikasi admin.
-                </p>
-              )}
-            </Panel>
-          )}
-          <p className="muted">{s.address}</p>
-          {s.phone ? (
-            <a
-              className="btn full"
-              href={
-                "https://wa.me/" +
-                s.phone +
-                "?text=" +
-                encodeURIComponent(
-                  `Halo Funniest Outdoor, saya ingin konfirmasi DP pesanan ${b.code}. Nama: ${b.customer_name}. Barang: ${b.items.map((l) => l.name + " × " + l.quantity).join(", ")}. Jadwal ${fmt(b.start_at)} – ${fmt(b.end_at)}. DP 50%: ${money(Math.ceil(b.rental / 2))}. Mohon cek ketersediaan dan verifikasi pembayaran saya.`,
-                )
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
-              Konfirmasi melalui WhatsApp
-            </a>
-          ) : (
-            <Notice>
-              Simpan kode {b.code}. Staf akan mengonfirmasi reservasimu, dan
-              statusnya otomatis diperbarui di halaman ini.
-            </Notice>
-          )}
-          <div className="actions">
-            <Button variant="outline" onClick={refresh}>
-              Perbarui Status
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() =>
-                navigator.clipboard
-                  .writeText(location.href)
-                  .then(() => notify("Tautan reservasi disalin."))
-                  .catch(() => notify("Salin alamat halaman dari browser."))
-              }
-            >
-              <Copy size={16} />
-              Salin Tautan
-            </Button>
-          </div>
-        </Panel>
-        <Summary quote={b}>
-          <Link className="btn full" to={"/nota/" + token}>
-            Lihat Nota Digital
-          </Link>
-          <Link className="text-button" to="/">
-            Kembali ke beranda
-          </Link>
-        </Summary>
-      </div>
-    </div>
-  );
+import React,{useEffect,useRef,useState} from 'react';
+import {Copy,CheckCircle2,RefreshCw,MessageCircle,Download} from 'lucide-react';
+import {ItemBreakdown} from '../../components/booking/ItemBreakdown';
+import {PaymentBadge} from '../../components/ui/PaymentBadge';
+import {Button,Empty,Link,Loading,Notice,Panel} from '../../components/ui';
+import {useApp} from '../../context/AppContext';
+import {useResource} from '../../hooks';
+import {fmt,money,waLink} from '../../utils';
+import {paymentState,collateralText} from '../../utils/rentalFlow';
+import {publicLink,storePhone,isLocalLink} from '../../utils/paymentLinks';
+export function BookingStatus({token}){
+ const {data,error,refresh,updatedAt}=useResource('/booking/'+encodeURIComponent(token),{pollMs:3000});
+ const {notify}=useApp();const [copied,setCopied]=useState(false),input=useRef(null);
+ useEffect(()=>{if(data?.booking?.token)try{localStorage.setItem('fo-last-booking',data.booking.token);}catch{}},[data?.booking?.token]);
+ if(!data)return error?<Empty title={error}><Button onClick={refresh}>Coba Lagi</Button></Empty>:<Loading/>;
+ const b=data.booking,s=data.settings,p=paymentState(b),dp=Math.ceil(b.rental/2),remaining=Math.max(0,b.total-b.paid),dpRemaining=Math.max(0,dp-b.paid),link=publicLink('/booking/'+encodeURIComponent(token)),phone=storePhone(s);
+ const payable=['pending','confirmed','rented'].includes(b.status),showDP=payable&&dpRemaining>0,local=isLocalLink(link);
+ const copy=async()=>{try{await navigator.clipboard.writeText(link);setCopied(true);notify('Tautan Lacak Sewa disalin.');}catch{input.current?.focus();input.current?.select();notify('Salin tautan yang dipilih secara manual.');}};
+ const text=`Halo Funniest Outdoor, saya ingin konfirmasi pembayaran DP.\nKode: ${b.code}\nNama: ${b.customer_name}\nNominal DP yang diminta: ${money(dpRemaining)}\nSaya akan melampirkan bukti pembayaran pada chat ini. Mohon cek pembayaran masuk dan konfirmasi reservasi. `+(local?'':'\n\n'+link);
+ return <div className="container page fo-checkout fo3-booking"><div className="fo3-booking-head"><CheckCircle2 size={30}/><div><h1>Detail reservasi</h1><small>{b.code}</small></div><PaymentBadge booking={b}/></div>{error&&<Notice>Data terakhir ditampilkan. {error}</Notice>}<div className="checkout-grid"><div>
+ {showDP&&<Panel title="1. Bayar DP melalui QRIS"><div className="fo3-dp-amount"><small>DP yang harus dibayar</small><strong>{money(dpRemaining)}</strong></div><img className="fo3-qris" src="/assets/qris-funniest.webp" alt="QRIS resmi yang diberikan Funniest Outdoor" width="1135" height="1600"/><a className="btn outline full" download="QRIS-FunniestOutdoor.webp" href="/assets/qris-funniest.webp"><Download size={17}/> Simpan QRIS</a><p className="muted">Scan dengan aplikasi pembayaran atau gunakan gambar QRIS dari galeri HP. Masukkan nominal di atas dan pastikan nama merchant sesuai sebelum membayar.</p><hr/><h3>2. Kirim bukti pembayaran</h3><p>Buka WhatsApp, lampirkan bukti transfer/QRIS secara manual, lalu kirim. Admin/kasir akan memeriksa uang masuk dan mencatat DP di website. Pembayaran belum dianggap berhasil sebelum diverifikasi.</p>{phone?<a className="btn full fo3-wa" href={waLink(phone,text)} target="_blank" rel="noopener noreferrer"><MessageCircle size={19}/> Kirim Bukti & Konfirmasi DP</a>:<Notice>Nomor WhatsApp usaha belum diatur. Hubungi pengelola untuk konfirmasi.</Notice>}</Panel>}
+ {!showDP&&<Panel title="Status pembayaran"><PaymentBadge booking={b}/><p>{b.status==='cancelled'?'Reservasi dibatalkan.':b.status==='returned'?'Sewa selesai, barang sudah dikembalikan.':p.key==='paid'?'Pembayaran lunas. '+(b.status==='pending'?'Tunggu konfirmasi ketersediaan admin.':'Ikuti jadwal pengambilan.'):b.status==='pending'?'Pembayaran tercatat. Admin masih perlu mengonfirmasi ketersediaan barang.':'DP tercatat. Lunasi sisanya saat pengambilan.'}</p></Panel>}
+ <Panel title="Jadwal sewa"><div className="fo3-schedule"><div><small>Pengambilan barang</small><strong>{fmt(b.start_at)}</strong></div><div><small>Pengembalian barang</small><strong>{fmt(b.end_at)}</strong></div></div><p className="muted">{b.days} hari sewa · 24 jam per hari</p></Panel><Panel title="Data penyewa"><div className="fo3-schedule"><div><small>Nama penyewa</small><strong>{b.customer_name}</strong></div><div><small>Jaminan saat ambil</small><strong>{b.identity_type}</strong></div></div>{b.note&&<p><strong>Catatan:</strong> {b.note}</p>}<p className="muted">{collateralText}</p></Panel><Panel title="Barang yang disewa"><ItemBreakdown lines={b.items} quote={b}/></Panel></div><div><Panel title="Ringkasan pembayaran"><PaymentBadge booking={b}/><div className="pair"><span>Total sewa</span><strong>{money(b.total)}</strong></div><div className="pair"><span>DP minimal</span><strong>{money(dp)}</strong></div><div className="pair"><span>Sudah dibayar</span><strong>{money(b.paid)}</strong></div><div className="pair grand"><span>Sisa pembayaran</span><strong>{money(remaining)}</strong></div><Button variant="outline full" onClick={refresh}><RefreshCw size={16}/> Perbarui status</Button><small className="muted">Otomatis diperbarui setiap 3 detik saat halaman aktif{updatedAt?' · '+updatedAt.toLocaleTimeString('id-ID'):''}.</small><Link className="btn outline full" to={'/nota/'+token}>Lihat Nota Digital</Link></Panel><div className="fo-track"><strong>Simpan tautan Lacak Sewa</strong><p>Simpan tautan pribadi untuk melihat status pembayaran dan jadwal tanpa login.</p><input ref={input} aria-label="Tautan reservasi" value={link} readOnly onFocus={e=>e.target.select()}/><Button className="full" onClick={copy}><Copy size={17}/>{copied?'Tautan disalin':'Salin Tautan Reservasi'}</Button>{local&&<small className="muted">Alamat lokal hanya dapat dibuka dari perangkat yang menjalankan server.</small>}</div></div></div></div>;
 }

@@ -1,3 +1,4 @@
+import { validateExtraFees } from "../revenue.js";
 import crypto from "node:crypto";
 import { pool, withTransaction } from "../../config/db.js";
 import {
@@ -52,9 +53,12 @@ export class BookingsService {
   }
 
   async createBooking(payload, user) {
-    const isStaff = ["admin", "cashier"].includes(user.role);
+    const isStaff = ["admin", "cashier"].includes(user?.role);
+    if(payload.source === "pos"&&!isStaff) throw new InvariantError("Transaksi POS hanya untuk staf.");
     const source = payload.source === "pos" && isStaff ? "pos" : "web";
     const phone = normalizePhone(payload.phone);
+    const duration=Date.parse(payload.end_at)-Date.parse(payload.start_at);
+    if(!Number.isFinite(duration)||duration<86400000||duration%86400000!==0)throw new InvariantError("Durasi harus kelipatan 24 jam.");
 
     return withTransaction(async (client) => {
       const quote = await calculateQuote(client, {
@@ -84,7 +88,7 @@ export class BookingsService {
           id,
           code,
           token,
-          source === "web" ? user.id : null,
+          source === "web" && user?.role === "customer" ? user.id : null,
           source,
           payload.customer_name,
           phone,
@@ -130,7 +134,7 @@ export class BookingsService {
           source === "pos"
             ? `Transaksi kasir dibuat (${quote.items.length} jenis barang, ${quote.days} hari)`
             : `Reservasi website dibuat (${quote.items.length} jenis barang, ${quote.days} hari)`,
-          user.name,
+          user?.role === "customer" ? user.name : source === "pos" ? user.name : "Pelanggan website",
         ],
       );
 
@@ -149,6 +153,7 @@ export class BookingsService {
         throw new NotFoundError("Pesanan tidak ditemukan.");
       }
 
+      if (["unreturned","lost"].includes(existing.overdue_disposition)) throw new ConflictError("Ubah klasifikasi ke Terlambat dahulu sebelum mengedit pesanan.");
       if (body.status) {
         const currentStatus = existing.status;
         const nextStatus = body.status;
@@ -384,6 +389,19 @@ export class BookingsService {
         [bookingId, amount],
       );
 
+
+      if (existing.status === "pending" && Number(existing.paid) + amount >= Math.ceil(Number(existing.rental)/2)) {
+        const lines = await client.query("SELECT variant_id, quantity FROM booking_items WHERE booking_id=$1",[bookingId]);
+        let canConfirm = true;
+        try {
+          await assertAvailability(client, { requestedLines:lines.rows.map(r=>({variant_id:r.variant_id,quantity:Number(r.quantity)})), startAt:existing.start_at,endAt:existing.end_at,excludeBookingId:bookingId,lockRows:true });
+        } catch (e) {
+          if (e.status !== 409 && e.statusCode !== 409) throw e;
+          canConfirm = false;
+        }
+        if (canConfirm) await client.query("UPDATE bookings SET status='confirmed', updated_at=NOW() WHERE id=$1",[bookingId]);
+        await client.query("INSERT INTO booking_logs (booking_id,action,actor) VALUES ($1,$2,$3)",[bookingId,canConfirm?"DP terverifikasi; reservasi dikonfirmasi otomatis.":"Pembayaran tercatat; stok tidak cukup. Admin perlu menyelesaikan konflik sebelum serah terima.",user.name]);
+      }
       await client.query(
         "INSERT INTO booking_logs (booking_id, action, actor) VALUES ($1, $2, $3)",
         [
@@ -397,7 +415,13 @@ export class BookingsService {
     });
   }
 
-  async processReturn(bookingId, { fee, note, conditions, settled, identity_returned }, user) {
+  async classifyOverdue(id,body,user) {
+    const disposition=body?.disposition,note=typeof body?.note==='string'?body.note.trim():'';
+    if(!['late','unreturned','lost'].includes(disposition)||note.length<5||note.length>1000)throw new InvariantError('Klasifikasi dan alasan tidak valid.');
+    return withTransaction(async client=>{const {rows}=await client.query('SELECT * FROM bookings WHERE id=$1 FOR UPDATE',[id]);const b=rows[0];if(!b)throw new NotFoundError('Pesanan tidak ditemukan.');if(b.status!=='rented'||Date.parse(b.end_at)>=Date.now())throw new ConflictError('Hanya penyewaan terlambat yang dapat diklasifikasikan.');await client.query('UPDATE bookings SET overdue_disposition=$2,overdue_note=$3,version=version+1,updated_at=NOW() WHERE id=$1',[id,disposition,note]);await client.query('INSERT INTO booking_logs (booking_id,action,actor) VALUES ($1,$2,$3)',[id,'Klasifikasi: '+({late:'Terlambat',unreturned:'Tidak kembali',lost:'Hilang'})[disposition]+' — '+note,user.name]);return getBookingById(client,id);});
+  }
+
+  async processReturn(bookingId, { fee, fee_breakdown, note, conditions, settled, identity_returned }, user) {
     if (!settled || !identity_returned) {
       throw new InvariantError(
         "Pastikan seluruh alat diperiksa, biaya tambahan dilunasi, dan jaminan KTP/SIM telah dikembalikan.",
@@ -419,8 +443,10 @@ export class BookingsService {
         );
       }
 
-      const returnDetails = {
+      let fees; try { fees=validateExtraFees(fee,fee_breakdown); } catch(e) { throw new InvariantError(e.message); }
+    const returnDetails = {
         fee,
+        ...(fee_breakdown ? {fee_breakdown:fees} : {}),
         deposit_returned: 0,
         extra_due: 0,
         note: note || "Seluruh perlengkapan kembali lengkap dan diperiksa.",
@@ -430,7 +456,7 @@ export class BookingsService {
 
       await client.query(
         `UPDATE bookings
-         SET status = 'returned',
+         SET status = 'returned', overdue_disposition='late', overdue_note='',
              return_details = $2,
              returned_at = NOW(),
              version = version + 1,

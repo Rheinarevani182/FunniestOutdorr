@@ -1,144 +1,31 @@
-import React, { useState } from "react";
-import { Download } from "lucide-react";
-import { Chart, Metric } from "../../components/admin";
-import {
-  Button,
-  Empty,
-  Field,
-  Loading,
-  Notice,
-  Panel,
-  Title,
-} from "../../components/ui";
-import { useResource } from "../../hooks";
-import { csv, money } from "../../utils";
-
-export function Analytics() {
-  const [from, setFrom] = useState(""),
-    [to, setTo] = useState(""),
-    { data: d, error } = useResource("/analytics?from=" + from + "&to=" + to);
-  if (error) return <Notice>{error}</Notice>;
-  if (!d) return <Loading />;
-  return (
-    <>
-      <Title
-        title="Analisis Bisnis"
-        description="Laporan berdasarkan data transaksi yang tersimpan."
-      >
-        <Button
-          variant="outline"
-          onClick={() =>
-            csv("analisis-funniest.csv", [
-              ["Metrik", "Nilai"],
-              ["Pendapatan sewa", d.revenue],
-              ["Pesanan", d.orders],
-              ["Sewa aktif", d.active],
-              ["Penyewa belum mengembalikan", d.unreturned],
-              [],
-              ["Produk", "Jumlah disewa", "Nilai sewa sebelum diskon"],
-              ...d.top.map((p) => [p.name, p.quantity, p.amount]),
-            ])
-          }
-        >
-          <Download size={17} />
-          Unduh Laporan
-        </Button>
-      </Title>
-      <div className="report-filters">
-        <Field label="Dari tanggal">
-          <input
-            type="date"
-            value={from}
-            onChange={(e) => setFrom(e.target.value)}
-          />
-        </Field>
-        <Field label="Sampai tanggal">
-          <input
-            type="date"
-            value={to}
-            onChange={(e) => setTo(e.target.value)}
-          />
-        </Field>
-        <Button
-          variant="outline"
-          onClick={() => {
-            setFrom("");
-            setTo("");
-          }}
-        >
-          Semua periode
-        </Button>
-      </div>
-      <div className="metrics">
-        <Metric
-          label="Pendapatan sewa"
-          value={money(d.revenue)}
-          description="Pendapatan sewa dari pesanan lunas"
-        />
-        <Metric
-          label="Pesanan tercatat"
-          value={d.orders}
-          description="Selain pembatalan"
-        />
-        <Metric
-          label="Sedang disewa"
-          value={d.active}
-          description="Alat dibawa pelanggan"
-        />
-        <Metric
-          label="Penyewa belum kembali"
-          value={d.unreturned}
-          description="Buka daftar untuk melihat detail"
-        />
-      </div>
-      <div className="dashboard-grid">
-        <Panel title="Tren pendapatan">
-          <Chart data={d.daily} />
-          <p className="muted">
-            7 hari terakhir yang termasuk periode dipilih.
-          </p>
-        </Panel>
-        <Panel title="Indikator operasional">
-          <div className="pair">
-            <span>Menunggu konfirmasi</span>
-            <strong>{d.pending} pesanan</strong>
-          </div>
-          <div className="pair">
-            <span>Rata-rata nilai sewa</span>
-            <strong>{money(d.averageRental)}</strong>
-          </div>
-          <Notice>
-            Pantau daftar barang disewa untuk melihat pelanggan yang belum
-            mengembalikan dan biaya keterlambatan.
-          </Notice>
-        </Panel>
-      </div>
-      <Panel title="Performa perlengkapan">
-        {d.top.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Perlengkapan</th>
-                  <th>Unit disewa</th>
-                  <th>Nilai sewa sebelum diskon</th>
-                </tr>
-              </thead>
-              <tbody>
-                {d.top.map((p) => (
-                  <tr key={p.id}>
-                    <td>{p.name}</td>
-                    <td>{p.quantity}</td>
-                    <td>{money(p.amount)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <Empty title="Belum ada data pada periode ini" />
-        )}
-      </Panel>
-    </>
-  );
+import React,{useEffect,useState} from 'react';
+import {ArrowDownRight,Download,Wallet,ReceiptText,Package,CalendarDays,ChevronDown} from 'lucide-react';
+import {Chart,BookTable} from '../../components/admin';
+import {Pager} from '../../components/admin/Pager';
+import {Button,Empty,Field,Loading,Notice,Panel,Title,Link,Modal} from '../../components/ui';
+import {useResource} from '../../hooks';
+import {api} from '../../services/api';
+import {csv,money,fmt} from '../../utils';
+import {wibDay} from '../../utils/adminView';
+const labels={rental:'Pembayaran sewa',late:'Keterlambatan',damage:'Kerusakan barang',other:'Biaya lain',legacy:'Biaya lama (belum dirinci)'};
+const titleOf={all:'Semua uang masuk',rental:'Pembayaran sewa',extra:'Biaya tambahan',orders:'Daftar pesanan',late:'Biaya keterlambatan',damage:'Biaya kerusakan',other:'Biaya lain',legacy:'Biaya lama (belum dirinci)',web:'Pemasukan dari website',pos:'Pemasukan dari kasir'};
+const channel=r=>r.source==='pos'?'Kasir':'Website';
+const method=r=>r.method==='cash'?'Tunai':r.method==='transfer'?'Transfer / QRIS':r.method==='return'?'Dibayar saat pengembalian':r.method||'-';
+export function Analytics(){
+ const [from,setFrom]=useState(''),[to,setTo]=useState(''),[kind,setKind]=useState('all'),[page,setPage]=useState(1),[detail,setDetail]=useState(null),[exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
+ const invalid=!!(from&&to&&from>to),range='from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to),rangeKey=from+'|'+to;
+ const receiptKind=kind==='orders'?'all':kind;
+ const {data,error,refresh}=useResource(invalid?null:'/analytics?'+range+'&receiptKind='+receiptKind+'&receiptPage='+page,{pollMs:10000});
+ const orders=useResource(kind==='orders'&&!invalid?'/bookings':null,{pollMs:10000});
+ const [snapshot,setSnapshot]=useState(null);
+ useEffect(()=>{if(data)setSnapshot({key:rangeKey,data});},[data,rangeKey]);
+ const d=data||(snapshot?.key===rangeKey?snapshot.data:null),sources=d?.revenueSources||{},rows=data?.revenueRows||[];
+ const current=Number(data?.receiptPage||1),count=Number(data?.receiptCount||0),pages=Number(data?.receiptPages||1);
+ const changeRange=(setter,value)=>{setter(value);setPage(1);setDetail(null);};
+ const select=k=>{setKind(k);setPage(1);setDetail(null);setExportError('');};
+ const jump=k=>{select(k);requestAnimationFrame(()=>document.getElementById('fo4-income-details')?.scrollIntoView({behavior:'smooth',block:'start'}));};
+ const exportRows=async()=>{setExporting(true);setExportError('');try{const r=await api('/analytics?'+range+'&receiptKind='+receiptKind+'&receiptExport=1');csv('pendapatan-funniest.csv',[['Tanggal','Kode','Pelanggan','Sumber','Jenis','Metode','Nominal'],...(r.revenueRows||[]).map(x=>[fmt(x.event_at),x.code,x.customer_name,channel(x),labels[x.kind]||x.kind,method(x),x.amount])]);}catch(e){setExportError(e.message);}finally{setExporting(false);}};
+ const orderRows=(orders.data?.bookings||[]).filter(b=>b.status!=='cancelled'&&(!from||wibDay(b.created_at)>=from)&&(!to||wibDay(b.created_at)<=to));
+ const cards=d?[['all','Total uang masuk',money(d.revenue),Wallet,'Sewa + biaya tambahan'],['rental','Uang sewa',money(sources.rental||0),ReceiptText,'DP dan pelunasan'],['extra','Biaya tambahan',money(Number(d.revenue||0)-Number(sources.rental||0)),Package,'Kerusakan, terlambat, lainnya'],['orders','Jumlah pesanan',d.orders,CalendarDays,'Pesanan dibuat pada periode ini']]:[];
+ return <div className="fo4-analytics"><Title title="Laporan Pendapatan" description="Lihat uang yang masuk dan siapa yang membayar. Ketuk ringkasan untuk melihat rinciannya."/><div className="fo4-filter fo4-period"><Field label="Dari tanggal" type="date" value={from} onChange={e=>changeRange(setFrom,e.target.value)}/><Field label="Sampai tanggal" type="date" value={to} onChange={e=>changeRange(setTo,e.target.value)}/><Button variant="outline" onClick={()=>{setFrom('');setTo('');setPage(1);setDetail(null);}}>Semua periode</Button><Button variant="outline" onClick={refresh}>Perbarui</Button></div>{invalid?<Notice>Tanggal mulai harus sebelum atau sama dengan tanggal akhir.</Notice>:!d?(error?<Notice>{error}</Notice>:<Loading/>):<>{error&&<Notice>{error}</Notice>}<div className="fo4-income-cards">{cards.map(([key,label,value,Icon,desc])=><button type="button" key={key} className={'fo4-income-card '+key+(kind===key||(key==='extra'&&['late','damage','other','legacy'].includes(kind))?' selected':'')} aria-pressed={kind===key} onClick={()=>jump(key)}><span className="fo4-income-label">{label}<Icon size={19}/></span><strong>{value}</strong><small>{desc}</small><span className="fo4-income-link">Lihat detail <ArrowDownRight size={15}/></span></button>)}</div><section id="fo4-income-details" className="fo4-income-section"><Panel title={titleOf[kind]} action={kind!=='orders'&&<Button variant="outline" disabled={exporting||!data||!count} onClick={exportRows}><Download size={16}/> {exporting?'Mengunduh…':'CSV'}</Button>}><div className="fo4-receipt-filters" role="group" aria-label="Sumber pendapatan">{[['all','Semua'],['rental','Sewa'],['extra','Tambahan'],['late','Terlambat'],['damage','Kerusakan'],['other','Lainnya'],...(sources.legacy>0?[['legacy','Biaya lama']]:[]),['web','Website'],['pos','Kasir'],['orders','Pesanan']].map(([key,label])=><button type="button" key={key} className={'fo4-state '+(kind===key?'confirmed selected':'all')} aria-pressed={kind===key} onClick={()=>select(key)}>{label}</button>)}</div>{kind==='orders'?<>{orders.error&&<Notice>{orders.error}</Notice>}{!orders.data?<Loading/>:<><BookTable key={rangeKey} rows={orderRows}/><small className="muted">Maksimal 500 pesanan terbaru; jumlah pada ringkasan dihitung dari seluruh periode.</small></>}</>:<>{exportError&&<Notice>{exportError}</Notice>}<p className="fo4-receipt-total"><span>Total kategori ini</span><strong>{data?money(data.receiptTotal):'…'}</strong></p>{!data?<Loading/>:rows.length?<><div className="fo4-receipt-head"><span>Transaksi</span><span>Jenis pemasukan</span><span>Uang masuk</span><span>Aksi</span></div><div className="fo4-receipts">{rows.map(r=><article className="fo4-receipt-row" key={r.id}><div><strong>{r.customer_name}</strong><small>{r.code} · {channel(r)}</small><small>{fmt(r.event_at)}</small></div><div><span className={'fo4-state '+(r.kind==='rental'?'confirmed':r.kind==='damage'?'cancelled':'late')}>{labels[r.kind]||r.kind}</span><small>{method(r)}</small></div><strong className="fo4-receipt-money">{money(r.amount)}</strong><button type="button" className="btn outline" onClick={()=>setDetail(r)}>Detail</button></article>)}</div><Pager page={current} pages={pages} total={count} label="penerimaan" onPage={setPage}/></>:<Empty title="Belum ada uang masuk pada pilihan ini"/>}<small className="muted">Satu pembayaran DP atau pelunasan = satu catatan. CSV berisi maksimal 500 penerimaan sesuai filter, bukan hanya halaman aktif.</small></>}</Panel></section><details className="fo4-disclosure"><summary>Uang masuk dari mana? <ChevronDown size={18}/></summary><div className="fo4-source-list">{Object.entries(labels).map(([k,label])=><button type="button" key={k} onClick={()=>jump(k)}><span>{label}</span><strong>{money(sources[k]||0)}</strong><ArrowDownRight size={16}/></button>)}<hr/>{[['web','Website'],['pos','Kasir']].map(([k,label])=><button type="button" key={k} onClick={()=>jump(k)}><span>{label}</span><strong>{money(d.revenueChannels?.[k]||0)}</strong><ArrowDownRight size={16}/></button>)}</div><p className="muted small">Hanya uang yang telah dicatat sebagai diterima. Pesanan dibatalkan tidak dihitung; biaya lama tidak dikira-kira.</p></details><details className="fo4-disclosure"><summary>Grafik uang masuk 7 hari <ChevronDown size={18}/></summary><Chart data={d.daily}/></details><details className="fo4-disclosure"><summary>5 perlengkapan paling sering disewa <ChevronDown size={18}/></summary>{d.top?.length?d.top.slice(0,5).map((p,i)=><div className="pair" key={p.id}><span>{i+1}. {p.name}</span><strong>{p.quantity} unit</strong></div>):<Empty title="Belum ada data"/>}<small className="muted">Jumlah unit dari pesanan selain pembatalan, bukan penerimaan kas.</small></details></>}{detail&&<Modal title="Detail uang masuk" onClose={()=>setDetail(null)}><div className="fo4-receipt-detail"><span className="muted">Nominal diterima</span><h2>{money(detail.amount)}</h2>{[['Penyewa',detail.customer_name],['Kode reservasi',detail.code],['Tanggal pembayaran',fmt(detail.event_at)],['Jenis pemasukan',labels[detail.kind]||detail.kind],['Asal transaksi',channel(detail)],['Metode',method(detail)]].map(([label,value])=><div className="pair" key={label}><span>{label}</span><strong>{value}</strong></div>)}<Link className="btn full" to={'/admin/pesanan/'+detail.booking_id}>Lihat detail pesanan terkait</Link><Button variant="outline full" onClick={()=>setDetail(null)}>Tutup</Button></div></Modal>}</div>;
 }

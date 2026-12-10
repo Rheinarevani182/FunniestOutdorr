@@ -36,14 +36,7 @@ export function Shell({ children }) {
               <ShoppingCart />
               {n ? <span>{n}</span> : null}
             </Link>
-            <Link
-              to={
-                user?.role === "customer" ? "/akun" : user ? "/admin" : "/masuk"
-              }
-              className="btn light nav-login"
-            >
-              {user ? "Akun" : "Masuk"}
-            </Link>
+            <Link to="/lacak" className="btn light nav-login">Lacak Sewa</Link>
             <button
               type="button"
               className="icon-btn mobile-toggle"
@@ -99,10 +92,10 @@ export function Shell({ children }) {
           ["/", "Beranda", Mountain],
           ["/katalog", "Katalog", Tent],
           ["/keranjang", "Keranjang", ShoppingCart],
-          ["/masuk", "Akun", UserRound],
+          ["/lacak", "Lacak Sewa", UserRound],
         ].map(([to, label, I]) => (
           <Link key={to} to={to} className={path === to ? "active" : ""}>
-            <I size={20} />
+            <span className="fo43-nav-icon"><I size={20} />{to === "/keranjang" && n > 0 ? <span className="fo43-nav-count" aria-label={n + " barang"}>{n > 99 ? "99+" : n}</span> : null}</span>
             {label}
           </Link>
         ))}

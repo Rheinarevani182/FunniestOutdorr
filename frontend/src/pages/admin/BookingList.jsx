@@ -1,128 +1,15 @@
-import React, { useState } from "react";
-import { Download, Plus, Search } from "lucide-react";
-import { BookTable } from "../../components/admin";
-import {
-  Button,
-  Field,
-  Link,
-  Loading,
-  Notice,
-  Panel,
-  Title,
-} from "../../components/ui";
-import { statusLabels } from "../../constants";
-import { useResource } from "../../hooks";
-import { csv } from "../../utils";
-
-export function BookingList({ mode }) {
-  const { data, error, refresh } = useResource("/bookings", { pollMs: 5000 }),
-    [query, setQuery] = useState(""),
-    [status, setStatus] = useState("all"),
-    [from, setFrom] = useState("");
-  if (error) return <Notice>{error}</Notice>;
-  if (!data) return <Loading />;
-  const rows = data.bookings.filter(
-    (b) =>
-      (mode !== "reservasi" || b.source === "web") &&
-      (status === "all" || status === b.status) &&
-      (!from || b.start_at.slice(0, 10) >= from) &&
-      (b.code + " " + b.customer_name + " " + b.phone)
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
-  return (
-    <>
-      <Title
-        title={
-          mode === "nota"
-            ? "Nota Digital"
-            : mode === "reservasi"
-              ? "Manajemen Reservasi"
-              : "Pesanan Sewa"
-        }
-        description="Pantau pesanan, pembayaran, dan jadwal perlengkapan dalam satu tempat."
-      >
-        <Button
-          variant="outline"
-          onClick={() =>
-            csv("pesanan-funniest.csv", [
-              [
-                "Kode",
-                "Pelanggan",
-                "WhatsApp",
-                "Ambil",
-                "Kembali",
-                "Status",
-                "Biaya sewa",
-                "DP minimal",
-                "Total",
-                "Dibayar",
-              ],
-              ...rows.map((b) => [
-                b.code,
-                b.customer_name,
-                b.phone,
-                b.start_at,
-                b.end_at,
-                statusLabels[b.status],
-                b.rental,
-                Math.ceil(b.rental / 2),
-                b.total,
-                b.paid,
-              ]),
-            ])
-          }
-        >
-          <Download size={17} />
-          Ekspor CSV
-        </Button>
-        <Link className="btn orange" to="/admin/pos">
-          <Plus size={17} />
-          Transaksi Baru
-        </Link>
-      </Title>
-      <div className="tabs">
-        {[["all", "Semua"], ...Object.entries(statusLabels)].map(([s, l]) => (
-          <button
-            type="button"
-            key={s}
-            className={status === s ? "active" : ""}
-            onClick={() => setStatus(s)}
-          >
-            {l}
-          </button>
-        ))}
-      </div>
-      <Panel>
-        <div className="toolbar">
-          <div className="input-search">
-            <Search size={18} />
-            <input
-              aria-label="Cari pesanan"
-              placeholder="Cari kode, nama, atau WhatsApp…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-          <div className="actions">
-            <Field label="Mulai tanggal ambil">
-              <input
-                type="date"
-                value={from}
-                onChange={(e) => setFrom(e.target.value)}
-              />
-            </Field>
-            <Button variant="outline" onClick={refresh}>
-              Perbarui
-            </Button>
-          </div>
-        </div>
-        <BookTable rows={rows} invoice={mode === "nota"} />
-        <p className="muted small">
-          {rows.length} pesanan ditampilkan. Maksimal 500 pesanan terbaru per
-          tampilan.
-        </p>
-      </Panel>
-    </>
-  );
+import React,{useState} from 'react';
+import {Download,Plus,Search} from 'lucide-react';
+import {BookTable} from '../../components/admin';
+import {Button,Field,Link,Loading,Notice,Panel,Title} from '../../components/ui';
+import {useResource} from '../../hooks';
+import {csv} from '../../utils';
+import {paymentState} from '../../utils/rentalFlow';
+import {operationalState,wibDay} from '../../utils/adminView';
+const tabs=[['all','Semua'],['pending','Belum di-keep'],['confirmed','Belum diambil'],['rented','Sedang disewa'],['late','Terlambat'],['not_returned','Tidak kembali'],['lost','Hilang'],['returned','Selesai'],['cancelled','Dibatalkan']];
+export function BookingList({mode}){
+ const {data,error,refresh}=useResource('/bookings',{pollMs:5000});const [query,setQuery]=useState(''),[status,setStatus]=useState('all'),[from,setFrom]=useState(''),[payment,setPayment]=useState('all');
+ const base=(data?.bookings||[]).filter(b=>mode!=='reservasi'||b.source==='web');
+ const rows=base.filter(b=>(status==='all'||operationalState(b)[0]===status)&&(payment==='all'||paymentState(b).key===payment)&&(!from||wibDay(b.start_at)>=from)&&(b.code+' '+b.customer_name+' '+b.phone).toLowerCase().includes(query.trim().toLowerCase()));
+ return <><Title title={mode==='nota'?'Nota Digital':mode==='reservasi'?'Manajemen Reservasi':'Pesanan Sewa'} description="Cari, pantau pembayaran, dan lihat detail pesanan."><Button variant="outline" disabled={!rows.length} onClick={()=>csv('pesanan-funniest.csv',[['Kode','Pelanggan','WhatsApp','Ambil','Kembali','Status sewa','Pembayaran','Total','Dibayar'],...rows.map(b=>[b.code,b.customer_name,b.phone,b.start_at,b.end_at,operationalState(b)[1],paymentState(b).label,b.total,b.paid])])}><Download size={17}/> Ekspor CSV</Button>{mode!=='nota'&&<Link className="btn orange" to="/admin/pos"><Plus size={17}/> Transaksi Baru</Link>}</Title><div className="fo4-tabs" role="group" aria-label="Filter status sewa">{tabs.map(([key,label])=><button type="button" key={key} className={'fo4-state '+key+(status===key?' selected':'')} aria-pressed={status===key} onClick={()=>setStatus(key)}>{label} <small>{key==='all'?base.length:base.filter(b=>operationalState(b)[0]===key).length}</small></button>)}</div><Panel><div className="fo4-filter"><div className="input-search"><Search size={18}/><input aria-label="Cari pesanan" placeholder="Cari nama, kode, WhatsApp…" value={query} onChange={e=>setQuery(e.target.value)}/></div><Field label="Pembayaran"><select value={payment} onChange={e=>setPayment(e.target.value)}><option value="all">Semua</option><option value="unpaid">Menunggu DP</option><option value="partial">Belum Lunas</option><option value="paid">Lunas</option><option value="cancelled">Dibatalkan</option></select></Field><Field label="Mulai tanggal ambil" type="date" value={from} onChange={e=>setFrom(e.target.value)}/><Button variant="outline" onClick={refresh}>Perbarui</Button></div>{error&&<Notice>{error}</Notice>}{!data?<Loading/>:<><BookTable key={[mode,query,status,from,payment].join('|')} rows={rows} invoice={mode==='nota'}/><small className="muted">Pencarian mencakup maksimal 500 pesanan terbaru dari server.</small></>}</Panel></>;
 }

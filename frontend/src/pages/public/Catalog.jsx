@@ -55,12 +55,11 @@ export function Catalog() {
   }, []);
   let list = items.filter(
     (p) =>
-      p.active &&
       (cat === "Semua" || p.category === cat) &&
       p.price <= max &&
       (!only ||
         availability.some((v) => v.item_id === p.id && v.available > 0)) &&
-      (!result || result.ids.includes(p.id)),
+      (!result || result.ids.includes(p.id) || (!p.active && (p.name+" "+p.category+" "+p.tags).toLowerCase().includes(q.trim().toLowerCase()))),
   );
   if (result)
     list.sort((a, b) => result.ids.indexOf(a.id) - result.ids.indexOf(b.id));

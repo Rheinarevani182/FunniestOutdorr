@@ -32,6 +32,7 @@ export function createApp() {
   const app = express();
 
   app.use(helmet());
+  app.use("/api", (_req,res,next)=>{res.set("Cache-Control","no-store");next();});
   app.use(
     cors({
       origin(origin, callback) {

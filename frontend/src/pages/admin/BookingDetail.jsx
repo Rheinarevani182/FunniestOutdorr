@@ -1,3 +1,5 @@
+import { publicLink, isLocalLink, normalizeWhatsApp } from "../../utils/paymentLinks";
+import { PaymentBadge } from "../../components/ui/PaymentBadge";
 import React, { useState } from "react";
 import { CheckCircle2, Copy, Pencil } from "lucide-react";
 import { Summary } from "../../components/booking";
@@ -28,7 +30,7 @@ export function BookingDetail({ bookingId }) {
     [action, setAction] = useState(""),
     [amount, setAmount] = useState(""),
     [method, setMethod] = useState("transfer"),
-    [fee, setFee] = useState(0),
+    [feeParts, setFeeParts] = useState({late:0,damage:0,other:0}),
     [note, setNote] = useState(""),
     [checked, setChecked] = useState(false),
     [checks, setChecks] = useState({}),
@@ -54,6 +56,7 @@ export function BookingDetail({ bookingId }) {
         }}
       />
     );
+  const fee = Object.values(feeParts).reduce((a,b)=>a+Number(b||0),0);
   const perform = async () => {
     setBusy(true);
     try {
@@ -65,6 +68,7 @@ export function BookingDetail({ bookingId }) {
       else if (action === "return")
         await api("/bookings/" + b.id + "/return", {
           fee: Number(fee),
+          fee_breakdown: feeParts,
           note,
           conditions: checks,
           settled: checked,
@@ -82,7 +86,7 @@ export function BookingDetail({ bookingId }) {
         );
       close();
       refresh();
-      notify("Pesanan berhasil diperbarui.");
+      notify("Pesanan berhasil diperbarui. Periksa status pembayaran dan serah terima.");
     } catch (e) {
       setErr(e.message);
     } finally {
@@ -103,7 +107,7 @@ export function BookingDetail({ bookingId }) {
           (b.source === "pos" ? "Kasir" : "Website")
         }
       >
-        <Badge status={b.status} />
+        <PaymentBadge booking={b} /> <Badge status={b.status} />
         <Link className="btn outline" to={"/nota/" + b.token}>
           Nota Digital
         </Link>
@@ -125,7 +129,7 @@ export function BookingDetail({ bookingId }) {
       <div className="checkout-grid">
         <div>
           {b.late_days > 0 && (
-            <Panel title="Terlambat mengembalikan">
+            <Panel title="Terlambat mengembalikan"><Notice>Status: {({late:"Terlambat",unreturned:"Tidak kembali",lost:"Hilang"})[b.overdue_disposition]||"Terlambat"}. {b.overdue_note}</Notice>
               <p>
                 {b.late_days} hari × {money(b.late_rate)} ={" "}
                 <strong>{money(b.late_fee)}</strong>
@@ -144,46 +148,7 @@ export function BookingDetail({ bookingId }) {
               </a>
             </Panel>
           )}
-          <Panel title="Pelanggan & jadwal">
-            <p>Alamat: {b.address || "Belum dicatat"}</p>
-            <p>
-              Jaminan: {b.identity_type} ·{" "}
-              {b.status === "returned"
-                ? "Sudah dikembalikan"
-                : b.collateral_received
-                  ? "Dipegang admin"
-                  : "Diserahkan saat pengambilan"}
-            </p>
-            <div className="two-col">
-              <div>
-                <div className="pair">
-                  <span>Penyewa</span>
-                  <strong>{b.customer_name}</strong>
-                </div>
-                <div className="pair">
-                  <span>WhatsApp</span>
-                  <a
-                    href={"https://wa.me/" + b.phone}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {b.phone}
-                  </a>
-                </div>
-              </div>
-              <div>
-                <div className="pair">
-                  <span>Ambil</span>
-                  <strong>{fmt(b.start_at)}</strong>
-                </div>
-                <div className="pair">
-                  <span>Kembali</span>
-                  <strong>{fmt(b.end_at)}</strong>
-                </div>
-              </div>
-            </div>
-            {b.note ? <Notice>{b.note}</Notice> : null}
-          </Panel>
+          <Panel title="Informasi penyewa"><div className="fo3-schedule"><div><small>Nama lengkap</small><strong>{b.customer_name}</strong></div><div><small>Nomor WhatsApp</small>{normalizeWhatsApp(b.phone)?<a className="fo3-blue-link" href={waLink(b.phone,`Halo ${b.customer_name}, terkait reservasi ${b.code}.`)} target="_blank" rel="noreferrer">{b.phone}</a>:<strong>{b.phone}</strong>}</div><div><small>Jaminan</small><strong>{b.identity_type} · {b.status==='returned'?'Sudah dikembalikan':b.collateral_received?'Diterima staf':'Diserahkan saat mengambil barang'}</strong></div></div>{b.note&&<p><strong>Catatan penyewa:</strong><br/>{b.note}</p>}</Panel><Panel title="Jadwal pengambilan & pengembalian"><div className="fo3-schedule"><div><small>Ambil barang</small><strong>{fmt(b.start_at)}</strong></div><div><small>Kembalikan barang</small><strong>{fmt(b.end_at)}</strong></div></div><p className="muted">Durasi: {b.days} hari · 24 jam per hari</p></Panel>
           <Panel title="Perlengkapan dipilih">
             <div className="table-wrap">
               <table>
@@ -273,14 +238,14 @@ export function BookingDetail({ bookingId }) {
                 className="full"
                 onClick={() => {
                   setAmount(
-                    b.status === "pending"
-                      ? Math.ceil(b.rental / 2)
+                    b.paid < Math.ceil(b.rental/2)
+                      ? Math.min(b.total-b.paid,Math.ceil(b.rental/2)-b.paid)
                       : b.total - b.paid,
                   );
                   setAction("payment");
                 }}
               >
-                Catat Pembayaran
+                {b.paid < Math.ceil(b.rental/2) ? "Catat DP" : "Catat Pelunasan"}
               </Button>
             ) : null}
             {b.status === "pending" && b.paid >= Math.ceil(b.rental / 2) ? (
@@ -291,7 +256,7 @@ export function BookingDetail({ bookingId }) {
                 Konfirmasi Reservasi
               </Button>
             ) : null}
-            {b.status === "confirmed" ? (
+            {b.status === "confirmed" && b.paid >= b.total ? (
               <Button variant="orange full" onClick={() => setAction("rented")}>
                 Serah Terima & Mulai Sewa
               </Button>
@@ -300,7 +265,7 @@ export function BookingDetail({ bookingId }) {
               <Button
                 variant="orange full"
                 onClick={() => {
-                  setFee(b.late_fee);
+                  setFeeParts({late:Number(b.late_fee||0),damage:0,other:0});
                   setNote(
                     b.late_days ? `Keterlambatan ${b.late_days} hari` : "",
                   );
@@ -319,7 +284,7 @@ export function BookingDetail({ bookingId }) {
               </Button>
             ) : null}
           </Summary>
-          <Panel title="Bagikan nota">
+          <Panel title="Bagikan nota"><a className="fo3-blue-link" href={publicLink("/nota/"+b.token)} target="_blank" rel="noreferrer">{publicLink("/nota/"+b.token)}</a>{isLocalLink(publicLink("/nota/"+b.token))&&<Notice>Alamat localhost hanya bisa dibuka pada perangkat server. Gunakan domain HTTPS publik sebelum mengirim ke pelanggan.</Notice>}
             <p className="muted">
               Tautan nota hanya untuk orang yang memiliki tautannya.
             </p>
@@ -335,7 +300,7 @@ export function BookingDetail({ bookingId }) {
               variant="outline full"
               onClick={() =>
                 navigator.clipboard
-                  .writeText(location.origin + "/nota/" + b.token)
+                  .writeText(publicLink("/nota/" + b.token))
                   .then(() => notify("Tautan nota disalin."))
                   .catch(() => notify("Buka nota dan salin alamatnya."))
               }
@@ -384,7 +349,7 @@ export function BookingDetail({ bookingId }) {
                 </select>
               </Field>
               <Notice>
-                Catat setelah uang benar-benar diterima dan diverifikasi.
+                Periksa bukti WhatsApp dan mutasi QRIS/rekening. Catat hanya setelah uang benar-benar masuk.
               </Notice>
             </>
           ) : action === "return" ? (
@@ -401,13 +366,7 @@ export function BookingDetail({ bookingId }) {
                   {l.name} · {l.label} × {l.quantity}
                 </label>
               ))}
-              <Field
-                label="Biaya tambahan disepakati (Rp)"
-                type="number"
-                min="0"
-                value={fee}
-                onChange={(e) => setFee(e.target.value)}
-              />
+              {[['late','Biaya keterlambatan (Rp)'],['damage','Biaya kerusakan (Rp)'],['other','Biaya lain (Rp)']].map(([key,label])=><Field key={key} label={label} type="number" min="0" step="1" value={feeParts[key]} onChange={e=>setFeeParts(old=>({...old,[key]:Math.max(0,Math.trunc(Number(e.target.value)||0))}))}/>)}
               <Field label="Catatan kondisi / alasan biaya">
                 <textarea
                   rows="3"

@@ -1,3 +1,4 @@
+import { PaymentBadge } from "../../components/ui/PaymentBadge";
 import React from "react";
 import { Copy, Printer } from "lucide-react";
 import {
@@ -13,7 +14,7 @@ import { useResource } from "../../hooks";
 import { fmt, money } from "../../utils";
 
 export function Invoice({ token }) {
-  const { data, error } = useResource("/invoice/" + token),
+  const { data, error } = useResource("/invoice/" + token, { pollMs: 3000 }),
     { notify } = useApp();
   if (error) return <Empty title={error} />;
   if (!data) return <Loading />;
@@ -61,20 +62,14 @@ export function Invoice({ token }) {
             <small>TERBIT {fmt(b.created_at)}</small>
             <p>
               <Badge status={b.status} />{" "}
-              <Badge status={b.paid >= b.total ? "available" : "pending"}>
-                {b.paid >= b.total
-                  ? "Lunas"
-                  : b.paid
-                    ? "Dibayar sebagian"
-                    : "Belum dibayar"}
-              </Badge>
+              <PaymentBadge booking={b} />
             </p>
           </div>
         </div>
         <div className="invoice-dates">
           <div>
             <small>AMBIL</small>
-            <strong>{fmt(b.start_at)}, 10.00 WIB</strong>
+            <strong>{fmt(b.start_at)}</strong>
           </div>
           <div>
             <small>KEMBALI</small>
@@ -125,7 +120,7 @@ export function Invoice({ token }) {
             </div>
           ))}
         </div>
-        {b.return_details ? (
+        {b.return_details?.fee_breakdown&&<div className="fo3-fee-details"><h3>Rincian biaya tambahan (dibayar)</h3>{[['late','Keterlambatan'],['damage','Kerusakan'],['other','Lainnya']].filter(([k])=>Number(b.return_details.fee_breakdown[k])>0).map(([k,label])=><div className="pair" key={k}><span>{label}</span><strong>{money(b.return_details.fee_breakdown[k])}</strong></div>)}</div>}{b.return_details ? (
           <Notice>
             Biaya tambahan {money(b.return_details.fee)} · Pengembalian dana{" "}
             {money(
@@ -138,8 +133,7 @@ export function Invoice({ token }) {
         ) : null}
         <hr />
         <p className="muted">
-          Tanpa deposit uang. Jaminan KTP/SIM diserahkan saat pengambilan dan
-          dikembalikan setelah penyelesaian sewa.
+          Bawa KTP/SIM asli sebagai jaminan saat mengambil barang. Jaminan dikembalikan setelah alat kembali dan biaya diselesaikan
         </p>
         <p className="receipt-thanks">
           Terima kasih sudah mempercayakan perjalananmu kepada {s.name}.

@@ -1,5 +1,5 @@
 export const statusLabels = {
-  pending: "Menunggu DP",
+  pending: "Belum di-keep",
   confirmed: "Di-keep · belum diambil",
   rented: "Dibawa · belum kembali",
   returned: "Selesai",

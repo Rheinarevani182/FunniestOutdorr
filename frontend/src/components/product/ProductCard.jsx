@@ -8,7 +8,7 @@ import { Photo } from "./Photo";
 export function ProductCard({ product, onAdd, stock }) {
   const { availability, add, choose } = useApp();
   const vs = (stock || availability).filter((v) => v.item_id === product.id);
-  const ready = vs.some((v) => v.available > 0);
+  const ready = !!product.active && vs.some((v) => v.available > 0);
   const action = () =>
     onAdd
       ? onAdd(product)
@@ -18,12 +18,12 @@ export function ProductCard({ product, onAdd, stock }) {
   const content = (
     <>
       <Photo product={product} />
-      {!ready && <span className="stock-ribbon">Habis tersewa</span>}
+      {!ready && <span className="stock-ribbon">Stok Full Disewa</span>}
       <div className="product-body">
         <div className="row spread">
           <small>{product.category}</small>
           <Badge status={ready ? "available" : "cancelled"}>
-            {ready ? "Tersedia" : "Tidak tersedia"}
+            {ready ? "Tersedia" : "Stok Full Disewa"}
           </Badge>
         </div>
         <h3>{product.name}</h3>
@@ -61,7 +61,7 @@ export function ProductCard({ product, onAdd, stock }) {
         <div className="row spread">
           <small>{product.category}</small>
           <Badge status={ready ? "available" : "cancelled"}>
-            {ready ? "Tersedia" : "Habis"}
+            {ready ? "Tersedia" : "Stok Full Disewa"}
           </Badge>
         </div>
         <Link to={"/produk/" + product.id}>

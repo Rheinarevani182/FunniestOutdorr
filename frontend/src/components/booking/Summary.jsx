@@ -32,9 +32,7 @@ export function Summary({ quote, loading, children }) {
             <strong>{money(Math.ceil(quote.rental / 2))}</strong>
           </div>
           <p className="muted">
-            Tanpa deposit uang. Serahkan KTP/SIM saat mengambil alat. Barang
-            di-keep setelah DP terverifikasi; sisa sewa dilunasi saat
-            pengambilan.
+            Bawa KTP/SIM asli sebagai jaminan saat mengambil barang. Jaminan dikembalikan setelah alat kembali dan biaya diselesaikan
           </p>
         </>
       ) : (

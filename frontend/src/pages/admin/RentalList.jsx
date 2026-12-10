@@ -1,3 +1,6 @@
+import { api } from "../../services/api";
+import { useApp } from "../../context/AppContext";
+import { PaymentBadge } from "../../components/ui/PaymentBadge";
 import React, { useState } from "react";
 import {
   Badge,
@@ -14,22 +17,22 @@ import { useResource } from "../../hooks";
 import { fmt, money } from "../../utils";
 
 export function RentalList() {
-  const [q, setQ] = useState("");
+  const [q,setQ]=useState("");
+  const {user,notify}=useApp();const [busy,setBusy]=useState(false);
   const requested = new URLSearchParams(location.search).get("status");
   const [status, setStatus] = useState(
-    ["confirmed", "rented", "late", "returned", "all"].includes(requested)
+    ["confirmed", "rented", "late", "unreturned", "lost", "returned", "all"].includes(requested)
       ? requested
       : "rented",
   );
   const r = useResource("/bookings", { pollMs: 5000 });
   if (!r.data) return r.error ? <Notice>{r.error}</Notice> : <Loading />;
+  const category=b=>b.status==="rented"&&b.late_days>0?(b.overdue_disposition||"late"):b.status;
   const rows = r.data.bookings
     .filter((b) => ["confirmed", "rented", "returned"].includes(b.status))
     .filter(
       (b) =>
-        (status === "all" ||
-          (status === "late" && b.status === "rented" && b.late_days > 0) ||
-          status === b.status) &&
+        (status === "all" || status === category(b)) &&
         (
           b.customer_name +
           " " +
@@ -43,11 +46,11 @@ export function RentalList() {
           .includes(q.toLowerCase()),
     );
   const count = (type) =>
-    r.data.bookings.filter((b) => b.status === type).length;
+    r.data.bookings.filter((b) => category(b) === type).length;
   const filters = [
     ["rented", "Dibawa, belum kembali"],
     ["confirmed", "Di-keep, belum diambil"],
-    ["late", "Terlambat"],
+    ["late", "Terlambat"],["unreturned","Tidak kembali"],["lost","Hilang"],
     ["returned", "Sudah dikembalikan"],
     ["all", "Semua status"],
   ];
@@ -80,8 +83,8 @@ export function RentalList() {
         >
           Sudah kembali · {count("returned")}
         </button>
-      </div>
-      <div className="report-filters">
+        {[['late','Terlambat'],['unreturned','Tidak kembali'],['lost','Hilang']].map(([s,l])=><button key={s} className={status===s?'active':''} onClick={()=>setStatus(s)}>{l} · {count(s)}</button>)}
+      </div><div className="report-filters">
         <Field label="Cari penyewa / barang">
           <input
             value={q}
@@ -119,7 +122,7 @@ export function RentalList() {
                 </small>
               </div>
               <div className="rental-state">
-                <Badge status={b.status} />
+                <PaymentBadge booking={b} /> <Badge status={b.status}>{({late:"Terlambat",unreturned:"Tidak kembali",lost:"Hilang"})[category(b)]||undefined}</Badge>
                 {b.late_days > 0 && (
                   <strong className="error">
                     Telat {b.late_days} hari · {money(b.late_fee)}
@@ -129,6 +132,7 @@ export function RentalList() {
                   Dibayar {money(b.paid)} / {money(b.total)}
                 </small>
               </div>
+              {user?.role==='admin'&&b.status==='rented'&&b.late_days>0&&<div><select aria-label="Status barang terlambat" value={category(b)} disabled={busy} onChange={async e=>{const disposition=e.target.value,note=window.prompt('Alasan perubahan status (minimal 5 karakter):');if(!note||note.trim().length<5)return;if(!window.confirm('Klasifikasi seluruh barang dalam pesanan ini?'))return;setBusy(true);try{await api('/bookings/'+b.id+'/overdue',{disposition,note:note.trim()},'PATCH');r.refresh();notify('Status diperbarui.');}catch(e){notify(e.message);}finally{setBusy(false);}}}><option value="late">Terlambat</option><option value="unreturned">Tidak kembali</option><option value="lost">Hilang</option></select>{b.overdue_note&&<small>{b.overdue_note}</small>}</div>}
               <Link
                 className="btn outline rental-detail"
                 to={"/admin/pesanan/" + b.id}

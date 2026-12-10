@@ -235,3 +235,6 @@ CREATE TABLE IF NOT EXISTS ai_inference_logs (
 
 CREATE INDEX IF NOT EXISTS idx_ai_inference_logs_feature_created
   ON ai_inference_logs (feature, created_at DESC);
+
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS overdue_disposition TEXT NOT NULL DEFAULT 'late' CHECK (overdue_disposition IN ('late','unreturned','lost'));
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS overdue_note TEXT NOT NULL DEFAULT '';

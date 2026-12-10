@@ -106,6 +106,8 @@ export async function hydrateBookings(client, bookingRows) {
       user_id: b.user_id,
       source: b.source,
       status: b.status,
+      overdue_disposition: b.overdue_disposition || "late",
+      overdue_note: b.overdue_note || "",
       customer_name: b.customer_name,
       phone: b.phone,
       address: b.address,

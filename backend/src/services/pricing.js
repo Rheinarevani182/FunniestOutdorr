@@ -82,7 +82,8 @@ export async function calculateQuote(
   }
 
   const settings = await getStoreSettings(client);
-  const factor = resolveTierFactor(settings.tiers, days);
+  // Revisi 4.1: tarif produk x durasi; diskon paket tetap dihitung terpisah.
+  const factor = 1;
 
   const variantIds = lines.map((l) => l.variant_id);
   const { rows: variantRows } = await client.query(

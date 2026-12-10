@@ -22,8 +22,8 @@ export function ProductDetail({ productId }) {
       <div className="product-detail">
         <Photo product={p} />
         <div>
-          <Badge status={v?.available === 0 ? "cancelled" : "available"}>
-            {v?.available === 0 ? "Tidak tersedia" : "Tersedia untuk jadwalmu"}
+          <Badge status={p.active && v?.available > 0 ? "available" : "cancelled"}>
+            {p.active && v?.available > 0 ? "Tersedia" : "Stok Full Disewa"}
           </Badge>
           <h1>{p.name}</h1>
           <p>{p.description}</p>
@@ -45,7 +45,7 @@ export function ProductDetail({ productId }) {
             ))}
           </div>
           <p className="muted">
-            {v ? v.available + " unit tersedia" : "Memeriksa stok…"}
+            {!p.active ? "Stok Full Disewa" : v ? (v.available > 0 ? "Tersedia" : "Stok Full Disewa") : "Memeriksa stok…"}
           </p>
           <Dates compact />
           <Field
@@ -62,7 +62,7 @@ export function ProductDetail({ productId }) {
               !Number.isInteger(qty) ||
               qty < 1 ||
               qty > 100 ||
-              (v && qty > v.available)
+              (!p.active || !v || qty > v.available)
             }
             onClick={() => add(selected, qty)}
           >
@@ -86,20 +86,11 @@ export function ProductDetail({ productId }) {
         </div>
       </div>
       <div className="two-col">
-        <Panel title="Tarif bertingkat">
-          {settings.tiers.map((t) => (
-            <div className="pair" key={t.min_days}>
-              <span>Mulai {t.min_days} hari</span>
-              <strong>
-                {Math.round(t.factor * 100)}% × harga harian × durasi
-              </strong>
-            </div>
-          ))}
-        </Panel>
+        <Panel title="Tarif sewa"><p>Harga per hari × jumlah barang × durasi sewa (24 jam per hari).</p><p className="muted">Diskon berlaku untuk paket hemat yang memenuhi ketentuan.</p></Panel>
         <Panel title="Ketentuan pemakaian">
           <p>{settings.terms}</p>
           <p className="muted">
-            Tanpa deposit uang. Jaminan KTP/SIM diserahkan saat pengambilan.
+            Bawa KTP/SIM asli sebagai jaminan saat mengambil barang.
           </p>
         </Panel>
       </div>

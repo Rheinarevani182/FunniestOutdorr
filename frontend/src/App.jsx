@@ -1,3 +1,5 @@
+import { go } from "./utils";
+import { canSelect } from "./utils/rentalFlow";
 import React, { useState } from "react";
 import { Shell } from "./components/layout";
 import { Choose } from "./components/product";
@@ -11,6 +13,7 @@ import {
   useToast,
 } from "./hooks";
 import { Admin } from "./pages/admin";
+import { TrackBooking } from "./pages/public/TrackBooking";
 import {
   About,
   BookingStatus,
@@ -29,7 +32,7 @@ export function App() {
   const path = usePath(),
     { data, error, reload } = useBootstrap(),
     { toast, setToast, notify } = useToast(),
-    { cart, setCart, dates, setDates, bundle, setBundle, add, addBundle } =
+    { cart, setCart, dates, setDates, bundle, setBundle, add, selectPackage, previewPackage, legacyPackage } =
       useCart(notify),
     availability = useAvailability(dates, data),
     [choose, setChoose] = useState(null);
@@ -48,9 +51,19 @@ export function App() {
         bundle,
         setBundle,
         availability,
-        add,
+        add: (id,qty=1) => {const next={variant_id:id,quantity:Number(qty)+(cart.find(l=>l.variant_id===id)?.quantity||0)};if(!canSelect([next],availability,data?.items||[])){notify("Barang atau jumlah yang dipilih tidak tersedia.");return;}add(id,qty);},
         choose: setChoose,
-        addBundle,
+        previewPackage,
+        legacyPackage,
+        selectPackage: b => {
+          if (!b) { selectPackage(null); notify("Paket dilepas. Barang pilihanmu tetap ada."); return true; }
+          if (!b.recipe?.length || !canSelect(previewPackage(b),availability,data?.items||[])) {notify("Paket atau barang pilihanmu tidak tersedia untuk jadwal ini.");return false;}
+          selectPackage(b);notify("Isi paket diterapkan ke keranjang.");return true;
+        },
+        addBundle: b => {
+          if (!b.recipe?.length || !canSelect(previewPackage(b),availability,data?.items||[])) {notify("Paket tidak tersedia untuk jadwal ini.");return;}
+          selectPackage(b);notify("Isi paket diterapkan ke keranjang.");go("/keranjang");
+        },
       }}
     >
       {!data ? (
@@ -85,12 +98,12 @@ export function App() {
             <Packages />
           ) : path === "/keranjang" ? (
             <Cart />
-          ) : path === "/akun" ? (
-            <CustomerAccount />
+          ) : ["/akun", "/lacak"].includes(path) ? (
+            <TrackBooking />
           ) : path === "/tanya-admin" ? (
-            <Reservation inquiry />
+            <Reservation key="inquiry" inquiry />
           ) : path === "/reservasi" ? (
-            <Reservation />
+            <Reservation key="reserve" />
           ) : path.startsWith("/booking/") ? (
             <BookingStatus token={path.split("/")[2]} />
           ) : path === "/tentang" ? (

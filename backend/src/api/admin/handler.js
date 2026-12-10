@@ -11,6 +11,7 @@ export class AdminHandler {
     const analytics = await this._service.getAnalytics({
       from: req.query.from,
       to: req.query.to,
+      receiptKind:req.query.receiptKind, receiptPage:req.query.receiptPage, receiptExport:req.query.receiptExport,
     });
     res.json(analytics);
   }

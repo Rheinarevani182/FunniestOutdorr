@@ -1,3 +1,4 @@
+import { canSelect } from "../../utils/rentalFlow";
 import React, { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Dates } from "../../components/booking";
@@ -9,7 +10,7 @@ import { money } from "../../utils";
 const PER_PAGE = 6;
 
 export function Packages() {
-  const { bundles, items, addBundle } = useApp();
+  const { bundles, items, addBundle, availability, previewPackage } = useApp();
   const [page, setPage] = useState(1);
 
   const totalPages = Math.max(1, Math.ceil(bundles.length / PER_PAGE));
@@ -28,6 +29,7 @@ export function Packages() {
       <Dates />
       <div className="package-grid" key={`pkg-page-${safePage}`}>
         {pagedBundles.map((b) => {
+          const ready = !!b.recipe.length && canSelect(previewPackage(b),availability,items);
           const price =
             b.recipe.reduce(
               (s, r) =>
@@ -42,7 +44,7 @@ export function Packages() {
             <article className="package-card" key={b.id}>
               <Photo product={b} />
               <div className="product-body">
-                <Badge status="available">Paket sewa</Badge>
+                <Badge status={ready?"available":"cancelled"}>{ready?"Tersedia":"Stok Full Disewa"}</Badge>
                 <h2>{b.name}</h2>
                 <p>{b.description}</p>
                 <div className="package-items">
@@ -64,7 +66,7 @@ export function Packages() {
                     {money(price)}
                     <small> / hari</small>
                   </h3>
-                  <Button className="full" onClick={() => addBundle(b)}>
+                  <Button className="full" disabled={!ready} onClick={() => addBundle(b)}>
                     Pilih Paket
                   </Button>
                 </div>

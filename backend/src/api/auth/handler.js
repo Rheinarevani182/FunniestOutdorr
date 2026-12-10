@@ -26,6 +26,7 @@ export class AuthHandler {
   async postLoginHandler(req, res) {
     const payload = this._validator.validateLoginPayload(req.body);
     const user = await this._service.verifyUserCredential(payload);
+    if(!["admin","cashier"].includes(user.role))return res.status(403).json({error:"Login khusus staf."});
     setSessionCookie(res, signSessionToken(user));
     res.json(user);
   }

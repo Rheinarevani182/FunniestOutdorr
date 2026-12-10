@@ -3,7 +3,7 @@ import { requireAdmin, requireAuth } from "../../middleware/auth.js";
 
 export default function routes(handler) {
   const router = Router();
-  router.post("/register", handler.postRegisterHandler);
+  router.post("/register", (_req,res)=>res.status(410).json({error:"Reservasi tidak membutuhkan akun."}));
   router.post("/login", handler.postLoginHandler);
   router.post("/logout", handler.postLogoutHandler);
   router.post("/users", requireAdmin, handler.postStaffUserHandler);
