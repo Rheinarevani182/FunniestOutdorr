@@ -3,6 +3,7 @@ import { Menu, Mountain, ShoppingCart, Tent, UserRound, X } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { Brand, Link } from "../ui";
 import { SocialLinks } from "./SocialLinks";
+import { FunoAgent } from "../funo-widget/FunoAgent";
 
 export function Shell({ children }) {
   const { path, cart, settings, user } = useApp(),
@@ -106,6 +107,7 @@ export function Shell({ children }) {
           </Link>
         ))}
       </nav>
+      <FunoAgent />
     </>
   );
 }
