@@ -212,3 +212,47 @@ export async function recommendGear(itemIds, limit = 4) {
     mode: "cooccurrence-fallback",
   };
 }
+
+/**
+ * Gear Safety Advisor Gateway:
+ * 1. Tries FastAPI /advise endpoint within AI_TIMEOUT_MS.
+ * 2. Gracefully degrades to a deterministic readiness check if AI Service is unavailable.
+ */
+export async function adviseGear(mountain = "Gunung Penanggungan", cartItemIds = [], durationDays = 1) {
+  const cleanIds = [...new Set((cartItemIds || []).filter(Boolean))];
+  const aiResp = await callAiService("/advise", {
+    mountain,
+    cart_item_ids: cleanIds,
+    duration_days: durationDays,
+  });
+  if (aiResp && typeof aiResp.readiness_score === "number") {
+    return aiResp;
+  }
+
+  // Fallback readiness assessment from PostgreSQL item categories
+  const { rows } = cleanIds.length
+    ? await query("SELECT id, name, category FROM items WHERE id = ANY($1)", [cleanIds])
+    : { rows: [] };
+  const categories = new Set(rows.map((r) => r.category));
+  const missingCritical = [];
+  if (!categories.has("Tenda")) missingCritical.push("Tenda / shelter");
+  if (!categories.has("Carrier")) missingCritical.push("Tas Carrier / Daypack");
+  if (!categories.has("Perlengkapan")) missingCritical.push("Perlengkapan tidur / penerangan");
+
+  const readinessScore = Math.max(25, Math.min(95, 100 - missingCritical.length * 25));
+  return {
+    mountain,
+    trip_type: durationDays >= 2 ? "Pendakian Menginap" : "Tektok / Harian",
+    mode: "advisor-fallback",
+    readiness_score: readinessScore,
+    missing_critical: missingCritical,
+    warnings: missingCritical.length
+      ? [`Beberapa kategori perlengkapan penting belum ada di keranjang untuk ${mountain}.`]
+      : [],
+    tips: [
+      `Sesuaikan kapasitas air dan logistik untuk durasi ${durationDays} hari.`,
+      "Periksa ulang kelengkapan pasak, frame tenda, dan baterai headlamp sebelum berangkat.",
+    ],
+    note: "Penilaian menggunakan mode fallback lokal karena layanan AI sedang tidak terjangkau.",
+  };
+}

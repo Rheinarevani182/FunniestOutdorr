@@ -151,7 +151,10 @@ export function Catalog() {
               <Sparkles size={15} />
               {result.suggestions?.length
                 ? "Mungkin yang kamu cari:"
-                : "Hasil pencarian katalog"}
+                : result.mode === "custom-neural-biencoder" ||
+                    result.mode === "semantic"
+                  ? "Pencarian AI Semantik"
+                  : "Pencarian Kata Kunci"}
               {result.suggestions?.map((t) => (
                 <button key={t} className="text-button" onClick={() => setQ(t)}>
                   {t}

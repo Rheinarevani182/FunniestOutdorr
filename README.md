@@ -110,8 +110,8 @@ Buka aplikasi di `http://localhost:5174`.
 ### Akun Uji Bawaan (Hasil `db:seed`)
 | Peran | Email | Kata Sandi |
 | :--- | :--- | :--- |
-| **Admin (Owner)** | `admin@funniestoutdoor.id` | `AdminFunniest2026!` |
-| **Kasir (POS)** | `kasir@funniestoutdoor.id` | `KasirFunniest2026!` |
+| **Admin (Owner)** |
+| **Kasir (POS)** |
 
 ### Menjalankan Unit Test Backend
 ```powershell

@@ -233,21 +233,26 @@ async function seed() {
     `);
 
     // 2. Default staff accounts (admin & cashier)
-    const adminHash = await bcrypt.hash(env.SEED_ADMIN_PASSWORD, 10);
-    const cashierHash = await bcrypt.hash(env.SEED_CASHIER_PASSWORD, 10);
+    const adminEmail = (env.SEED_ADMIN_EMAIL || "admin@funniestoutdoor.id").toLowerCase();
+    const adminPassword = env.SEED_ADMIN_PASSWORD || "AdminFunniest2026!";
+    const cashierEmail = (env.SEED_CASHIER_EMAIL || "kasir@funniestoutdoor.id").toLowerCase();
+    const cashierPassword = env.SEED_CASHIER_PASSWORD || "KasirFunniest2026!";
+
+    const adminHash = await bcrypt.hash(adminPassword, 10);
+    const cashierHash = await bcrypt.hash(cashierPassword, 10);
 
     await client.query(
       `INSERT INTO users (id, name, email, password_hash, role)
        VALUES ($1, $2, $3, $4, 'admin')
        ON CONFLICT (email) DO NOTHING`,
-      ["usr-admin-1", "Ismail (Owner)", env.SEED_ADMIN_EMAIL.toLowerCase(), adminHash],
+      ["usr-admin-1", "Ismail (Owner)", adminEmail, adminHash],
     );
 
     await client.query(
       `INSERT INTO users (id, name, email, password_hash, role)
        VALUES ($1, $2, $3, $4, 'cashier')
        ON CONFLICT (email) DO NOTHING`,
-      ["usr-cashier-1", "Kasir Toko", env.SEED_CASHIER_EMAIL.toLowerCase(), cashierHash],
+      ["usr-cashier-1", "Kasir Toko", cashierEmail, cashierHash],
     );
 
     // 3. Catalog items & variants
@@ -290,8 +295,8 @@ async function seed() {
   });
 
   console.log("Seed data Funniest Outdoor berhasil!");
-  console.log(`  Admin   : ${env.SEED_ADMIN_EMAIL} / ${env.SEED_ADMIN_PASSWORD}`);
-  console.log(`  Kasir   : ${env.SEED_CASHIER_EMAIL} / ${env.SEED_CASHIER_PASSWORD}`);
+  console.log(`  Admin   : ${env.SEED_ADMIN_EMAIL || "admin@funniestoutdoor.id"} / ${env.SEED_ADMIN_PASSWORD || "AdminFunniest2026!"}`);
+  console.log(`  Kasir   : ${env.SEED_CASHIER_EMAIL || "kasir@funniestoutdoor.id"} / ${env.SEED_CASHIER_PASSWORD || "KasirFunniest2026!"}`);
   await pool.end();
 }
 
