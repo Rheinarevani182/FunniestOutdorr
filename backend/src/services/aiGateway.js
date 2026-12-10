@@ -52,13 +52,35 @@ export async function searchCatalog(rawQuery) {
 
   const tektok = isTektokIntent(q);
 
-  const aiResp = await callAiService("/search", { query: q, top_k: 10 });
+  const aiResp = await callAiService("/search", { query: q, top_k: 20 });
   if (aiResp && Array.isArray(aiResp.ids)) {
-    const filteredIds = tektok
+    let mergedIds = tektok
       ? aiResp.ids.filter((id) => !TEKTOK_EXCLUDED_IDS.has(id))
-      : aiResp.ids;
+      : [...aiResp.ids];
+
+    // Hybrid recall boost: untuk kueri singkat/kategori (1-2 kata seperti "tenda", "carrier"),
+    // lengkapi hasil neural dengan produk di DB yang nama/kategorinya cocok persis agar tidak ada yang terpotong.
+    const qLower = q.toLowerCase();
+    const qWords = qLower.split(/\s+/).filter(Boolean);
+    if (!tektok && qWords.length >= 1 && qWords.length <= 2 && qLower.length >= 3) {
+      const { rows: exactRows } = await query(
+        `SELECT id FROM items
+         WHERE active = TRUE
+           AND (LOWER(name) LIKE '%' || $1 || '%' OR LOWER(category) LIKE '%' || $1 || '%')
+         ORDER BY name ASC`,
+        [qLower],
+      );
+      const seen = new Set(mergedIds);
+      for (const r of exactRows) {
+        if (!seen.has(r.id)) {
+          mergedIds.push(r.id);
+          seen.add(r.id);
+        }
+      }
+    }
+
     return {
-      ids: filteredIds,
+      ids: mergedIds,
       mode: aiResp.mode || "semantic",
       suggestions: Array.isArray(aiResp.suggestions) ? aiResp.suggestions : [],
     };

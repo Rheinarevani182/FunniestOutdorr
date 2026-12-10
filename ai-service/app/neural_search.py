@@ -156,4 +156,27 @@ class CustomNeuralSearchEngine:
             if results:
                 top_score = max(top_score, self.similarity_threshold)
 
+        # Untuk kueri kategori / kata kunci singkat (1-2 kata seperti "tenda", "carrier", "jaket"),
+        # pastikan produk yang nama/kategorinya mengandung kata kunci tersebut tidak terpotong oleh threshold InfoNCE.
+        q_lower = q.lower()
+        q_words = q_lower.split()
+        if not is_tektok and 1 <= len(q_words) <= 2 and len(q_lower) >= 3:
+            for sc, item in scored_items:
+                if len(results) >= top_k:
+                    break
+                pid = item["product_id"]
+                if pid in seen_ids:
+                    continue
+                hay = f"{item['name']} {item['category']}".lower()
+                if all(w in hay for w in q_words):
+                    results.append(
+                        {
+                            "product_id": pid,
+                            "name": item["name"],
+                            "category": item["category"],
+                            "score": round(max(sc, self.similarity_threshold), 4),
+                        }
+                    )
+                    seen_ids.add(pid)
+
         return results, top_score
