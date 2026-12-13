@@ -30,7 +30,7 @@ def generate(context, message, history):
     primary=os.getenv('GEMINI_MODEL','gemini-3.8-flash').removeprefix('models/')
     if not key: raise HTTPException(503,'GEMINI_API_KEY belum tersedia di ai-service/.env')
     if not re.fullmatch(r'[A-Za-z0-9._-]+',primary): raise HTTPException(503,'Nama model tidak valid')
-    fallbacks=[m for m in ('gemini-3.7-flash','gemini-3.5-flash','gemini-2.5-flash') if m!=primary]
+    fallbacks=[m for m in ('gemini-3.7-flash','gemini-3.5-flash','gemini-3.5-flash-lite') if m!=primary]
     candidates_models=[primary]+fallbacks
     last_error=None
     for model in candidates_models:
