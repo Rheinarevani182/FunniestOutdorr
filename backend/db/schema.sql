@@ -224,7 +224,7 @@ CREATE INDEX IF NOT EXISTS idx_booking_logs_booking_id ON booking_logs (booking_
 CREATE TABLE IF NOT EXISTS ai_inference_logs (
   id             BIGSERIAL PRIMARY KEY,
   user_id        TEXT REFERENCES users(id) ON DELETE SET NULL,
-  feature        TEXT NOT NULL CHECK (feature IN ('search', 'recommend', 'advise')),
+  feature        TEXT NOT NULL CHECK (feature IN ('search', 'recommend', 'advise', 'chat')),
   input_payload  JSONB NOT NULL,
   output_payload JSONB NOT NULL,
   mode           TEXT NOT NULL,
@@ -246,3 +246,7 @@ UPDATE users
    SET username = LOWER(split_part(email, '@', 1))
  WHERE username IS NULL AND email IS NOT NULL AND role IN ('admin', 'cashier');
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users (LOWER(username));
+
+-- Izinkan logging fitur 'chat' pada tabel ai_inference_logs yang sudah terbuat sebelumnya
+ALTER TABLE ai_inference_logs DROP CONSTRAINT IF EXISTS ai_inference_logs_feature_check;
+ALTER TABLE ai_inference_logs ADD CONSTRAINT ai_inference_logs_feature_check CHECK (feature IN ('search', 'recommend', 'advise', 'chat'));

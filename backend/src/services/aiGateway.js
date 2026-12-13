@@ -415,7 +415,7 @@ export async function chatWithAssistant(message, history = []) {
     };
   }
 
-  const aiResp = await callAiService("/chat", { message: cleanMsg, history }, 25000);
+  const aiResp = await callAiService("/chat", { message: cleanMsg, history }, 45000);
   if (aiResp && typeof aiResp.answer === "string") {
     return aiResp;
   }
