@@ -10,7 +10,7 @@ export function StoreSettings() {
     [error, setError] = useState(""),
     [staff, setStaff] = useState({
       name: "",
-      email: "",
+      username: "",
       password: "",
       role: "cashier",
     }),
@@ -102,7 +102,7 @@ export function StoreSettings() {
                 await api("/users", staff);
                 setStaff({
                   name: "",
-                  email: "",
+                  username: "",
                   password: "",
                   role: "cashier",
                 });
@@ -114,7 +114,7 @@ export function StoreSettings() {
           >
             {[
               ["name", "Nama staf", "text"],
-              ["email", "Email", "email"],
+              ["username", "Username", "text"],
               ["password", "Kata sandi (minimal 10 karakter)", "password"],
             ].map(([k, l, t]) => (
               <Field
