@@ -221,6 +221,16 @@ Tambahkan di **GitHub → Settings → Secrets and variables → Actions**:
   # Unit test: pytest recommender/test_api.py -v
   ```
 
+### 3. Asisten Generatif AI — FUNO Hybrid RAG Chatbot (`ai-service/chatbot_progress/`)
+* **Masalah Bisnis & Pengguna:** Membantu pelanggan menanyakan rekomendasi paket/perlengkapan, tarif sewa, serta prosedur reservasi & DP 50% secara interaktif 24/7 langsung dari website utama.
+* **Arsitektur & API Proprietary:** Memanfaatkan **Google Gemini API** (`gemini-3.8-flash` dengan *graceful fallback* otomatis ke `gemini-3.7-flash` → `gemini-3.5-flash` → `gemini-3.5-flash-lite`) yang dipadukan dengan *Hybrid Retrieval* (*in-process* PyTorch Bi-Encoder + weighted keyword/fuzzy) atas 78 item katalog (`ai-service/data/catalog_78.json`) dan FAQ kebijakan toko (`ai-service/chatbot_progress/faq.json`).
+* **Sumber Data & Library Utama:** Katalog resmi UMKM Funniest Outdoor, dataset sintetis tim DS (`synthetic_order_details_v3.csv`), PyTorch, FastAPI, Google Gemini API, PostgreSQL (`pgvector` / `pg_trgm`), Express.js v5, React 19, dan Vite 6.
+
+### URL Produksi Aktif
+* **Website (Vercel):** `https://funniest-outdoor.vercel.app`
+* **Core Backend (Render):** `https://funniest-outdoor-backend.onrender.com/api/health`
+* **AI Service (Hugging Face Spaces):** `https://ejool-funniest-outdoor-ai.hf.space/health`
+
 ---
 
 ## Tim Pengembang (`A26-CS144` — Nexa 404)

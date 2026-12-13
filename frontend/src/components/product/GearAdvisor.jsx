@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ShieldAlert, ShieldCheck, Sparkles } from "lucide-react";
+import { Plus, ShieldAlert, ShieldCheck, Sparkles } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { api } from "../../services/api";
 import { Badge, Button, Field, Panel } from "../ui";
@@ -13,7 +13,7 @@ const MOUNTAINS = [
 ];
 
 export function GearAdvisor({ lines, days = 1 }) {
-  const { items } = useApp();
+  const { items, add, choose } = useApp();
   const [mountain, setMountain] = useState(MOUNTAINS[0]);
   const [advice, setAdvice] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -104,10 +104,38 @@ export function GearAdvisor({ lines, days = 1 }) {
           {advice.missing_critical?.length ? (
             <div>
               <strong>Perlengkapan penting yang belum ada:</strong>
-              <ul style={{ margin: "4px 0 0 18px" }}>
-                {advice.missing_critical.map((m) => (
-                  <li key={m}>{m}</li>
-                ))}
+              <ul style={{ margin: "6px 0 0 0", padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
+                {advice.missing_critical.map((m) => {
+                  const prod = items.find((p) => p.id === m);
+                  return (
+                    <li
+                      key={m}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 8,
+                        padding: "6px 10px",
+                        borderRadius: 8,
+                        background: "#f4f6f4",
+                      }}
+                    >
+                      <span>{prod ? prod.name : m}</span>
+                      {prod && prod.variants?.length ? (
+                        <Button
+                          variant="outline"
+                          onClick={() =>
+                            prod.variants.length > 1
+                              ? choose(prod)
+                              : add(prod.variants[0].id)
+                          }
+                        >
+                          <Plus size={14} /> Tambah
+                        </Button>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ) : null}

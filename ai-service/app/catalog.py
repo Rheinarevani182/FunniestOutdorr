@@ -230,41 +230,73 @@ class CatalogEngine:
 
     def advise_mock(self, mountain: str, cart_item_ids: List[str], duration_days: int) -> dict:
         cart_set = set(cart_item_ids)
-        is_overnight = duration_days >= 2
+        m_low = (mountain or "").lower()
+        is_camping = "camping" in m_low or "santai" in m_low
+        is_high_altitude = any(k in m_low for k in ("semeru", "arjuno", "prau", "rinjani", "slamet", "merbabu"))
+        is_overnight = duration_days >= 2 or is_high_altitude
+
         missing: List[str] = []
         warnings: List[str] = []
 
-        if not (cart_set & PERSONAL_LIGHTS):
-            missing.append("P054")
-            warnings.append("Belum ada penerangan pribadi (Headlamp) untuk jalur gelap atau summit.")
-        if (cart_set & BATTERY_LAMPS or "P054" in missing) and "P077" not in cart_set:
-            missing.append("P077")
-            warnings.append("Headlamp/Senter/Lampu Tenda tidak termasuk baterai AAA — tambahkan Baterai (P077).")
-        if not (cart_set & JACKETS):
-            missing.append("P039")
-            warnings.append("Belum ada jaket penahan angin/dingin (Jaket gorpcore / puffer).")
-        if is_overnight and not (cart_set & TENTS):
-            missing.append("P017")
-            warnings.append("Durasi >=2 hari namun belum ada tenda di keranjang.")
-        if is_overnight and "P034" not in cart_set:
-            missing.append("P034")
-            warnings.append("Belum ada Sleeping Bag untuk menginap di suhu malam gunung.")
-        if is_overnight and "P042" not in cart_set:
-            missing.append("P042")
-            warnings.append("Belum ada Matras pelindung dingin dari permukaan tanah.")
+        if is_camping:
+            if not (cart_set & TENTS):
+                missing.append("P017")
+                warnings.append("Belum ada tenda di keranjang untuk aktivitas camping santai.")
+            if "P042" not in cart_set:
+                missing.append("P042")
+                warnings.append("Tambahkan Matras agar alas tenda nyaman dan tidak lembap.")
+            if not (cart_set & PERSONAL_LIGHTS) and "P055" not in cart_set:
+                missing.append("P055")
+                warnings.append("Tambahkan Lampu Tenda atau Headlamp untuk penerangan malam di area camp.")
+            if "P059" not in cart_set:
+                missing.append("P059")
+                warnings.append("Kursi Lipat sangat direkomendasikan agar camping santai lebih nyaman.")
+            tips = [
+                f"Untuk {mountain}, siapkan flysheet atau terpal tambahan untuk antisipasi hujan ringan.",
+                "Kompor portable dan gas cadangan sangat membantu jika ingin memasak atau menyeduh minuman hangat.",
+            ]
+            trip_type = "camping santai"
+        else:
+            if not (cart_set & PERSONAL_LIGHTS):
+                missing.append("P054")
+                warnings.append("Belum ada penerangan pribadi (Headlamp) untuk jalur gelap atau summit attack.")
+            if (cart_set & BATTERY_LAMPS or "P054" in missing) and "P077" not in cart_set:
+                missing.append("P077")
+                warnings.append("Headlamp/lampu tidak termasuk baterai AAA — tambahkan Baterai cadangan.")
+            if is_high_altitude and not (cart_set & JACKETS):
+                missing.append("P039")
+                warnings.append(f"Suhu malam di {mountain} sangat dingin — wajib membawa Jaket Gorpcore atau Puffer.")
+            elif not is_high_altitude and not (cart_set & JACKETS):
+                missing.append("P039")
+                warnings.append("Tambahkan jaket penahan angin untuk antisipasi cuaca puncak.")
+            if is_overnight and not (cart_set & TENTS):
+                missing.append("P017")
+                warnings.append("Durasi menginap/gunung tinggi membutuhkan tenda double layer di keranjang.")
+            if is_overnight and "P034" not in cart_set:
+                missing.append("P034")
+                warnings.append("Belum ada Sleeping Bag untuk menjaga suhu tubuh saat menginap di gunung.")
+            if is_overnight and "P042" not in cart_set:
+                missing.append("P042")
+                warnings.append("Belum ada Matras pelindung dingin dari permukaan tanah.")
+            if not is_overnight and "P037" not in cart_set:
+                missing.append("P037")
+                warnings.append("Trekking Pole membantu menjaga keseimbangan dan mengurangi beban lutut saat tektok.")
+            tips = [
+                f"Cek prakiraan cuaca {mountain} sebelum berangkat dan siapkan jas hujan darurat.",
+                "Gunakan Hydropack/Daypack untuk tektok 1 hari, atau Carrier 45–60L untuk pendakian menginap."
+                if not is_high_altitude
+                else f"Untuk {mountain}, pastikan membawa lapisan pakaian hangat (layering) dan logistik air yang cukup.",
+            ]
+            trip_type = "pendakian gunung tinggi" if is_high_altitude else ("pendakian menginap" if is_overnight else "tektok / 1 hari")
 
         readiness = max(20, 100 - len(missing) * 15)
-        tips = [
-            f"Cek prakiraan cuaca {mountain} sebelum berangkat dan siapkan jas hujan darurat (P073).",
-            "Pastikan kapasitas tas sesuai durasi perjalanan (Hydropack/Daypack untuk tektok, Carrier 45-60L untuk menginap).",
-        ]
         return {
             "mountain": mountain,
-            "trip_type": "menginap" if is_overnight else "tektok / 1 hari",
-            "mode": "mock-advisor",
+            "trip_type": trip_type,
+            "mode": "profile-advisor",
             "readiness_score": readiness,
             "missing_critical": missing,
             "warnings": warnings,
             "tips": tips,
-            "note": "Preview mock Minggu 1 — akan ditingkatkan dengan RAG knowledge base profil gunung pada Minggu 2 (Side Quest).",
+            "note": f"Validasi otomatis disesuaikan dengan profil {trip_type} ({mountain}).",
         }

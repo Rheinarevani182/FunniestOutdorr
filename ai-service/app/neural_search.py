@@ -16,6 +16,7 @@ CATALOG_64_PATH = ROOT / "data" / "catalog_items_64.json"
 # Tektok = day hike 1 hari tanpa menginap -> tenda, sleeping bag, matras, alat masak/grill tidak relevan.
 TEKTOK_CORE_IDS: List[str] = ["P030", "P029", "P037", "P054", "P035", "P039", "P073"]
 PEMULA_CORE_IDS: List[str] = ["P015", "P028", "P034", "P042", "P054", "P035", "P037"]
+COOKING_CORE_IDS: List[str] = ["P045", "P046", "P049", "P050", "P051", "P052", "P078"]
 NON_TEKTOK_IDS = {
     "P015", "P016", "P017", "P018", "P019", "P020",  # Semua tenda
     "P034", "P042", "P043",                          # Sleeping bag & matras
@@ -34,6 +35,11 @@ def _is_tektok_intent(raw_query: str) -> bool:
 def _is_pemula_intent(raw_query: str) -> bool:
     q = (raw_query or "").lower()
     return any(k in q for k in ("pemula", "beginner", "pertama kali", "baru pertama", "pendaki baru", "newbie"))
+
+
+def _is_cooking_intent(raw_query: str) -> bool:
+    q = (raw_query or "").lower()
+    return any(k in q for k in ("masak", "kompor", "nesting", "cookset", "grill", "bbq", "bakar", "panci"))
 
 
 class CustomNeuralSearchEngine:
@@ -112,12 +118,15 @@ class CustomNeuralSearchEngine:
         all_scores = sims.tolist()
         is_tektok = _is_tektok_intent(q)
         is_pemula = _is_pemula_intent(q) and not is_tektok
+        is_cooking = _is_cooking_intent(q) and not is_tektok
 
         scored_items = []
         for idx, score_val in enumerate(all_scores):
             item = self.catalog_items[idx]
             pid = item["product_id"]
             if is_tektok and pid in NON_TEKTOK_IDS:
+                continue
+            if is_cooking and pid not in COOKING_CORE_IDS and "masak" not in item["category"].lower():
                 continue
             scored_items.append((float(score_val), item))
 
@@ -138,9 +147,13 @@ class CustomNeuralSearchEngine:
                 )
                 seen_ids.add(item["product_id"])
 
-        # Untuk intent multi-item "tektok" atau "pemula", pastikan minimal 5 perlengkapan esensial muncul
+        # Untuk intent multi-item "tektok", "pemula", atau "masak", pastikan minimal 5 perlengkapan esensial muncul
         # berdasarkan urutan skor neuralnya (tidak terpotong atau kosong).
-        intent_core_ids = TEKTOK_CORE_IDS if is_tektok else (PEMULA_CORE_IDS if is_pemula else None)
+        intent_core_ids = (
+            TEKTOK_CORE_IDS
+            if is_tektok
+            else (COOKING_CORE_IDS if is_cooking else (PEMULA_CORE_IDS if is_pemula else None))
+        )
         if intent_core_ids and len(results) < min(5, top_k):
             score_by_pid = {item["product_id"]: (sc, item) for sc, item in scored_items}
             intent_candidates = [

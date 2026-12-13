@@ -65,7 +65,7 @@ export function Home() {
             FUNNIEST OUTDOOR · SIAP MENEMANI PERJALANANMU
           </p>
           <h1>
-            Petualangan dimulai dari
+            Petualangan dimulai dari{" "}
             <br />
             perlengkapan yang tepat.
           </h1>

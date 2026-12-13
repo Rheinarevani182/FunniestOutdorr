@@ -15,6 +15,10 @@ export function ProductCard({ product, onAdd, stock }) {
       : product.variants.length > 1
         ? choose(product)
         : add(product.variants[0].id);
+  const rawDesc = String(product.description || "").trim();
+  const summary = rawDesc
+    ? rawDesc.split(".")[0].trim() + "."
+    : `Perlengkapan ${product.category.toLowerCase()} siap sewa.`;
   const content = (
     <>
       <Photo product={product} />
@@ -27,7 +31,7 @@ export function ProductCard({ product, onAdd, stock }) {
           </Badge>
         </div>
         <h3>{product.name}</h3>
-        <p>{product.description.split(".")[0]}.</p>
+        <p>{summary}</p>
         <div className="row spread">
           <div>
             <strong className="price">{money(product.price)}</strong>
@@ -67,7 +71,7 @@ export function ProductCard({ product, onAdd, stock }) {
         <Link to={"/produk/" + product.id}>
           <h3>{product.name}</h3>
         </Link>
-        <p>{product.description.split(".")[0]}.</p>
+        <p>{summary}</p>
         <div className="row spread">
           <div>
             <strong className="price">{money(product.price)}</strong>

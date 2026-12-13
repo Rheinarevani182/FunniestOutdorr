@@ -23,6 +23,7 @@ from app.schemas import (
 )
 from app.side_quest_multilingual import OptionalMultilingualSideQuest, is_side_quest_enabled
 from chatbot_progress.main import ChatRequest as RagChatRequest, chat as rag_chat_handler
+from chatbot_progress.semantic_bridge import register_local_searcher
 
 RECOMMEND_MODE = os.getenv("AI_RECOMMEND_MODE", "mock-complementary")
 SIMILARITY_THRESHOLD = float(os.getenv("AI_SIMILARITY_THRESHOLD", "0.35"))
@@ -54,6 +55,8 @@ engine = CatalogEngine()
 
 # 2. Load Main Quest Custom PyTorch Bi-Encoder (best_custom_encoder.pt + vocab.json) & precompute 64 catalog vectors
 neural_engine = CustomNeuralSearchEngine(similarity_threshold=SIMILARITY_THRESHOLD)
+if neural_engine.loaded:
+    register_local_searcher(neural_engine.search)
 
 # 3. Isolated optional Side Quest (disabled by default: ENABLE_SIDE_QUEST_MULTILINGUAL=false)
 side_quest_engine = OptionalMultilingualSideQuest(catalog_items=engine.items_only)
