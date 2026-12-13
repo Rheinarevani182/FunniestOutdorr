@@ -1,3 +1,13 @@
+---
+title: Funniest Outdoor AI
+emoji: 🏔️
+colorFrom: green
+colorTo: gray
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # Funniest Outdoor — Platform Reservasi, POS Kasir & Rekomendasi Gear Cerdas
 
 > **Status:** 🚧 *Work in Progress (MVP Development)* — Asah 2026 Capstone Project  
