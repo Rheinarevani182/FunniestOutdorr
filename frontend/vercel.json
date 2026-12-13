@@ -6,6 +6,10 @@
   "outputDirectory": "dist/client",
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://funniest-outdoor-backend.onrender.com/api/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
