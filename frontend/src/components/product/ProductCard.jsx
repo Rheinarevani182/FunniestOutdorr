@@ -16,9 +16,13 @@ export function ProductCard({ product, onAdd, stock }) {
         ? choose(product)
         : add(product.variants[0].id);
   const rawDesc = String(product.description || "").trim();
+  const catLabel =
+    product.category?.toLowerCase() === "perlengkapan"
+      ? "outdoor"
+      : product.category.toLowerCase();
   const summary = rawDesc
     ? rawDesc.split(".")[0].trim() + "."
-    : `Perlengkapan ${product.category.toLowerCase()} siap sewa.`;
+    : `Perlengkapan ${catLabel} siap sewa.`;
   const content = (
     <>
       <Photo product={product} />

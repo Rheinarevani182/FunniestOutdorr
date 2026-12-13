@@ -3256,9 +3256,10 @@ td strong {
 
 /* === Audit QA Fixes: double chevron, clipped date inputs, navbar toast overlap, FUNO chips === */
 select {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  -moz-appearance: none !important;
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  background-image: none !important;
+  padding-right: 12px !important;
 }
 .date-bar input[type="date"],
 .fo-dates input[type="date"] {
