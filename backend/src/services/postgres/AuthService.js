@@ -28,40 +28,42 @@ export class AuthService {
     return rows[0];
   }
 
-  async verifyUserCredential({ email, password }) {
-    const normalizedEmail = email.toLowerCase();
+  async verifyUserCredential({ username, password }) {
+    const normalizedUsername = username.trim().toLowerCase();
     const { rows } = await query(
-      "SELECT id, name, email, role, password_hash FROM users WHERE LOWER(email) = $1",
-      [normalizedEmail],
+      "SELECT id, name, username, email, role, password_hash FROM users WHERE LOWER(username) = $1",
+      [normalizedUsername],
     );
     const row = rows[0];
     if (!row || !(await bcrypt.compare(password, row.password_hash))) {
-      throw new AuthenticationError("Email atau kata sandi salah.");
+      throw new AuthenticationError("Username atau kata sandi salah.");
     }
 
     return {
       id: row.id,
       name: row.name,
-      email: row.email,
+      username: row.username,
       role: row.role,
     };
   }
 
-  async createStaffUser({ name, email, password, role }) {
-    const normalizedEmail = email.toLowerCase();
-    const exists = await query("SELECT id FROM users WHERE LOWER(email) = $1", [normalizedEmail]);
+  async createStaffUser({ name, username, password, role }) {
+    const normalizedUsername = username.toLowerCase();
+    const exists = await query("SELECT id FROM users WHERE LOWER(username) = $1", [
+      normalizedUsername,
+    ]);
     if (exists.rows[0]) {
-      throw new ConflictError("Email staf sudah terdaftar.");
+      throw new ConflictError("Username sudah dipakai.");
     }
 
     const id = `usr-${crypto.randomUUID()}`;
     const passwordHash = await bcrypt.hash(password, 10);
 
     const { rows } = await query(
-      `INSERT INTO users (id, name, email, password_hash, role)
+      `INSERT INTO users (id, name, username, password_hash, role)
        VALUES ($1, $2, $3, $4, $5)
-       RETURNING id, name, email, role`,
-      [id, name, normalizedEmail, passwordHash, role],
+       RETURNING id, name, username, role`,
+      [id, name, normalizedUsername, passwordHash, role],
     );
 
     return rows[0];
@@ -82,4 +84,3 @@ export class AuthService {
     return { ok: true };
   }
 }
-

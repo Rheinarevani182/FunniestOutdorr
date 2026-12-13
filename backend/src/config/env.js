@@ -20,9 +20,9 @@ const envSchema = z.object({
   SESSION_COOKIE_NAME: z.string().default("fo_session"),
   SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(7),
   // Akun seed hanya dibutuhkan saat `npm run db:seed`, jadi opsional untuk server.
-  SEED_ADMIN_EMAIL: z.string().email().optional(),
+  SEED_ADMIN_USERNAME: z.string().min(3).optional(),
   SEED_ADMIN_PASSWORD: z.string().min(10).optional(),
-  SEED_CASHIER_EMAIL: z.string().email().optional(),
+  SEED_CASHIER_USERNAME: z.string().min(3).optional(),
   SEED_CASHIER_PASSWORD: z.string().min(10).optional(),
   AI_SERVICE_URL: z.string().optional().default(""),
   AI_TIMEOUT_MS: z.coerce.number().int().min(100).max(10000).default(1000),

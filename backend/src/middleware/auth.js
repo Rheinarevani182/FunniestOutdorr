@@ -51,7 +51,7 @@ export async function attachUser(req, _res, next) {
     }
 
     const { rows } = await query(
-      "SELECT id, name, email, role FROM users WHERE id = $1",
+      "SELECT id, name, username, email, role FROM users WHERE id = $1",
       [payload.sub],
     );
     req.user = rows[0] || null;

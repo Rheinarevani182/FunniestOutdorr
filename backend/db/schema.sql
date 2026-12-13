@@ -238,3 +238,11 @@ CREATE INDEX IF NOT EXISTS idx_ai_inference_logs_feature_created
 
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS overdue_disposition TEXT NOT NULL DEFAULT 'late' CHECK (overdue_disposition IN ('late','unreturned','lost'));
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS overdue_note TEXT NOT NULL DEFAULT '';
+
+-- Login staf memakai username (bukan email)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT;
+ALTER TABLE users ALTER COLUMN email DROP NOT NULL;
+UPDATE users
+   SET username = LOWER(split_part(email, '@', 1))
+ WHERE username IS NULL AND email IS NOT NULL AND role IN ('admin', 'cashier');
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users (LOWER(username));

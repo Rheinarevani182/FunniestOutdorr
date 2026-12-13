@@ -1,5 +1,20 @@
 import Joi from "joi";
 
+const usernameRule = Joi.string()
+  .trim()
+  .lowercase()
+  .min(3)
+  .max(30)
+  .pattern(/^[a-z0-9._-]+$/)
+  .required()
+  .messages({
+    "string.min": "Username minimal 3 karakter.",
+    "string.max": "Username maksimal 30 karakter.",
+    "string.pattern.base": "Username hanya boleh huruf, angka, titik, garis bawah, dan strip.",
+    "string.empty": "Username wajib diisi.",
+    "any.required": "Username wajib diisi.",
+  });
+
 export const RegisterPayloadSchema = Joi.object({
   name: Joi.string().trim().min(2).max(100).required().messages({
     "string.min": "Nama minimal 2 karakter.",
@@ -18,9 +33,9 @@ export const RegisterPayloadSchema = Joi.object({
 });
 
 export const LoginPayloadSchema = Joi.object({
-  email: Joi.string().trim().email().required().messages({
-    "string.email": "Format email tidak valid.",
-    "any.required": "Email wajib diisi.",
+  username: Joi.string().trim().lowercase().min(1).required().messages({
+    "string.empty": "Username wajib diisi.",
+    "any.required": "Username wajib diisi.",
   }),
   password: Joi.string().min(1).required().messages({
     "string.empty": "Kata sandi wajib diisi.",
@@ -33,10 +48,7 @@ export const CreateStaffPayloadSchema = Joi.object({
     "string.min": "Nama staf minimal 2 karakter.",
     "any.required": "Nama staf wajib diisi.",
   }),
-  email: Joi.string().trim().email().max(160).required().messages({
-    "string.email": "Format email tidak valid.",
-    "any.required": "Email wajib diisi.",
-  }),
+  username: usernameRule,
   password: Joi.string().min(10).max(128).required().messages({
     "string.min": "Kata sandi minimal 10 karakter.",
     "any.required": "Kata sandi wajib diisi.",
@@ -54,4 +66,3 @@ export const ChangePasswordPayloadSchema = Joi.object({
     "any.required": "Kata sandi baru wajib diisi.",
   }),
 });
-
