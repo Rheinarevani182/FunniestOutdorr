@@ -1,15 +1,31 @@
-import os
 import sys
+import time
 from pathlib import Path
 
 import gradio as gr
-import uvicorn
+try:
+    import spaces
+except ImportError:
+    class _DummySpaces:
+        @staticmethod
+        def GPU(fn=None, **_kwargs):
+            return fn if fn is not None else (lambda f: f)
+    spaces = _DummySpaces()
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "ai-service"))
-sys.path.insert(0, str(ROOT))
+AI_SERVICE_DIR = ROOT / "ai-service"
+sys.path = [str(AI_SERVICE_DIR), str(ROOT)] + [
+    p for p in sys.path if p not in (str(ROOT), str(AI_SERVICE_DIR))
+]
+sys.modules.pop("app", None)
 
 from app.main import app as fastapi_app
+
+
+@spaces.GPU
+def _zerogpu_ping(text: str = "ok") -> str:
+    return f"Funniest Outdoor AI Service active: {text}"
+
 
 with gr.Blocks(title="Funniest Outdoor AI Service") as demo:
     gr.Markdown(
@@ -22,8 +38,12 @@ Layanan FastAPI aktif untuk:
 - **Gear Safety Advisor** (`POST /advise`) & **Health Check** (`GET /health`)
         """
     )
-
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
+    btn = gr.Button("Check Service")
+    out = gr.Textbox(label="Status")
+    btn.click(_zerogpu_ping, inputs=[], outputs=[out])
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "7860")))
+    demo.launch(ssr_mode=False, prevent_thread_lock=True)
+    demo.app.include_router(fastapi_app.router)
+    while True:
+        time.sleep(3600)
