@@ -1,38 +1,74 @@
 import React from "react";
-import { Panel } from "../ui";
+import {
+  CalendarDays,
+  ClipboardCheck,
+  PackageCheck,
+  RotateCcw,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
+
+const RENTAL_STEPS = [
+  {
+    step: "01",
+    icon: CalendarDays,
+    title: "Pilih alat & tanggal",
+    desc: "Cek stok sesuai jadwal perjalananmu lalu masukkan alat yang dibutuhkan ke keranjang.",
+  },
+  {
+    step: "02",
+    icon: ClipboardCheck,
+    title: "Tanya atau reservasi",
+    desc: "Konsultasi lewat WhatsApp atau buat reservasi langsung tanpa akun. Chat belum menahan stok.",
+  },
+  {
+    step: "03",
+    icon: Wallet,
+    title: "Bayar DP 50%",
+    desc: "Admin memverifikasi DP yang masuk. Barang resmi di-keep setelah pembayaran terverifikasi.",
+  },
+  {
+    step: "04",
+    icon: PackageCheck,
+    title: "Ambil & lunasi",
+    desc: "Datang sesuai jadwal, lunasi sisa biaya sewa, dan serahkan KTP/SIM asli sebagai jaminan.",
+  },
+  {
+    step: "05",
+    icon: RotateCcw,
+    title: "Kembalikan tepat waktu",
+    desc: "Admin memeriksa kelengkapan alat, selesaikan biaya keterlambatan bila ada, lalu ambil KTP/SIM.",
+  },
+];
 
 export function RentalGuide() {
   return (
-    <Panel title="Cara sewa di Funniest Outdoor">
-      <div className="guide-grid">
-        {[
-          [
-            "Pilih alat & tanggal",
-            "Cek stok untuk jadwal perjalananmu dan masukkan alat ke keranjang.",
-          ],
-          [
-            "Tanya atau reservasi",
-            "Tanya lewat WhatsApp atau buat reservasi langsung tanpa akun. Chat belum menahan stok.",
-          ],
-          [
-            "Bayar DP 50%",
-            "Admin memverifikasi penerimaan DP. Barang baru di-keep setelah pembayaran terverifikasi dan stok tersedia.",
-          ],
-          [
-            "Ambil & lunasi",
-            "Datang sesuai jadwal, lunasi sisa sewa, dan serahkan KTP/SIM asli sebagai jaminan.",
-          ],
-          [
-            "Kembalikan tepat waktu",
-            "Admin memeriksa seluruh alat. Selesaikan biaya keterlambatan di tempat bila ada, lalu ambil kembali KTP/SIM.",
-          ],
-        ].map(([t, d]) => (
-          <div key={t}>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </div>
-        ))}
+    <section className="panel guide-panel" aria-label="Cara sewa di Funniest Outdoor">
+      <div className="guide-head">
+        <div>
+          <span className="guide-eyebrow">Alur Sewa</span>
+          <h2>Cara sewa di Funniest Outdoor</h2>
+        </div>
+        <p className="guide-subtitle">
+          <ShieldCheck size={15} aria-hidden="true" />
+          <span>Rencanakan perjalanan dengan tenang — pilih alat, kunci jadwal, amankan dengan DP 50%.</span>
+        </p>
       </div>
-    </Panel>
+
+      <ol className="guide-timeline">
+        {RENTAL_STEPS.map(({ step, icon: Icon, title, desc }) => (
+          <li key={step} className="guide-step">
+            <div className="guide-step-top">
+              <span className="guide-step-badge">
+                <Icon size={17} aria-hidden="true" />
+              </span>
+              <span className="guide-step-num">{step}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

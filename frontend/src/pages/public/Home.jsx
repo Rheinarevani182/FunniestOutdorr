@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CalendarDays, CheckCircle2, Sparkles, Tent } from "lucide-react";
+import { CalendarCheck2, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Dates } from "../../components/booking";
 import { RentalGuide } from "../../components/common";
 import { Categories, ProductCard, SearchBox } from "../../components/product";
@@ -180,35 +180,33 @@ export function Home() {
             Lihat Paket
           </Link>
         </div>
-        <div className="benefits">
+        <section className="benefits" aria-label="Keunggulan Funniest Outdoor">
           {[
             [
-              CalendarDays,
-              "Pilih tanggal & alat",
-              "Lihat perlengkapan yang tersedia untuk jadwalmu.",
+              CalendarCheck2,
+              "Stok real-time per tanggal",
+              "Ketersediaan alat otomatis menyesuaikan jadwal pinjam & kembali yang kamu pilih.",
             ],
             [
-              CheckCircle2,
-              "Reservasi atau tanya admin",
-              "Reservasi tanpa akun atau tanya WhatsApp. Bayar DP 50% agar alat di-keep.",
+              Zap,
+              "Tanpa akun, langsung booking",
+              "Buat reservasi dalam hitungan detik atau konsultasi dulu dengan FUNO AI & admin WhatsApp.",
             ],
             [
-              Tent,
-              "Ambil & mulai perjalanan",
-              "Lunasi sisa sewa, serahkan KTP/SIM, lalu ambil alat. Kembalikan tepat waktu untuk mengambil jaminan.",
+              ShieldCheck,
+              "Alat bersih & siap pakai",
+              "Setiap perlengkapan dicek kondisinya sebelum diambil agar perjalananmu lebih aman dan tenang.",
             ],
-          ].map(([I, t, d]) => (
-            <div key={t}>
-              <I size={28} />
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
+          ].map(([Icon, title, desc]) => (
+            <article key={title} className="benefit-card">
+              <div className="benefit-icon" aria-hidden="true">
+                <Icon size={22} />
+              </div>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </article>
           ))}
-        </div>
-        <p className="sample-note">
-          Rencanakan perjalanan dengan tenang. Pilih alatmu, pastikan jadwalnya,
-          dan amankan dengan DP 50%.
-        </p>
+        </section>
         <RentalGuide />
       </div>
     </>

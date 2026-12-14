@@ -639,23 +639,173 @@ svg {
 }
 .benefits {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  text-align: center;
-  padding: 48px 20px 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 36px 0 24px;
 }
-.benefits h3 {
-  font-size: 18px;
-  margin: 18px 0 8px;
+.benefit-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.benefits p {
-  font-size: 14px;
+.benefit-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(21, 62, 53, 0.22);
+  box-shadow: 0 12px 28px rgba(17, 45, 38, 0.06);
+}
+.benefit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #edf4f1;
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.benefit-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+.benefit-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--muted);
+  margin: 0;
 }
-.sample-note {
-  text-align: center;
-  color: var(--muted);
+.guide-panel {
+  padding: 28px 28px 26px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.guide-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: #edf4f1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.guide-head h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.25;
+}
+.guide-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 13px;
+  color: var(--forest);
+  background: #f5f9f7;
+  border: 1px solid #d9e8e1;
+  border-radius: 999px;
+  padding: 7px 13px;
+  margin: 0;
+}
+.guide-subtitle svg {
+  flex: 0 0 auto;
+}
+.guide-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.guide-step {
+  position: relative;
+  background: #faf9f5;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.guide-step:hover {
+  background: var(--white);
+  border-color: rgba(21, 62, 53, 0.24);
+}
+.guide-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.guide-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  right: -17px;
+  width: 17px;
+  height: 2px;
+  background: linear-gradient(90deg, #c6dcd2, #e5e2d8);
+  z-index: 1;
+}
+.guide-step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--forest);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.guide-step-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7d8f88;
+}
+.guide-step h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+.guide-step p {
+  font-size: 12.8px;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 1080px) {
+  .guide-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guide-step:not(:last-child)::after {
+    display: none;
+  }
 }
 .footer-grid {
   display: grid;
@@ -2177,15 +2327,30 @@ td strong {
   }
   .benefits {
     grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 35px 16px;
+    gap: 12px;
+    padding: 24px 0 18px;
   }
-  .benefits > div {
-    max-width: 300px;
-    margin: auto;
+  .benefit-card {
+    padding: 18px;
   }
-  .benefits h3 {
-    margin: 13px 0 5px;
+  .guide-panel {
+    padding: 20px 18px;
+  }
+  .guide-head {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .guide-head h2 {
+    font-size: 18px;
+  }
+  .guide-subtitle {
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .guide-timeline {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
