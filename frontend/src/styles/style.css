@@ -644,7 +644,7 @@ svg {
   padding: 36px 0 24px;
 }
 .benefit-card {
-  background: var(--white);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 22px 22px 20px;
@@ -748,7 +748,7 @@ svg {
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 .guide-step:hover {
-  background: var(--white);
+  background: #fff;
   border-color: rgba(21, 62, 53, 0.24);
 }
 .guide-step-top {
@@ -774,11 +774,15 @@ svg {
   height: 34px;
   border-radius: 10px;
   background: var(--forest);
-  color: var(--white);
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
+}
+.guide-step-badge svg {
+  color: #fff;
+  stroke: #fff;
 }
 .guide-step-num {
   font-size: 12px;
