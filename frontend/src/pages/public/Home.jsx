@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CalendarCheck2, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { CalendarCheck2, ShieldCheck, Sparkles, Tent, Zap } from "lucide-react";
 import { Dates } from "../../components/booking";
 import { RentalGuide } from "../../components/common";
 import { Categories, ProductCard, SearchBox } from "../../components/product";
