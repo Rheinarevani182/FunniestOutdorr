@@ -12,6 +12,7 @@ import { Dashboard } from "./Dashboard";
 import { Inventory } from "./Inventory";
 import { OrderEditor } from "./OrderEditor";
 import { RentalList } from "./RentalList";
+import { SalesInsight } from "./SalesInsight";
 import { StoreSettings } from "./StoreSettings";
 
 export function Admin() {
@@ -110,6 +111,8 @@ export function Admin() {
             <Inventory />
           ) : path === "/admin/analisis" ? (
             <Analytics />
+          ) : path === "/admin/insight" ? (
+            <SalesInsight />
           ) : path === "/admin/pengaturan" ? (
             <StoreSettings />
           ) : path.startsWith("/admin/pesanan/") ? (

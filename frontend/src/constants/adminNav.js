@@ -7,6 +7,7 @@ import {
   Settings,
   ShoppingCart,
   Tent,
+  TrendingUp,
 } from "lucide-react";
 
 export const adminNav = [
@@ -18,5 +19,6 @@ export const adminNav = [
   ["/admin/inventaris", "Katalog & Stok", Tent],
   ["/admin/nota", "Nota Digital", ReceiptText],
   ["/admin/analisis", "Analisis Bisnis", ChartNoAxesCombined],
+  ["/admin/insight", "Insight Penjualan", TrendingUp],
   ["/admin/pengaturan", "Pengaturan", Settings],
 ];
