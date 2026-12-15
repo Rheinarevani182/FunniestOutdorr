@@ -1,0 +1,65 @@
+id,name,category,price,image,photo_url,description,tags,active
+P015,Tenda 2P (2 Orang),Tenda,30000,3,,"Tenda dome double layer kapasitas 2 orang, pasak, frame, cover anti air. Double layer anti embun dan hujan badai",tenda 2p (2 orang) tenda 2 layer individual_rental,True
+P016,Tenda 3-4P (3-4 Orang),Tenda,35000,3,,"Tenda dome double layer kapasitas 3-4 orang, pasak, frame, cover anti air. Double layer anti embun dan hujan badai",tenda 3-4p (3-4 orang) tenda 2 layer individual_rental,True
+P017,Tenda 4-5P (4-5 Orang),Tenda,40000,3,,"Tenda dome double layer kapasitas 4-5 orang, pasak, frame, cover anti air. Double layer kapasitas keluarga / kelompok",tenda 4-5p (4-5 orang) tenda 2 layer individual_rental,True
+P018,Tenda 6P (6 Orang),Tenda,55000,3,,"Tenda dome double layer kapasitas 6 orang, pasak, frame, cover anti air. Double layer kapasitas besar",tenda 6p (6 orang) tenda 2 layer individual_rental,True
+P019,Big Adventure Tambora 2P,Tenda,50000,3,,"Inner & outter, frame alloy, footprint, 10 pasak alloy",big adventure tambora 2p tenda premium individual_rental,True
+P020,Big Adventure Pangrango 2P,Tenda,50000,3,,"Inner & outter, frame alloy, footprint, 10 pasak alloy",big adventure pangrango 2p tenda premium individual_rental,True
+P021,Eiger Ecosavior 45L (Varian Putih/Cokelat),Carrier,50000,1,,"Carrier kapasitas 45L, include rain cover. Include Rain Cover",eiger ecosavior 45l (varian putih/cokelat) carrier premium individual_rental,True
+P022,Eiger Ecosavior 45L (Varian Kuning/Biru),Carrier,50000,1,,"Carrier kapasitas 45L, include rain cover. Include Rain Cover",eiger ecosavior 45l (varian kuning/biru) carrier premium individual_rental,True
+P023,Eiger Phalanger 35L,Carrier,35000,1,,"Carrier kapasitas 35L, include rain cover. Include Rain Cover",eiger phalanger 35l carrier premium individual_rental,True
+P024,Arei Sindoro 45L,Carrier,35000,1,,"Carrier kapasitas 45L, include rain cover. Include Rain Cover",arei sindoro 45l carrier premium individual_rental,True
+P025,Arei Sentani 55L,Carrier,30000,1,,"Carrier kapasitas 55L, include rain cover. Include Rain Cover",arei sentani 55l carrier premium individual_rental,True
+P026,Monte Sigma 60L (Varian Abu-abu/Hitam),Carrier,30000,1,,"Carrier kapasitas 60L, include rain cover. Include Rain Cover",monte sigma 60l (varian abu-abu/hitam) carrier premium individual_rental,True
+P027,Monte Sigma 60L (Varian Hitam),Carrier,30000,1,,"Carrier kapasitas 60L, include rain cover. Include Rain Cover",monte sigma 60l (varian hitam) carrier premium individual_rental,True
+P028,"Carrier (30L, 45L, 60L)",Carrier,20000,1,,Tas ransel carrier gunung kapasitas 30L/45L/60L. Tidak termasuk raincover,"carrier (30l, 45l, 60l) carrier & daypack individual_rental",True
+P029,Daypack,Carrier,15000,1,,Tas ransel harian / daypack outdoor,daypack carrier & daypack individual_rental,True
+P030,Hydropack,Carrier,15000,1,,Tas punggung hydropack / running & hiking,hydropack carrier & daypack individual_rental,True
+P031,Tas Summit,Carrier,10000,1,,Tas summit ringan untuk ke puncak,tas summit carrier & daypack individual_rental,True
+P032,Rain Cover,Carrier,3000,1,,Cover pelindung hujan untuk tas carrier,rain cover carrier & daypack individual_rental,True
+P033,Drybag,Carrier,10000,1,,Tas kantong kedap air / drybag,drybag carrier & daypack individual_rental,True
+P034,Sleeping Bag,Perlengkapan,8000,4,,Sleeping bag hangat untuk tidur di gunung,sleeping bag perlengkapan pribadi individual_rental,True
+P035,Sepatu,Sepatu,20000,0,,Sepatu trekking / hiking outdoor,sepatu perlengkapan pribadi individual_rental,True
+P036,Jaket puffer,Perlengkapan,20000,4,,Jaket puffer / bulu angsa penahan dingin,jaket puffer perlengkapan pribadi individual_rental,True
+P037,Trekking Pole,Perlengkapan,10000,4,,Tongkat mendaki / trekking pole,trekking pole perlengkapan pribadi individual_rental,True
+P038,Topi,Perlengkapan,4000,4,,Topi rimba / outdoor,topi perlengkapan pribadi individual_rental,True
+P039,Jaket gorpcore,Perlengkapan,20000,4,,Jaket gorpcore windproof / waterproof,jaket gorpcore perlengkapan pribadi individual_rental,True
+P040,Celana,Perlengkapan,10000,4,,Celana lapangan / quickdry outdoor,celana perlengkapan pribadi individual_rental,True
+P041,Baselayer,Perlengkapan,10000,4,,Pakaian baselayer / manset termal,baselayer perlengkapan pribadi individual_rental,True
+P042,Matras,Perlengkapan,4000,4,,Matras spons gulung outdoor,matras perlengkapan pribadi individual_rental,True
+P043,Sarung Tangan,Perlengkapan,4000,4,,Sarung tangan gunung / polar,sarung tangan perlengkapan pribadi individual_rental,True
+P044,Jaket Fit body,Perlengkapan,10000,4,,Jaket fit body outdoor,jaket fit body perlengkapan pribadi individual_rental,True
+P045,Kompor Besar,Perlengkapan,15000,4,,Kompor portabel ukuran besar,kompor besar alat masak individual_rental,True
+P046,Kompor Kecil,Perlengkapan,5000,4,,Kompor mini portabel lipat,kompor kecil alat masak individual_rental,True
+P047,Kompor Bulat,Perlengkapan,10000,4,,Kompor gas portable model bulat,kompor bulat alat masak individual_rental,True
+P048,Pisau,Perlengkapan,3000,4,,Pisau lipat serbaguna outdoor,pisau alat masak individual_rental,True
+P049,Nesting 1 set,Perlengkapan,15000,4,,Nesting / panci masak susun 1 set,nesting 1 set alat masak individual_rental,True
+P050,Tempat Telor,Perlengkapan,3000,4,,Kotak pelindung telur outdoor,tempat telor alat masak individual_rental,True
+P051,Grill Pan,Perlengkapan,10000,4,,Wajan pemanggang / grill pan barbeque,grill pan alat masak individual_rental,True
+P052,Gas,Perlengkapan,9000,4,,"Gas kaleng portabel untuk kompor outdoor. Harga sewa gas Rp9.000, biaya refill Rp7.000",gas alat masak individual_rental,True
+P053,Senter,Perlengkapan,4000,4,,"Senter portabel LED. Isi 3 baterai AAA, tidak termasuk baterai",senter elektronik individual_rental,True
+P054,Headlamp,Perlengkapan,4000,4,,"Lampu kepala / headlamp outdoor. Isi 3 baterai AAA, tidak termasuk baterai",headlamp elektronik individual_rental,True
+P055,Lampu Sorot,Perlengkapan,4000,4,,Lampu sorot penerangan tenda / camp. Pakai listrik,lampu sorot elektronik individual_rental,True
+P056,Lampu Hias,Perlengkapan,4000,4,,"Lampu tumblr / hias dekorasi camp. Isi 3 baterai AA, tidak termasuk baterai",lampu hias elektronik individual_rental,True
+P057,Lampu Tenda,Perlengkapan,4000,4,,"Lampu gantung penerangan dalam tenda. Isi 3 baterai AAA, tidak termasuk baterai",lampu tenda elektronik individual_rental,True
+P058,Powerbank,Perlengkapan,15000,4,,Powerbank portabel kapasitas 10.000 mAh. Isi full 10.000 mAh,powerbank elektronik individual_rental,True
+P059,Kursi Lipat,Kursi,5000,2,,Kursi lipat santai outdoor,kursi lipat alat tambahan individual_rental,True
+P060,Meja Lipat,Perlengkapan,13000,4,,Meja lipat portabel outdoor,meja lipat alat tambahan individual_rental,True
+P061,Hammock,Perlengkapan,4000,4,,Tempat tidur gantung / hammock outdoor,hammock alat tambahan individual_rental,True
+P062,Jerigen,Perlengkapan,4000,4,,Jerigen air lipat / wadah air camp,jerigen alat tambahan individual_rental,True
+P063,Flysheet,Perlengkapan,10000,4,,Flysheet pelindung tenda / kanopi peneduh,flysheet alat tambahan individual_rental,True
+P064,Gaiter,Perlengkapan,10000,4,,Pelindung kaki / gaiter anti pasir & lumpur,gaiter alat tambahan individual_rental,True
+P065,Tripod,Perlengkapan,10000,4,,Tripod foto / konten lipat,tripod alat tambahan individual_rental,True
+P066,Tikar,Perlengkapan,12000,4,,Tikar lipat santai outdoor,tikar alat tambahan individual_rental,True
+P067,Terpal,Perlengkapan,15000,4,,Terpal alas tenda serbaguna,terpal alat tambahan individual_rental,True
+P068,Hand warmer,Perlengkapan,13000,4,,Penghangat tangan instan outdoor. Produk dijual (beli putus),hand warmer produk dijual sold_product,True
+P069,Emergency blanket,Perlengkapan,10000,4,,Selimut darurat / emergency thermal blanket. Produk dijual (beli putus),emergency blanket produk dijual sold_product,True
+P070,Foot warmer,Perlengkapan,13000,4,,Penghangat kaki instan outdoor. Produk dijual (beli putus),foot warmer produk dijual sold_product,True
+P071,Body warmer,Perlengkapan,13000,4,,Penghangat badan instan outdoor. Produk dijual (beli putus),body warmer produk dijual sold_product,True
+P072,Kaos kaki,Perlengkapan,10000,4,,Kaos kaki tebal hangat outdoor. Produk dijual (beli putus),kaos kaki produk dijual sold_product,True
+P073,Jas hujan,Perlengkapan,8000,4,,Jas hujan ponco / darurat. Produk dijual (beli putus),jas hujan produk dijual sold_product,True
+P074,Kacamata,Perlengkapan,10000,4,,Kacamata outdoor / sunglasses stylish. Produk dijual (beli putus),kacamata produk dijual sold_product,True
+P075,Gelas,Perlengkapan,5000,4,,Gelas cangkir stainless / outdoor. Produk dijual (beli putus),gelas produk dijual sold_product,True
+P076,Bantal Tiup,Perlengkapan,13000,4,,Bantal angin lipat / inflatable pillow. Produk dijual (beli putus),bantal tiup produk dijual sold_product,True
+P077,Baterai,Perlengkapan,1000,4,,Baterai alkaline ukuran AA / AAA. Produk dijual (beli putus),baterai produk dijual sold_product,True
+P078,Refill Gas,Perlengkapan,7000,4,,Isi ulang / refill tabung gas kaleng portabel. Refill gas kompor portabel,refill gas produk dijual sold_product,True

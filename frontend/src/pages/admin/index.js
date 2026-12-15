@@ -6,4 +6,5 @@ export * from "./Dashboard";
 export * from "./Inventory";
 export * from "./OrderEditor";
 export * from "./RentalList";
+export * from "./SalesInsight";
 export * from "./StoreSettings";
