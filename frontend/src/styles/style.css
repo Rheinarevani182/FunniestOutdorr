@@ -3725,6 +3725,43 @@ h1, h2, h3, h4 {
   font-weight: 700;
 }
 
+/* Footer social links: icons, hover animation, and clearance from Tanya FUNO chatbot */
+footer .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 150px;
+}
+@media (max-width: 767px) {
+  footer .social-links {
+    padding-right: 0;
+    padding-bottom: 64px;
+  }
+}
+.social-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+footer .social-link-item {
+  background: rgba(255, 255, 255, 0.08);
+}
+.social-link-item:hover {
+  transform: translateY(-3px);
+}
+footer .social-link-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.social-link-item svg {
+  transition: transform 0.2s ease;
+}
+.social-link-item:hover svg {
+  transform: scale(1.15);
+}
 
 /* === Live QA Audit Polish Fixes === */
 .nav-links a,
