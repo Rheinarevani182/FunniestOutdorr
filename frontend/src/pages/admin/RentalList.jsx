@@ -14,10 +14,13 @@ import {
   Title,
 } from "../../components/ui";
 import { useResource } from "../../hooks";
+import { Pager } from "../../components/admin/Pager";
+import { pageOf } from "../../utils/adminView";
 import { fmt, money } from "../../utils";
 
 export function RentalList() {
   const [q,setQ]=useState("");
+  const [page,setPage]=useState(1);
   const {user,notify}=useApp();const [busy,setBusy]=useState(false);
   const requested = new URLSearchParams(location.search).get("status");
   const [status, setStatus] = useState(
@@ -28,9 +31,8 @@ export function RentalList() {
   const r = useResource("/bookings", { pollMs: 5000 });
   if (!r.data) return r.error ? <Notice>{r.error}</Notice> : <Loading />;
   const category=b=>b.status==="rented"&&b.late_days>0?(b.overdue_disposition||"late"):b.status;
-  const rows = r.data.bookings
-    .filter((b) => ["confirmed", "rented", "returned"].includes(b.status))
-    .filter(
+  const tracked = r.data.bookings.filter((b) => ["confirmed", "rented", "returned"].includes(b.status));
+  const rows = tracked.filter(
       (b) =>
         (status === "all" || status === category(b)) &&
         (
@@ -45,8 +47,7 @@ export function RentalList() {
           .toLowerCase()
           .includes(q.toLowerCase()),
     );
-  const count = (type) =>
-    r.data.bookings.filter((b) => category(b) === type).length;
+  const p = pageOf(rows,page,10);
   const filters = [
     ["rented", "Dibawa, belum kembali"],
     ["confirmed", "Di-keep, belum diambil"],
@@ -64,53 +65,35 @@ export function RentalList() {
           Perbarui
         </Button>
       </Title>
-      <div className="rental-status-tabs">
-        <button
-          className={status === "rented" ? "active" : ""}
-          onClick={() => setStatus("rented")}
-        >
-          Dibawa · {count("rented")}
-        </button>
-        <button
-          className={status === "confirmed" ? "active" : ""}
-          onClick={() => setStatus("confirmed")}
-        >
-          Belum diambil · {count("confirmed")}
-        </button>
-        <button
-          className={status === "returned" ? "active" : ""}
-          onClick={() => setStatus("returned")}
-        >
-          Sudah kembali · {count("returned")}
-        </button>
-        {[['late','Terlambat'],['unreturned','Tidak kembali'],['lost','Hilang']].map(([s,l])=><button key={s} className={status===s?'active':''} onClick={()=>setStatus(s)}>{l} · {count(s)}</button>)}
-      </div><div className="report-filters">
-        <Field label="Cari penyewa / barang">
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Nama, WhatsApp, kode atau barang…"
-          />
-        </Field>
-        <Field label="Status">
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            {filters.map(([v, label]) => (
-              <option key={v} value={v}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </Field>
+      <div className="fo-compact-filters fo-compact-rentals">
+        <div className="fo-compact-primary">
+          <Field label="Cari penyewa / barang">
+            <input
+              aria-label="Cari penyewa / barang"
+              value={q}
+              onChange={(e) => {setQ(e.target.value);setPage(1);}}
+              placeholder="Nama, WhatsApp, kode atau barang…"
+            />
+          </Field>
+          <Field label="Status penyewaan">
+            <select aria-label="Status penyewaan" value={status} onChange={(e) => {setStatus(e.target.value);setPage(1);}}>
+              {filters.map(([v, label]) => (
+                <option key={v} value={v}>{label}</option>
+              ))}
+            </select>
+          </Field>
+        </div>
       </div>
+      <p className="staff-result-summary" role="status"><strong>{rows.length} pesanan ditemukan</strong><span>{filters.find(([value])=>value===status)?.[1] || 'Semua status'}</span></p>
       <LiveStatus updatedAt={r.updatedAt} error={r.error} />
       {rows.length ? (
         <section className="rental-list" aria-label="Daftar penyewaan">
-          {rows.map((b) => (
+          {p.rows.map((b) => (
             <article key={b.id} className="rental-row">
               <div className="rental-main">
-                <Link className="text-button" to={"/admin/pesanan/" + b.id}>
+                <div className="rental-card-heading"><Link className="text-button" to={"/admin/pesanan/" + b.id}>
                   {b.code} · {b.customer_name}
-                </Link>
+                </Link><span className="rental-mobile-status"><Badge status={b.status}>{({late:"Terlambat",unreturned:"Tidak kembali",lost:"Hilang"})[category(b)]||undefined}</Badge></span></div>
                 <p className="rental-items">
                   {b.items
                     .map((l) => `${l.name} (${l.label}) × ${l.quantity}`)
@@ -132,13 +115,13 @@ export function RentalList() {
                   Dibayar {money(b.paid)} / {money(b.total)}
                 </small>
               </div>
-              {user?.role==='admin'&&b.status==='rented'&&b.late_days>0&&<div><select aria-label="Status barang terlambat" value={category(b)} disabled={busy} onChange={async e=>{const disposition=e.target.value,note=window.prompt('Alasan perubahan status (minimal 5 karakter):');if(!note||note.trim().length<5)return;if(!window.confirm('Klasifikasi seluruh barang dalam pesanan ini?'))return;setBusy(true);try{await api('/bookings/'+b.id+'/overdue',{disposition,note:note.trim()},'PATCH');r.refresh();notify('Status diperbarui.');}catch(e){notify(e.message);}finally{setBusy(false);}}}><option value="late">Terlambat</option><option value="unreturned">Tidak kembali</option><option value="lost">Hilang</option></select>{b.overdue_note&&<small>{b.overdue_note}</small>}</div>}
+              <div className="rental-actions">{user?.role==='admin'&&b.status==='rented'&&b.late_days>0&&<div><select aria-label="Status barang terlambat" value={category(b)} disabled={busy} onChange={async e=>{const disposition=e.target.value,note=window.prompt('Alasan perubahan status (minimal 5 karakter):');if(!note||note.trim().length<5)return;if(!window.confirm('Klasifikasi seluruh barang dalam pesanan ini?'))return;setBusy(true);try{await api('/bookings/'+b.id+'/overdue',{disposition,note:note.trim()},'PATCH');r.refresh();notify('Status diperbarui.');}catch(e){notify(e.message);}finally{setBusy(false);}}}><option value="late">Terlambat</option><option value="unreturned">Tidak kembali</option><option value="lost">Hilang</option></select>{b.overdue_note&&<small>{b.overdue_note}</small>}</div>}
               <Link
                 className="btn outline rental-detail"
                 to={"/admin/pesanan/" + b.id}
               >
                 Lihat Detail
-              </Link>
+              </Link></div>
             </article>
           ))}
         </section>
@@ -152,8 +135,9 @@ export function RentalList() {
           }
         />
       )}
+      {rows.length > 0 && <Pager page={p.page} pages={p.pages} total={p.total} size={10} onPage={setPage} label="penyewaan" />}
       <p className="muted small">
-        {rows.length} pesanan ditampilkan. Rincian pelanggan, nota, jaminan,
+         Rincian pelanggan, nota, jaminan,
         serta tindakan serah terima tersedia di halaman detail.
       </p>
     </>

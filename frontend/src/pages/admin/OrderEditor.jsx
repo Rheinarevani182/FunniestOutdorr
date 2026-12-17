@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { Search } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { CheckCircle2, Search, ShoppingBag, X } from "lucide-react";
+import { Pager } from "../../components/admin/Pager";
 import { CartLines, Dates, Summary } from "../../components/booking";
 import { Categories, Choose, ProductCard } from "../../components/product";
 import { Button, Empty, Field, Panel, Title } from "../../components/ui";
@@ -9,6 +10,18 @@ import { api } from "../../services/api";
 import { datePayload, defaultDates, go, wibDateParts } from "../../utils";
 
 export function OrderEditor({ existing, onSaved }) {
+  const catalogRef = useRef(null), checkoutRef = useRef(null), addedEvent = useRef(0);
+  const [added, setAdded] = useState(null);
+  useEffect(() => {
+    if (!added) return;
+    const timer = setTimeout(() => setAdded(null), 5000);
+    return () => clearTimeout(timer);
+  }, [added]);
+  const jumpTo = ref => {
+    if (!ref.current) return;
+    ref.current.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    ref.current.focus({ preventScroll: true });
+  };
   const { items, bundles = [], reload, notify } = useApp(),
     [lines, setLines] = useState(
       existing
@@ -38,6 +51,7 @@ export function OrderEditor({ existing, onSaved }) {
     [bundle, setBundle] = useState(existing?.bundle_id || ""),
     [cat, setCat] = useState("Semua"),
     [q, setQ] = useState(""),
+    [page, setPage] = useState(1),
     [choose, setChoose] = useState(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -65,9 +79,18 @@ export function OrderEditor({ existing, onSaved }) {
   const add = (vid, quantity = 1) => {
     const stock = remaining.find((v) => v.id === vid);
     if (!stock || stock.available < quantity) {
+      setAdded(null);
       notify("Stok tidak cukup untuk tanggal yang dipilih.");
       return;
     }
+    const previous = lines.find(l => l.variant_id === vid)?.quantity || 0;
+    if (!Number.isInteger(quantity) || quantity < 1 || previous + quantity > 100) {
+      setAdded(null);
+      notify("Jumlah maksimal 100 unit untuk setiap varian.");
+      return;
+    }
+    const product = items.find(p => p.variants.some(v => v.id === vid));
+    const variant = product?.variants.find(v => v.id === vid);
     setLines((prev) =>
       prev.some((l) => l.variant_id === vid)
         ? prev.map((l) =>
@@ -77,9 +100,24 @@ export function OrderEditor({ existing, onSaved }) {
           )
         : [...prev, { variant_id: vid, quantity }],
     );
+    setAdded({ id: ++addedEvent.current, name: product?.name || "Perlengkapan", variant: variant?.label, quantity });
   };
+  const filteredItems = items.filter(
+    (p) =>
+      p.active &&
+      (cat === "Semua" || cat === p.category) &&
+      p.name.toLowerCase().includes(q.toLowerCase()),
+  );
+  const perPage = 9;
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const pagedItems = filteredItems.slice(
+    (safePage - 1) * perPage,
+    safePage * perPage,
+  );
+  const unitCount = lines.reduce((sum, line) => sum + line.quantity, 0);
   return (
-    <>
+    <div className={"staff-pos" + (lines.length ? " staff-pos-has-items" : "")}>
       <Title
         title={
           existing ? "Editor Pesanan · " + existing.code : "Kasir Cepat (POS)"
@@ -125,26 +163,19 @@ export function OrderEditor({ existing, onSaved }) {
           }
         }}
       >
-        <div>
+        <div className="staff-pos-catalog" ref={catalogRef} tabIndex={-1}>
           <div className="input-search">
             <Search size={18} />
             <input
               aria-label="Cari perlengkapan kasir"
               placeholder="Cari perlengkapan…"
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {setQ(e.target.value);setPage(1);}}
             />
           </div>
-          <Categories value={cat} onChange={setCat} />
+          <Categories value={cat} onChange={c=>{setCat(c);setPage(1);}} />
           <div className="product-grid pos-products">
-            {items
-              .filter(
-                (p) =>
-                  p.active &&
-                  (cat === "Semua" || cat === p.category) &&
-                  p.name.toLowerCase().includes(q.toLowerCase()),
-              )
-              .map((p) => (
+            {pagedItems.map((p) => (
                 <ProductCard
                   key={p.id}
                   product={p}
@@ -155,9 +186,11 @@ export function OrderEditor({ existing, onSaved }) {
                 />
               ))}
           </div>
+          <div className="pos-pager-desktop"><Pager page={safePage} pages={totalPages} total={filteredItems.length} size={perPage} label="produk" onPage={setPage}/></div>
+          <div className="pos-pager-mobile"><Pager page={safePage} pages={totalPages} total={filteredItems.length} size={perPage} label="produk" onPage={setPage}/></div>
         </div>
-        <div>
-          <Panel title="Rincian transaksi">
+        <div className="staff-pos-checkout" ref={checkoutRef} tabIndex={-1}>
+          <Panel title="Rincian transaksi" action={<Button variant="outline" className="staff-pos-back" onClick={() => jumpTo(catalogRef)}>Tambah barang</Button>}>
             <div className="two-col">
               <Field
                 label="Nama pelanggan *"
@@ -230,8 +263,16 @@ export function OrderEditor({ existing, onSaved }) {
               {existing ? "Simpan Perubahan" : "Simpan Transaksi"}
             </Button>
           </Summary>
+
         </div>
       </form>
+      {lines.length > 0 && <div className="staff-pos-dock"><div><ShoppingBag size={21} aria-hidden="true" /><span><strong>{unitCount} unit dipilih</strong><small>{lines.length} jenis / varian</small></span></div><Button onClick={() => jumpTo(checkoutRef)}>Rincian transaksi</Button></div>}
+      {added && <div className="staff-pos-toast" key={added.id}>
+        <CheckCircle2 size={24} aria-hidden="true" />
+        <div><span role="status" aria-live="polite" aria-atomic="true"><strong>Barang ditambahkan</strong>{added.name}{added.variant ? ` · ${added.variant}` : ""} × {added.quantity}</span></div>
+        <button type="button" className="staff-pos-toast-close" aria-label="Tutup notifikasi barang" onClick={() => setAdded(null)}><X size={20} /></button>
+      </div>}
+
       {choose ? (
         <Choose
           product={choose}
@@ -240,6 +281,6 @@ export function OrderEditor({ existing, onSaved }) {
           stock={remaining}
         />
       ) : null}
-    </>
+    </div>
   );
 }

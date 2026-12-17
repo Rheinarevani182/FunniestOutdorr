@@ -4,7 +4,10 @@ import { loadCart, combinedCart, selectCartPackage, editCombinedCart } from '../
 
 export function useCart(notify) {
   const [state,setState] = useState(()=>loadCart(stored('fo-cart-origin-v1',null),stored('fo-cart-v2',[]),stored('fo-bundle-v2','')));
-  const [dates,setDates] = useState(()=>stored('fo-dates-v2',defaultDates));
+  const [dates,setDates] = useState(()=>{
+    const saved=stored('fo-dates-v2',defaultDates);
+    return saved?.start && saved?.end && saved.start >= defaultDates.start ? saved : defaultDates;
+  });
   const cart=useMemo(()=>combinedCart(state),[state]);
   useEffect(()=>{
     try {

@@ -1,21 +1,29 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-0.ttf");
   font-weight: 400;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-1.ttf");
   font-weight: 500;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-2.ttf");
   font-weight: 600;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-3.ttf");
@@ -3596,4 +3604,220 @@ select {
 .funo-chip:hover {
   background: #153e35;
   color: #fff;
+}
+
+/* POS compact date-bar fix (prevent icon overlap) */
+.pos-grid .date-bar.compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pos-grid .date-bar.compact > label {
+  min-width: 0;
+  width: auto;
+}
+.pos-grid .date-bar.compact > label > span {
+  min-width: 0;
+  width: 100%;
+}
+.pos-grid .date-bar.compact > label svg {
+  display: none;
+}
+.pos-grid .date-bar.compact > small {
+  grid-column: 1 / -1;
+}
+
+/* Compact StoreSettings layout */
+@media (min-width: 760px) {
+  .fo41-settings-profile .panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    align-items: start;
+  }
+  .fo41-settings-profile .panel > h2,
+  .fo41-settings-profile .panel > .panel-head,
+  .fo41-settings-profile .panel > .btn,
+  .fo41-settings-profile .panel > button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile responsive fixes for POS, product grid, and admin/public layouts */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .pos-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pos-grid > div {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-grid,
+  .pos-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .product-grid > *,
+  .pos-products > * {
+    min-width: 0;
+  }
+  .categories,
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .two-col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-grid,
+  .pos-products {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* POS Pager placement: desktop under catalog, mobile under Simpan Transaksi */
+.pos-pager-mobile {
+  display: none;
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .pos-pager-desktop {
+    display: none;
+  }
+  .pos-pager-mobile {
+    display: block;
+    margin-top: 12px;
+  }
+}
+
+/* Align Simpan Pengaturan button to the left */
+.fo41-settings-profile + button[type="submit"],
+.fo41-settings-profile ~ .actions,
+form:has(.fo41-settings-profile) > button[type="submit"] {
+  justify-self: start;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Align Simpan Pengaturan (.save-bar) to the left */
+.save-bar {
+  justify-content: flex-start !important;
+}
+
+/* Restore bold headings & product titles after Tailwind v4 preflight */
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+.product-card h3,
+.product-card .title,
+.section-head h2 {
+  font-weight: 700;
+}
+
+/* Footer social links: icons, hover animation, and clearance from Tanya FUNO chatbot */
+footer .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 150px;
+}
+@media (max-width: 767px) {
+  footer .social-links {
+    padding-right: 0;
+    padding-bottom: 64px;
+  }
+}
+.social-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+footer .social-link-item {
+  background: rgba(255, 255, 255, 0.08);
+}
+.social-link-item:hover {
+  transform: translateY(-3px);
+}
+footer .social-link-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.social-link-item svg {
+  transition: transform 0.2s ease;
+}
+.social-link-item:hover svg {
+  transform: scale(1.15);
+}
+
+/* === Live QA Audit Polish Fixes === */
+.nav-links a,
+.top-nav a {
+  white-space: nowrap;
+}
+
+footer {
+  padding-bottom: 84px;
+}
+
+.date-bar.fo-dates.compact {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch;
+}
+
+.date-bar.fo-dates.compact > small {
+  grid-column: 1 / -1;
+}
+
+.date-bar.fo-dates.compact label small {
+  white-space: nowrap;
+}
+
+.pos-grid .categories {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.fo-inventory-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.fo-inventory-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  font-size: 13px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar:not(.open):not(.is-open) {
+    transform: translateX(-110%) !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .admin-main,
+  .admin-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }

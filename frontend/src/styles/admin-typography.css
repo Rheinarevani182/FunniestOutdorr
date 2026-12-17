@@ -1,0 +1,407 @@
+/* Staff typography. Keep every rule inside .admin-shell so customer pages
+   and the public invoice retain their existing appearance. Load after style.css. */
+@media screen and (max-width: 900px) {
+  .admin-shell {
+    --admin-text: 1rem;
+    --admin-caption: 0.875rem;
+    --admin-muted: #59695f;
+    font-size: var(--admin-text);
+    line-height: 1.55;
+  }
+
+  .admin-shell :is(p, .page-title p, .notice, .check-row, .pair,
+    .field > span, .toolbar .field > span, .live-status, .rental-items,
+    .cart-info > strong, .activity strong, .popular-row strong,
+    .fo-inventory-product strong, .fo4-book-row strong,
+    .fo4-receipt-row strong, .fo4-book-dates strong) {
+    font-size: var(--admin-text);
+    line-height: 1.55;
+  }
+
+  .admin-shell :is(small, .small, .breadcrumb, .eyebrow,
+    .profile small, .admin-top small, .metric > div, .metric > small,
+    .chart-bar > small, .activity small, .popular-row small,
+    .cart-info > small, .fo-inventory-product small,
+    .fo4-book-row small, .fo4-receipt-row small,
+    .fo4-book-header, .fo4-receipt-head, .fo4-income-card small,
+    .fo4-income-label, .fo4-income-link) {
+    font-size: var(--admin-caption);
+    line-height: 1.5;
+  }
+
+  .admin-shell :is(.muted, .page-title p, .metric > small,
+    .chart-bar > small, .activity small, .popular-row small,
+    .cart-info > small, .fo-inventory-product small,
+    .fo4-book-row small, .fo4-receipt-row small,
+    .fo4-income-card small, .fo4-pager > small) {
+    color: var(--admin-muted);
+  }
+
+  .admin-shell :is(.btn, .text-button, .tabs button,
+    .categories button, .variants button, .rental-status-tabs button,
+    .fo-inventory-actions .btn, .fo4-pager .btn,
+    .fo4-disclosure summary, .fo4-source-list button) {
+    min-height: 44px;
+    max-width: 100%;
+    font-size: var(--admin-text);
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .admin-content :is(.fo4-tabs, .fo4-receipt-filters) button.fo4-state {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: var(--admin-text);
+    line-height: 1.4;
+  }
+
+  .admin-shell :is(.badge, .fo-payment, .fo-stock, .fo4-state,
+    .pos-products .product-body .badge, .stock-ribbon) {
+    font-size: var(--admin-caption);
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .admin-content .fo-inventory-card .fo-stock {
+    font-size: var(--admin-caption);
+  }
+
+  .admin-shell .fo4-state small {
+    font-size: inherit;
+  }
+
+  .admin-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    min-height: 44px;
+    max-width: 100%;
+    font-size: var(--admin-text);
+    line-height: 1.5;
+  }
+
+  .admin-shell .check-row {
+    min-height: 44px;
+    align-items: flex-start;
+  }
+
+  .admin-shell :is(.icon-btn, .quantity button) {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .admin-shell .quantity input {
+    width: 48px;
+    min-width: 48px;
+  }
+
+  .admin-shell .sidebar nav > a,
+  .admin-shell .sidebar-bottom :is(a, button) {
+    min-height: 48px;
+    font-size: var(--admin-text);
+    line-height: 1.5;
+  }
+
+  .admin-shell .sidebar-bottom a {
+    display: flex;
+    align-items: center;
+  }
+
+  .admin-shell :is(.admin-top > div > span, .profile strong) {
+    font-size: var(--admin-text);
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .admin-content h1 {
+    font-size: clamp(1.625rem, 2.5vw, 1.875rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell :is(.panel-head h3, .summary h3) {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  .admin-shell .modal h2 {
+    font-size: 1.375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .metric > strong,
+  .admin-shell .fo4-income-card > strong {
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .metric > div {
+    align-items: flex-start;
+  }
+
+  .admin-shell .chart {
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 12px;
+    height: 260px;
+  }
+
+  .admin-shell .chart-bar {
+    min-width: 108px;
+  }
+
+  .admin-shell .chart-bar > small:first-child {
+    height: auto;
+    min-height: 21px;
+  }
+
+  .admin-shell .pos-products .product-body h3,
+  .admin-shell .pos-products .price {
+    font-size: var(--admin-text);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .pos-products .product-body small,
+  .admin-shell .pos-products .product-body .row div > small,
+  .admin-shell .gear-icon span {
+    font-size: var(--admin-caption);
+    line-height: 1.5;
+  }
+
+  .admin-shell .categories {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-shell .categories button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .admin-shell .pos-products .product-body > .row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-shell .pos-products .add-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .admin-shell .pos-products .add-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .admin-shell .stock-ribbon {
+    max-width: calc(100% - 12px);
+  }
+
+  .admin-shell .table-wrap table {
+    font-size: var(--admin-text);
+    line-height: 1.55;
+  }
+
+  .admin-shell .table-wrap :is(th, td) {
+    padding: 14px 12px;
+  }
+
+  .admin-shell .table-wrap td strong {
+    font-size: var(--admin-text);
+  }
+
+  .admin-shell .table-wrap td small {
+    font-size: var(--admin-caption);
+    line-height: 1.5;
+  }
+
+  .admin-shell :is(.panel-head, .page-title, .actions, .pair) {
+    flex-wrap: wrap;
+  }
+
+  .admin-shell :is(.page-title > div, .panel-head > *,
+    .fo-inventory-product > div, .fo3-schedule > div, .pair > *) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .pos-grid .cart-line {
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .admin-shell .admin-top {
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .admin-shell .admin-top > .row {
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .admin-shell .admin-top .profile {
+    margin-left: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-shell .profile > div {
+    min-width: 0;
+  }
+
+  .admin-shell .pos-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-shell .pos-products .product-body {
+    padding: 12px;
+  }
+
+  .admin-shell .pos-grid .cart-line .quantity {
+    margin-left: auto;
+  }
+
+  .admin-shell .date-bar.compact > label {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .admin-shell .date-bar input[type="date"] {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-shell .table-wrap {
+    overflow-x: auto;
+  }
+
+  .admin-shell .table-wrap table {
+    /* Keep names and amounts legible; scroll the table instead of crushing text. */
+    min-width: 560px !important;
+  }
+
+  .admin-shell .fo4-income-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-shell .fo4-income-card {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .admin-shell .fo4-income-card.selected {
+    padding: 15px;
+  }
+
+  .admin-shell .fo4-income-label,
+  .admin-shell .fo4-income-link {
+    font-size: var(--admin-text);
+  }
+
+  .admin-shell .fo4-income-card small {
+    font-size: var(--admin-caption);
+  }
+
+  .admin-shell .fo4-pager > div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .admin-shell .fo4-pager .btn span {
+    display: inline;
+  }
+
+  .admin-shell .fo3-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-shell .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-shell .modal-actions .btn {
+    flex: 1 1 160px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .admin-shell .date-bar.fo-dates.compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shell .date-bar.compact > small {
+    grid-column: 1 / -1;
+  }
+
+  .admin-shell .fo4-filter,
+  .admin-shell .fo4-period,
+  .admin-shell .fo-inventory-toolbar,
+  .admin-shell .admin-content .fo-inventory-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shell .admin-content .fo-inventory-card :is(.fo-stock, .fo-inventory-actions) {
+    grid-column: 1;
+  }
+
+  .admin-shell .fo-inventory-actions {
+    justify-content: stretch;
+    gap: 10px;
+  }
+
+  .admin-shell .fo-inventory-actions .btn {
+    flex: 1 1 120px;
+  }
+
+  .admin-shell .fo4-book-dates {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .admin-shell .fo4-source-list button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .admin-shell .fo4-source-list button > span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .admin-shell .pos-products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shell .fo4-book-row,
+  .admin-shell .fo4-receipt-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 18px;
+  }
+
+  .admin-shell :is(.fo4-book-row, .fo4-receipt-row) > * {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .admin-shell .fo4-book-money {
+    justify-items: start;
+  }
+
+  .admin-shell .fo4-book-row .btn,
+  .admin-shell .fo4-receipt-row .btn {
+    justify-self: stretch;
+  }
+}

@@ -27,6 +27,7 @@ export function BookingDetail({ bookingId }) {
     }),
     { notify } = useApp(),
     [editing, setEditing] = useState(false),
+    [showHistory, setShowHistory] = useState(false),
     [action, setAction] = useState(""),
     [amount, setAmount] = useState(""),
     [method, setMethod] = useState("transfer"),
@@ -93,43 +94,27 @@ export function BookingDetail({ bookingId }) {
       setBusy(false);
     }
   };
+  const trackingLink = publicLink("/booking/" + encodeURIComponent(b.token));
+  const trackingMessage = `Halo ${b.customer_name}, berikut link reservasi ${b.code} untuk melihat status pembayaran, jadwal dan nota: ${trackingLink}`;
+  const logs = [...(b.logs || [])].sort((a, c) => (Date.parse(c.created_at) || 0) - (Date.parse(a.created_at) || 0));
+  const nextStep = b.status === 'returned' ? 'Sewa selesai. Barang sudah dikembalikan.' : b.status === 'cancelled' ? 'Pesanan sudah dibatalkan.' : b.status === 'rented' ? 'Saat barang kembali, periksa kelengkapannya lalu proses pengembalian.' : b.paid < Math.ceil(b.rental/2) ? 'Catat DP setelah uang benar-benar diterima.' : b.status === 'pending' ? 'DP sudah cukup. Konfirmasi pesanan untuk menyiapkan pengambilan.' : b.paid < b.total ? 'Catat pelunasan sebelum barang diserahkan kepada pelanggan.' : 'Pembayaran lunas. Periksa barang dan terima jaminan sebelum memulai sewa.';
   return (
-    <>
-      <div className="breadcrumb">
-        <Link to="/admin/pesanan">Pesanan</Link> / {b.code}
-      </div>
-      <Title
-        title={b.code}
-        description={
-          "Dibuat " +
-          fmt(b.created_at) +
-          " · " +
-          (b.source === "pos" ? "Kasir" : "Website")
-        }
-      >
-        <PaymentBadge booking={b} /> <Badge status={b.status} />
-        <Link className="btn outline" to={"/nota/" + b.token}>
-          Nota Digital
-        </Link>
-        <a
-          className="btn outline"
-          href={waLink(b.phone, invoiceText(b))}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Kirim Nota via WhatsApp
-        </a>
-        {["pending", "confirmed", "rented"].includes(b.status) ? (
-          <Button variant="orange" onClick={() => setEditing(true)}>
-            <Pencil size={17} />
-            Edit Pesanan
-          </Button>
-        ) : null}
-      </Title>
-      <div className="checkout-grid">
-        <div>
+    <div className="staff-booking-detail">
+      <div className="breadcrumb"><Link to="/admin/pesanan">Kembali ke Pesanan</Link></div>
+      <Title title="Detail pesanan" description={b.code + ' · ' + (b.source === 'pos' ? 'Kasir' : 'Reservasi website')} />
+      <section className="staff-detail-overview" aria-label="Ringkasan status pesanan">
+        <div><h2>{b.customer_name}</h2><p className="muted">Dibuat {fmt(b.created_at)}</p></div>
+        <div className="staff-detail-status"><PaymentBadge booking={b}/><Badge status={b.status}>{({pending:b.paid>=Math.ceil(b.rental/2)?'Menunggu konfirmasi':'Menunggu DP',confirmed:'Belum diambil',rented:'Barang dibawa',returned:'Selesai',cancelled:'Dibatalkan'})[b.status]}</Badge></div>
+        <p className="staff-next-step"><strong>Langkah berikutnya</strong><span>{nextStep}</span></p>
+      </section>
+      <nav className="staff-detail-actions" aria-label="Tindakan pesanan">
+        <Link className="btn outline" to={'/nota/' + b.token}>Buka nota</Link>
+        <a className="btn outline" href={waLink(b.phone,invoiceText(b))} target="_blank" rel="noreferrer">Kirim nota WhatsApp</a>
+        {['pending','confirmed','rented'].includes(b.status) && <Button variant="outline" onClick={()=>setEditing(true)}><Pencil size={17}/>Edit pesanan</Button>}
+      </nav>
+      <div className="staff-detail-grid">
           {b.late_days > 0 && (
-            <Panel title="Terlambat mengembalikan"><Notice>Status: {({late:"Terlambat",unreturned:"Tidak kembali",lost:"Hilang"})[b.overdue_disposition]||"Terlambat"}. {b.overdue_note}</Notice>
+            <Panel className="staff-detail-late" title="Terlambat mengembalikan"><Notice>Status: {({late:"Terlambat",unreturned:"Tidak kembali",lost:"Hilang"})[b.overdue_disposition]||"Terlambat"}. {b.overdue_note}</Notice>
               <p>
                 {b.late_days} hari × {money(b.late_rate)} ={" "}
                 <strong>{money(b.late_fee)}</strong>
@@ -148,82 +133,7 @@ export function BookingDetail({ bookingId }) {
               </a>
             </Panel>
           )}
-          <Panel title="Informasi penyewa"><div className="fo3-schedule"><div><small>Nama lengkap</small><strong>{b.customer_name}</strong></div><div><small>Nomor WhatsApp</small>{normalizeWhatsApp(b.phone)?<a className="fo3-blue-link" href={waLink(b.phone,`Halo ${b.customer_name}, terkait reservasi ${b.code}.`)} target="_blank" rel="noreferrer">{b.phone}</a>:<strong>{b.phone}</strong>}</div><div><small>Jaminan</small><strong>{b.identity_type} · {b.status==='returned'?'Sudah dikembalikan':b.collateral_received?'Diterima staf':'Diserahkan saat mengambil barang'}</strong></div></div>{b.note&&<p><strong>Catatan penyewa:</strong><br/>{b.note}</p>}</Panel><Panel title="Jadwal pengambilan & pengembalian"><div className="fo3-schedule"><div><small>Ambil barang</small><strong>{fmt(b.start_at)}</strong></div><div><small>Kembalikan barang</small><strong>{fmt(b.end_at)}</strong></div></div><p className="muted">Durasi: {b.days} hari · 24 jam per hari</p></Panel>
-          <Panel title="Perlengkapan dipilih">
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Perlengkapan</th>
-                    <th>Jumlah</th>
-                    <th>Harga / hari</th>
-                    <th>Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {b.items.map((l) => (
-                    <tr key={l.id}>
-                      <td>
-                        <div className="row">
-                          <Photo product={l} className="tiny" />
-                          <div>
-                            <strong>{l.name}</strong>
-                            <small>{l.label}</small>
-                          </div>
-                        </div>
-                      </td>
-                      <td>{l.quantity}</td>
-                      <td>{money(l.unit_price)}</td>
-                      <td>{money(l.amount)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Panel>
-          <Panel title="Riwayat aktivitas">
-            {b.logs.map((l, i) => (
-              <div className="activity" key={i}>
-                <CheckCircle2 size={17} />
-                <div>
-                  <strong>{l.action}</strong>
-                  <small>
-                    {l.actor} ·{" "}
-                    {new Date(l.created_at).toLocaleString("id-ID", {
-                      timeZone: "Asia/Jakarta",
-                    })}
-                  </small>
-                </div>
-              </div>
-            ))}
-          </Panel>
-          {b.return_details ? (
-            <Panel title="Penyelesaian pengembalian">
-              <div className="pair">
-                <span>Biaya tambahan</span>
-                <strong>{money(b.return_details.fee)}</strong>
-              </div>
-              <div className="pair">
-                <span>Dikembalikan ke pelanggan</span>
-                <strong>
-                  {money(
-                    b.return_details.deposit_returned ??
-                      b.return_details.cancelled_refund ??
-                      0,
-                  )}
-                </strong>
-              </div>
-              {b.return_details.extra_due > 0 ? (
-                <Notice>
-                  Tambahan perlu ditagih: {money(b.return_details.extra_due)}
-                </Notice>
-              ) : null}
-              <p>{b.return_details.note}</p>
-            </Panel>
-          ) : null}
-        </div>
-        <div>
-          <Summary quote={b}>
+          <Panel className="staff-detail-customer" title="Informasi penyewa"><div className="fo3-schedule"><div><small>Nama lengkap</small><strong>{b.customer_name}</strong></div><div><small>Nomor WhatsApp</small>{normalizeWhatsApp(b.phone)?<a className="fo3-blue-link" href={waLink(b.phone,`Halo ${b.customer_name}, terkait reservasi ${b.code}.`)} target="_blank" rel="noreferrer">{b.phone}</a>:<strong>{b.phone}</strong>}</div><div><small>Jaminan</small><strong>{b.identity_type} · {b.status==='returned'?'Sudah dikembalikan':b.collateral_received?'Diterima staf':'Diserahkan saat mengambil barang'}</strong></div></div>{b.note&&<p><strong>Catatan penyewa:</strong><br/>{b.note}</p>}</Panel>          <Summary quote={b}>
             <div className="pair">
               <span>Sudah dibayar</span>
               <strong>{money(b.paid)}</strong>
@@ -284,33 +194,81 @@ export function BookingDetail({ bookingId }) {
               </Button>
             ) : null}
           </Summary>
-          <Panel title="Bagikan nota"><a className="fo3-blue-link" href={publicLink("/nota/"+b.token)} target="_blank" rel="noreferrer">{publicLink("/nota/"+b.token)}</a>{isLocalLink(publicLink("/nota/"+b.token))&&<Notice>Alamat localhost hanya bisa dibuka pada perangkat server. Gunakan domain HTTPS publik sebelum mengirim ke pelanggan.</Notice>}
-            <p className="muted">
-              Tautan nota hanya untuk orang yang memiliki tautannya.
-            </p>
-            <a
-              className="btn full"
-              href={waLink(b.phone, invoiceText(b))}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Kirim Nota ke WhatsApp Pelanggan
-            </a>
-            <Button
-              variant="outline full"
-              onClick={() =>
-                navigator.clipboard
-                  .writeText(publicLink("/nota/" + b.token))
-                  .then(() => notify("Tautan nota disalin."))
-                  .catch(() => notify("Buka nota dan salin alamatnya."))
-              }
-            >
-              <Copy size={16} />
-              Salin Tautan Nota
-            </Button>
+          <Panel className="staff-detail-schedule" title="Jadwal pengambilan & pengembalian"><div className="fo3-schedule"><div><small>Ambil barang</small><strong>{fmt(b.start_at)}</strong></div><div><small>Kembalikan barang</small><strong>{fmt(b.end_at)}</strong></div></div><p className="muted">Durasi: {b.days} hari · 24 jam per hari</p></Panel>
+          <Panel className="staff-detail-items" title="Perlengkapan dipilih">
+            <div className="table-wrap staff-detail-items-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Perlengkapan</th>
+                    <th>Jumlah</th>
+                    <th>Harga / hari</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.items.map((l) => (
+                    <tr key={l.id}>
+                      <td>
+                        <div className="row">
+                          <Photo product={l} className="tiny" />
+                          <div>
+                            <strong>{l.name}</strong>
+                            <small>{l.label}</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>{l.quantity}</td>
+                      <td>{money(l.unit_price)}</td>
+                      <td>{money(l.amount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="staff-detail-items-mobile">{b.items.map((item,i)=><article key={item.id||i} className="staff-detail-item"><div className="row"><Photo product={item} className="tiny"/><div><strong>{item.name}</strong><small>{item.label}</small></div></div><dl><div><dt>Jumlah</dt><dd>{item.quantity} unit</dd></div><div><dt>Harga per hari</dt><dd>{money(item.unit_price)}</dd></div><div><dt>Subtotal</dt><dd>{money(item.amount)}</dd></div></dl></article>)}</div>
           </Panel>
-        </div>
+          {b.return_details ? (
+            <Panel className="staff-detail-return" title="Penyelesaian pengembalian">
+              <div className="pair">
+                <span>Biaya tambahan</span>
+                <strong>{money(b.return_details.fee)}</strong>
+              </div>
+              <div className="pair">
+                <span>Dikembalikan ke pelanggan</span>
+                <strong>
+                  {money(
+                    b.return_details.deposit_returned ??
+                      b.return_details.cancelled_refund ??
+                      0,
+                  )}
+                </strong>
+              </div>
+              {b.return_details.extra_due > 0 ? (
+                <Notice>
+                  Tambahan perlu ditagih: {money(b.return_details.extra_due)}
+                </Notice>
+              ) : null}
+              <p>{b.return_details.note}</p>
+            </Panel>
+          ) : null}
+
+          <Panel className="staff-detail-share" title="Link reservasi / Lacak Sewa">
+            <p className="muted">Pelanggan kehilangan tautannya? Salin atau kirim ulang link berikut agar pelanggan dapat melihat status, jadwal dan nota.</p>
+            <Field label="Tautan Lacak Sewa"><input aria-label="Tautan Lacak Sewa" value={trackingLink} readOnly onFocus={e=>e.target.select()}/></Field>
+            <div className="staff-tracking-actions"><Button variant="outline" onClick={()=>navigator.clipboard.writeText(trackingLink).then(()=>notify('Link Lacak Sewa disalin.')).catch(()=>notify('Pilih tautan di atas dan salin alamatnya.'))}><Copy size={16}/>Salin link</Button>
+            <a className="btn" href={waLink(b.phone,trackingMessage)} target="_blank" rel="noreferrer">Kirim link WhatsApp</a>
+            <a className="text-button" href={trackingLink} target="_blank" rel="noreferrer">Buka Lacak Sewa</a></div>
+            {isLocalLink(trackingLink)&&<Notice>Link localhost hanya dapat dibuka di perangkat server. Gunakan domain publik saat mengirim kepada pelanggan.</Notice>}
+          </Panel>
       </div>
+      <div className="staff-detail-history">          <Panel title="Riwayat aktivitas">
+            <p className="muted">{showHistory ? 'Seluruh aktivitas, dari yang terbaru.' : 'Aktivitas terakhir pada pesanan ini.'}</p>
+            {(showHistory ? logs : logs.slice(0,1)).map((l,i)=><div className="activity" key={i}><CheckCircle2 size={17}/><div><strong>{l.action}</strong><small>{l.actor} · {fmt(l.created_at)}</small></div></div>)}
+            {!logs.length && <p className="muted">Belum ada aktivitas tercatat.</p>}
+            {logs.length>1 && <Button variant="outline" aria-expanded={showHistory} onClick={()=>setShowHistory(v=>!v)}>{showHistory?'Sembunyikan riwayat':'Lihat semua riwayat ('+logs.length+')'}</Button>}
+          </Panel>
+</div>
       {action ? (
         <Modal
           title={
@@ -447,6 +405,6 @@ export function BookingDetail({ bookingId }) {
           </div>
         </Modal>
       ) : null}
-    </>
+    </div>
   );
 }

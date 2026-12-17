@@ -3,6 +3,7 @@ import { LogOut, Menu, X } from "lucide-react";
 import { Brand, Empty, Link } from "../../components/ui";
 import { adminNav } from "../../constants";
 import { useApp } from "../../context/AppContext";
+import { useAdminAppearance } from "../../hooks/useAdminAppearance";
 import { api } from "../../services/api";
 import { go } from "../../utils";
 import { Analytics } from "./Analytics";
@@ -15,6 +16,7 @@ import { RentalList } from "./RentalList";
 import { StoreSettings } from "./StoreSettings";
 
 export function Admin() {
+  const { appearanceProps } = useAdminAppearance();
   const { user, path, reload } = useApp(),
     [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
@@ -32,17 +34,17 @@ export function Admin() {
       </div>
     );
   return (
-    <div className="admin-shell">
+    <div className="admin-shell staff-simple" {...appearanceProps}>
       <aside className={"sidebar " + (menu ? "open" : "")}>
         <Brand />
         <span className="eyebrow">PANEL STAF</span>
         <nav>
-          {adminNav.map(([to, label, I]) => (
+          {adminNav.filter(([to])=>to!=="/admin/reservasi").map(([to, label, I]) => (
             <Link
               key={to}
               to={to}
               className={
-                (to === "/admin" ? path === to : path.startsWith(to))
+                (to === "/admin" ? path === to : (path.startsWith(to) || (to === "/admin/pesanan" && path === "/admin/reservasi")))
                   ? "active"
                   : ""
               }
@@ -117,7 +119,7 @@ export function Admin() {
           ) : ["/admin/reservasi", "/admin/pesanan", "/admin/nota"].includes(
               path,
             ) ? (
-            <BookingList mode={path.split("/")[2]} />
+            <BookingList mode={path === "/admin/nota" ? "nota" : "pesanan"} />
           ) : (
             <Empty title="Halaman tidak ditemukan" />
           )}

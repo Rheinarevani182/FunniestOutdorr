@@ -1,0 +1,27 @@
+/* Footer has independent columns; floating controls get only their required clearance. */
+.site-footer{padding:0 0 88px!important}
+.site-footer .footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:32px;padding-top:32px;padding-bottom:28px}
+.site-footer .footer-grid>div{min-width:0;grid-column:auto}
+.site-footer .footer-grid .brand{font-size:22px;line-height:1.35;white-space:normal}
+.site-footer .footer-grid h4{font-size:15px;line-height:1.4;margin:0 0 14px}
+.site-footer .footer-grid p,.site-footer .footer-grid a:not(.brand){font-size:14px;line-height:1.65;margin:8px 0}
+.site-footer .footer-bottom{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;padding-top:18px;padding-bottom:0}
+.site-footer .footer-bottom>small{font-size:12px;line-height:1.6;white-space:nowrap}
+.site-footer .social-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:0!important;margin:0;min-width:0}
+.site-footer .social-link-item{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:9px 12px;min-height:40px;font-size:13px;line-height:1.4;border-radius:9px;white-space:nowrap;transform:none!important}
+.site-footer .social-link-item svg{flex:none;transform:none!important}
+@media(max-width:900px){
+.site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.site-footer .footer-grid{grid-template-columns:1fr 1fr;gap:24px;padding-top:28px;padding-bottom:24px}
+.site-footer .footer-grid>div:first-child{grid-column:1/-1}
+.site-footer .footer-bottom{grid-template-columns:1fr;gap:14px}
+.site-footer .footer-bottom>small{grid-row:2;max-width:calc(100% - 160px);white-space:normal}
+.site-footer .social-links{justify-content:flex-start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.site-footer .footer-grid{grid-template-columns:1fr;gap:22px}
+.site-footer .footer-grid>div:first-child{grid-column:auto}
+.site-footer .footer-grid>div+div{border-top:1px solid #ffffff20;padding-top:20px}
+.site-footer .social-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.site-footer .footer-grid .brand{font-size:21px}
+}

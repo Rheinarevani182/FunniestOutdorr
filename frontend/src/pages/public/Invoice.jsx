@@ -1,30 +1,40 @@
 import { PaymentBadge } from "../../components/ui/PaymentBadge";
 import React from "react";
-import { Copy, Printer } from "lucide-react";
+import { Copy, Printer, Send } from "lucide-react";
 import {
   Badge,
   Brand,
   Button,
   Empty,
   Loading,
+  Link,
   Notice,
 } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
 import { useResource } from "../../hooks";
-import { fmt, money } from "../../utils";
+import { fmt, money, invoiceText, waLink } from "../../utils";
+
+import { normalizeWhatsApp } from "../../utils/paymentLinks";
 
 export function Invoice({ token }) {
   const { data, error } = useResource("/invoice/" + token, { pollMs: 3000 }),
-    { notify } = useApp();
+    { notify, user } = useApp();
   if (error) return <Empty title={error} />;
   if (!data) return <Loading />;
   const b = data.booking,
     s = data.settings;
+  const isStaff = ['admin','cashier'].includes(user?.role);
+  const recipient = normalizeWhatsApp(b.phone);
+  const shareBooking = {...b,token:b.token || token};
   return (
     <div className="invoice-page">
       <div className="invoice-toolbar">
-        <Brand />
+        <span className="invoice-toolbar-label">Nota digital</span>
         <div className="actions">
+          {isStaff && <div className="staff-invoice-tools" aria-label="Tindakan khusus staf">
+            <Link className="btn outline" aria-label="Kembali ke daftar nota" to="/admin/nota">Daftar nota</Link>
+            {recipient ? <a className="btn" aria-label="Kirim nota ke WhatsApp pelanggan" href={waLink(b.phone,invoiceText(shareBooking))} target="_blank" rel="noreferrer"><Send size={17}/> WhatsApp pelanggan</a> : <Button disabled title="Nomor WhatsApp pelanggan belum valid">Nomor WhatsApp belum valid</Button>}
+          </div>}
           <Button
             variant="outline"
             onClick={() =>
@@ -43,7 +53,7 @@ export function Invoice({ token }) {
           </Button>
         </div>
       </div>
-      <article className="receipt">
+      <article className="receipt" aria-label="Nota sewa pelanggan">
         <div className="panel-head">
           <Brand />
           <div>

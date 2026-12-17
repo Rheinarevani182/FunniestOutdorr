@@ -1,0 +1,88 @@
+/* A single status selector per staff list; never reduce the mobile font size. */
+.admin-shell .fo-compact-filters {
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.admin-shell .fo-compact-primary,
+.admin-shell .fo-compact-extra {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.admin-shell .fo-compact-rentals .fo-compact-primary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-shell .fo-compact-primary .fo-compact-refresh {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+}
+
+.admin-shell .fo-compact-filters :is(.field, .input-search) {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.admin-shell .fo-compact-filters .field > span,
+.admin-shell .fo-compact-filters :is(input, select, button, summary) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.admin-shell .fo-compact-filters :is(input, select, button, summary) {
+  min-height: 44px;
+}
+
+.admin-shell .fo-compact-more {
+  margin-top: 12px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.admin-shell .fo-compact-more > summary {
+  padding: 12px 4px;
+  cursor: pointer;
+  color: var(--forest);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.admin-shell .fo-compact-more > summary:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.admin-shell .fo-compact-extra {
+  padding-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .admin-shell .fo-compact-extra,
+  .admin-shell .fo-compact-rentals .fo-compact-primary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-shell .fo-compact-primary {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 12px;
+  }
+
+  .admin-shell .fo-compact-primary > .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-shell .fo-compact-rentals .fo-compact-primary > .field {
+    grid-column: 1;
+  }
+
+  .admin-shell .fo-compact-filters .btn {
+    width: 100%;
+  }
+}

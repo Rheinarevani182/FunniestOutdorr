@@ -10,3 +10,24 @@
 .funo-launch-button{width:116px;transition:width .22s ease}.funo-launch-button .funo-rig{width:116px;height:154px;transition:width .22s ease,height .22s ease}.funo-launcher.funo-compact .funo-launch-button{width:94px}.funo-launcher.funo-compact .funo-rig{width:87px;height:106px}.funo-launcher.funo-compact .funo-pill{font-size:12px;padding:8px 11px}.funo-launcher.funo-compact .funo-greet{display:none}.funo-panel .funo-bubble{font-size:14px;line-height:1.55}.funo-panel .funo-stage .funo-rig{width:86px;height:91px}.funo-retry{display:block;margin-top:9px;border:1px solid #a9bca8;border-radius:9px;padding:6px 10px;background:#f4f7ef;color:#153e35;font-size:12px}.funo-source{display:block;margin-top:8px;color:#627269;font-size:11px;line-height:1.4}.funo-root :focus-visible{outline:2px solid #e89b44;outline-offset:3px}.funo-panel{height:min(660px,calc(100dvh - 48px))}
 @media(max-width:900px){.funo-launch-button,.funo-launcher.funo-compact .funo-launch-button{width:82px}.funo-launch-button .funo-rig,.funo-launcher.funo-compact .funo-rig{width:78px;height:101px}.funo-panel{height:min(650px,calc(100dvh - 94px))}.funo-panel .funo-stage .funo-rig{width:70px;height:76px}}
 @media(prefers-reduced-motion:reduce){.funo-root *{transition:none!important}}
+
+@media (max-width: 768px) {
+  .funo-launcher {
+    right: 12px;
+    bottom: 72px;
+  }
+  .funo-launch-button,
+  .funo-launcher.funo-compact .funo-launch-button {
+    width: auto;
+  }
+  .funo-launch-button .funo-rig,
+  .funo-launcher.funo-compact .funo-rig {
+    display: none;
+  }
+  .funo-pill,
+  .funo-launcher.funo-compact .funo-pill {
+    padding: 9px 13px;
+    font-size: 12px;
+    box-shadow: 0 6px 18px rgba(21, 62, 53, 0.28);
+  }
+}

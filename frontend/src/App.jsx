@@ -34,7 +34,7 @@ export function App() {
     { toast, setToast, notify } = useToast(),
     { cart, setCart, dates, setDates, bundle, setBundle, add, selectPackage, previewPackage, legacyPackage } =
       useCart(notify),
-    availability = useAvailability(dates, data),
+    availability = useAvailability(dates, path.startsWith("/admin") || path.startsWith("/nota/") || path === "/masuk" ? null : data),
     [choose, setChoose] = useState(null);
 
   return (

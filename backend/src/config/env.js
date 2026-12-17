@@ -26,6 +26,8 @@ const envSchema = z.object({
   SEED_CASHIER_PASSWORD: z.string().min(10).optional(),
   AI_SERVICE_URL: z.string().optional().default(""),
   AI_TIMEOUT_MS: z.coerce.number().int().min(100).max(10000).default(1000),
+  DASHBOARD_API_URL: z.string().optional().default(""),
+  DASHBOARD_TIMEOUT_MS: z.coerce.number().int().min(100).max(15000).default(3000),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -49,4 +51,5 @@ export const env = {
     .map((s) => s.trim())
     .filter(Boolean),
   AI_SERVICE_URL: parsed.data.AI_SERVICE_URL.replace(/\/+$/, ""),
+  DASHBOARD_API_URL: parsed.data.DASHBOARD_API_URL.replace(/\/+$/, ""),
 };

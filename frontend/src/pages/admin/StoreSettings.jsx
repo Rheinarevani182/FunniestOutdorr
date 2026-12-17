@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, Field, Notice, Panel, Title } from "../../components/ui";
 import { useApp } from "../../context/AppContext";
+import { AppearanceSettings } from "../../components/admin/AppearanceSettings";
 import { api } from "../../services/api";
 
 export function StoreSettings() {
@@ -14,17 +15,19 @@ export function StoreSettings() {
       password: "",
       role: "cashier",
     }),
-    [pwd, setPwd] = useState({ current: "", next: "" });
+    [pwd, setPwd] = useState({ current: "", next: "" }),
+    [section, setSection] = useState("display");
   if (user.role !== "admin")
-    return <Notice>Pengaturan hanya tersedia untuk administrator.</Notice>;
+    return <div className="staff-settings"><Title title="Pengaturan tampilan" description="Atur tulisan agar nyaman digunakan pada perangkat ini."/><AppearanceSettings/></div>;
   const change = (k, v) => setForm({ ...form, [k]: v });
   return (
-    <>
-      <Title
-        title="Pengaturan Usaha"
-        description="Kelola profil usaha, kontak, dan akun staf."
-      />
-      <form
+    <div className="staff-settings">
+      <Title title="Pengaturan" description="Pilih bagian yang ingin diatur." />
+      <nav className="staff-settings-nav" aria-label="Bagian pengaturan">
+        {[["display","Tampilan"],["business","Profil usaha"],["accounts","Akun staf"]].map(([key,label]) => <button type="button" key={key} aria-current={section===key?'page':undefined} onClick={() => setSection(key)}>{label}</button>)}
+      </nav>
+      {section === "display" && <AppearanceSettings/>}
+      {section === "business" && <form
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
@@ -92,10 +95,10 @@ export function StoreSettings() {
             Simpan Pengaturan
           </Button>
         </div>
-      </form>
-      <div className="two-col">
+      </form>}
+      {section === "accounts" && <div className="two-col">
         <Panel title="Tambah akun staf">
-          <form
+          <form autoComplete="off"
             onSubmit={async (e) => {
               e.preventDefault();
               try {
@@ -121,6 +124,7 @@ export function StoreSettings() {
                 key={k}
                 label={l}
                 type={t}
+                autoComplete={k === "password" ? "new-password" : k === "username" ? "off" : "name"}
                 minLength={k === "password" ? 10 : undefined}
                 required
                 value={staff[k]}
@@ -180,7 +184,7 @@ export function StoreSettings() {
             diverifikasi staf. Dokumen identitas pelanggan tidak disimpan.
           </p>
         </Panel>
-      </div>
-    </>
+      </div>}
+    </div>
   );
 }

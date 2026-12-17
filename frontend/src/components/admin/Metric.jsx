@@ -9,7 +9,7 @@ export function Metric({ label, value, description, icon: I = Package }) {
         label.includes("Pendapatan")
           ? "/admin/analisis"
           : label.includes("Reservasi")
-            ? "/admin/reservasi"
+            ? "/admin/pesanan?source=web"
             : label.includes("disewa") || label.includes("kembali")
               ? "/admin/disewa?status=rented"
               : label.includes("Pesanan")

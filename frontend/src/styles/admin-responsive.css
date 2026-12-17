@@ -1,0 +1,588 @@
+/* Staff layout fixes. Desktop retains the original typography; phone rules
+   below enlarge operational text without scaling the whole document. */
+@media screen {
+  .admin-shell .fo-compact-primary,
+  .admin-shell .fo-compact-extra {
+    align-items: end;
+  }
+
+  .admin-shell .fo-compact-filters .field {
+    display: grid;
+    grid-template-rows: auto 48px;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .admin-shell .fo-compact-filters .field > span {
+    line-height: 1.5;
+  }
+
+  .admin-shell .fo-compact-filters :is(select, input[type="date"]) {
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .admin-shell .fo-compact-filters .input-search {
+    height: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    align-items: center;
+  }
+
+  .admin-shell .fo-compact-filters .input-search input {
+    min-height: 0;
+    height: 46px;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  .admin-shell .staff-extra-filters {
+    margin-top: 16px;
+  }
+
+  .admin-shell .staff-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 48px;
+    gap: 10px;
+    border: 1px solid #a9bfae;
+    background: #edf3e9;
+    color: #153e35;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 16px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .admin-shell .staff-filter-toggle:hover {
+    background: #e0ebda;
+  }
+
+  .admin-shell .staff-filter-count {
+    border-radius: 20px;
+    background: #153e35;
+    color: white;
+    padding: 3px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .admin-shell .staff-extra-filters .fo-compact-extra {
+    padding: 16px;
+    margin-top: 12px;
+    background: #f3f5ef;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .admin-shell .staff-book-list {
+    min-width: 0;
+  }
+
+  .admin-shell .staff-book-desktop {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-shell .staff-book-table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .admin-shell .staff-col-person { width: 23%; }
+  .admin-shell .staff-col-dates { width: 30%; }
+  .admin-shell .staff-col-payment { width: 19%; }
+  .admin-shell .staff-col-state { width: 17%; }
+  .admin-shell .staff-col-action { width: 11%; }
+
+  .admin-shell .staff-book-table :is(th, td) {
+    padding: 16px 12px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .staff-book-table th {
+    font-size: 12px;
+    color: #536358;
+    background: #eef2e9;
+    vertical-align: middle;
+  }
+
+  .admin-shell .staff-book-table td strong {
+    font-size: 14px;
+  }
+
+  .admin-shell .staff-book-table td small {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .admin-shell .staff-book-person,
+  .admin-shell .staff-book-payment {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    align-content: start;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .staff-book-person small,
+  .admin-shell .staff-book-payment small,
+  .admin-shell .staff-book-schedule small {
+    color: #59695f;
+  }
+
+  .admin-shell .staff-book-schedule {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .admin-shell .staff-book-schedule > div {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .admin-shell .staff-book-schedule strong {
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+
+  .admin-shell .staff-book-table .btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .admin-shell .staff-book-mobile {
+    display: none;
+  }
+
+  .admin-shell .staff-pos .date-bar.fo-dates.compact {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+  .admin-shell .staff-pos .date-bar.compact > label {
+    padding-right: 0;
+    border-right: 0;
+    min-width: 0;
+  }
+  .admin-shell .staff-pos .date-bar label svg { display: none; }
+  .admin-shell .staff-pos .date-bar input {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .admin-shell .staff-pos .date-bar.compact > small { grid-column: 1 / -1; }
+
+  .admin-shell .staff-pos-catalog,
+  .admin-shell .staff-pos-checkout {
+    min-width: 0;
+    scroll-margin-top: 20px;
+  }
+
+  .admin-shell .pos-products {
+    align-items: stretch;
+    grid-auto-rows: auto;
+  }
+
+  .admin-shell .pos-products .pos-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .admin-shell .pos-products .pos-card > .photo {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .admin-shell .pos-products .product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-shell .pos-products .product-body h3 {
+    margin: 0;
+    min-height: 4.2em;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .pos-products .product-body > .row:first-child {
+    min-height: 28px;
+    align-items: start;
+  }
+
+  .admin-shell .pos-products .product-body > .row:last-child {
+    margin-top: auto;
+    align-items: end;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .admin-shell .pos-products .product-body > .row:last-child > div {
+    min-width: 0;
+  }
+
+  .admin-shell .pos-products .product-body .price {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .pos-products .product-body .row div > small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .admin-shell .pos-products .add-btn {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-shell .pos-products .gear-icon span {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .admin-shell .staff-pos-toast {
+    position: fixed;
+    z-index: 1200;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(480px, calc(100% - 24px));
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #547a62;
+    border-radius: 14px;
+    background: #153e35;
+    color: #fff;
+    box-shadow: 0 8px 28px #153e3530;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .admin-shell .staff-pos-toast > svg {
+    margin-top: 5px;
+    color: #bbf7d0;
+  }
+
+  .admin-shell .staff-pos-toast > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell .staff-pos-toast strong {
+    display: block;
+    font-size: inherit;
+    color: white;
+  }
+
+  .admin-shell .staff-pos-toast button {
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .admin-shell .staff-pos-toast .staff-pos-toast-close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .admin-shell .staff-pos-dock {
+    display: none;
+  }
+
+  .staff-login.login-page {
+    position: relative;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .staff-login .login-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    z-index: 1;
+  }
+
+  .staff-login .login-story {
+    min-width: 0;
+    padding: 90px 48px;
+  }
+
+  .staff-login .login-form {
+    width: 100%;
+    max-width: 480px;
+    padding: 48px;
+    margin: auto;
+  }
+
+  .staff-login .login-form h1 {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+
+  .staff-login .login-form form {
+    display: grid;
+    gap: 20px;
+    margin: 28px 0 0;
+  }
+
+  .staff-login .login-form .field {
+    margin: 0;
+    gap: 8px;
+  }
+
+  .staff-login .login-form :is(input, .btn) {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .staff-login .login-form .error {
+    margin: 0;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .admin-shell .fo-compact-filters .field > span,
+  .admin-shell .fo-compact-filters :is(input, select, button) {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .admin-shell .staff-book-desktop { display: none; }
+  .admin-shell .staff-book-mobile { display: block; }
+  .admin-shell .staff-book-card {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .admin-shell .staff-book-card-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+  .admin-shell .staff-book-card-top > .staff-book-payment {
+    justify-items: end;
+    text-align: right;
+  }
+  .admin-shell .staff-book-card :is(.staff-book-person > strong, .staff-book-payment > strong) {
+    font-size: 16px;
+  }
+  .admin-shell .staff-book-card .staff-book-person small,
+  .admin-shell .staff-book-card .staff-book-payment small,
+  .admin-shell .staff-book-card .staff-book-schedule small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .admin-shell .staff-book-card .staff-book-schedule strong {
+    font-size: 16px;
+  }
+  .admin-shell .staff-book-card .staff-book-schedule > div {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .admin-shell .staff-book-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .admin-shell .staff-book-card-bottom .btn {
+    min-height: 44px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .admin-shell .admin-top { padding: 12px; gap: 12px; align-items: center; flex-wrap: nowrap; }
+  .admin-shell .admin-top > .row { flex: 1 1 auto; gap: 8px; }
+  .admin-shell .admin-top > .row > span { font-size: 14px; line-height: 1.4; }
+  .admin-shell .admin-top .profile { flex: 0 1 42%; gap: 6px; margin-left: 0; }
+  .admin-shell .admin-top .profile strong,
+  .admin-shell .admin-top .profile small { font-size: 14px; line-height: 1.4; }
+  .admin-shell .staff-filter-toggle {
+    width: 100%;
+    font-size: 16px;
+  }
+  .admin-shell .staff-filter-count {
+    font-size: 14px;
+  }
+  .admin-shell .staff-pos .pos-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .admin-shell .staff-pos .pos-products .product-body {
+    padding: 12px;
+  }
+  .admin-shell .staff-pos .pos-products .product-body h3,
+  .admin-shell .staff-pos .pos-products .product-body .price {
+    font-size: 16px;
+  }
+  .admin-shell .staff-pos .pos-products .product-body .row div > small,
+  .admin-shell .staff-pos .pos-products .gear-icon span {
+    font-size: 14px;
+  }
+  .admin-shell .staff-pos .pos-products .gear-icon span {
+    letter-spacing: 0;
+  }
+  .admin-shell .staff-pos .pos-products .gear-icon svg {
+    max-width: 55%;
+    max-height: 55%;
+  }
+  .admin-shell .staff-pos-has-items {
+    padding-bottom: 100px;
+  }
+  .admin-shell .staff-pos-toast {
+    font-size: 16px;
+  }
+  .admin-shell .staff-pos-dock {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: #fffef9;
+    border-top: 1px solid #c6d4c4;
+    box-shadow: 0 -4px 16px #153e3512;
+  }
+  .admin-shell .staff-pos-dock > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .admin-shell .staff-pos-dock :is(strong, small) {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .admin-shell .staff-pos-dock .btn {
+    flex: none;
+    padding: 12px;
+  }
+  .admin-shell .modal-backdrop {
+    z-index: 1300;
+  }
+  .staff-login.login-page {
+    display: block;
+    padding-bottom: 32px;
+  }
+  .staff-login .login-story {
+    display: none;
+  }
+  .staff-login .login-back {
+    position: static;
+    padding: 16px 24px 0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #153e35;
+  }
+  .staff-login .login-form {
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+  .staff-login .login-form > .brand {
+    display: inline-flex;
+    margin-bottom: 28px;
+    font-size: 23px;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .staff-login .login-form .brand strong {
+    overflow-wrap: anywhere;
+  }
+  .staff-login .login-form h1 {
+    font-size: 30px;
+    margin: 0;
+  }
+  .staff-login .login-form p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .staff-login .login-form .field > span,
+  .staff-login .login-form :is(input, .btn) {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .staff-login .login-form :is(input, .btn) {
+    min-height: 52px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .admin-shell .admin-top .profile > span { display: none; }
+  .admin-shell .staff-pos .pos-products { grid-template-columns: minmax(0, 1fr); }
+  .admin-shell .staff-pos-dock { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .admin-shell .staff-pos-dock > div > svg { display: none; }
+  .admin-shell .staff-book-card-top { grid-template-columns: minmax(0, 1fr); }
+  .admin-shell .staff-book-card-top > .staff-book-payment { justify-items: start; text-align: left; }
+}
+
+@media print {
+  .admin-shell .staff-book-mobile { display: none !important; }
+  .admin-shell .staff-book-desktop { display: block !important; }
+  .staff-pos-toast, .staff-pos-dock { display: none !important; }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+  .admin-shell .staff-pos .pos-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 480px) {
+  .admin-shell .staff-pos .date-bar.fo-dates.compact { grid-template-columns: minmax(0, 1fr); }
+}
