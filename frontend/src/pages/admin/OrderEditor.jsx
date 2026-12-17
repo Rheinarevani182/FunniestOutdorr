@@ -172,13 +172,15 @@ export function OrderEditor({ existing, onSaved }) {
               />
             ))}
           </div>
-          <Pager
-            page={safePage}
-            pages={totalPages}
-            total={filteredItems.length}
-            label="produk"
-            onPage={setPage}
-          />
+          <div className="pos-pager-desktop">
+            <Pager
+              page={safePage}
+              pages={totalPages}
+              total={filteredItems.length}
+              label="produk"
+              onPage={setPage}
+            />
+          </div>
         </div>
         <div>
           <Panel title="Rincian transaksi">
@@ -254,6 +256,15 @@ export function OrderEditor({ existing, onSaved }) {
               {existing ? "Simpan Perubahan" : "Simpan Transaksi"}
             </Button>
           </Summary>
+          <div className="pos-pager-mobile">
+            <Pager
+              page={safePage}
+              pages={totalPages}
+              total={filteredItems.length}
+              label="produk"
+              onPage={setPage}
+            />
+          </div>
         </div>
       </form>
       {choose ? (

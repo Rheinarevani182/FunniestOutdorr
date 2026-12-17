@@ -1,21 +1,29 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-0.ttf");
   font-weight: 400;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-1.ttf");
   font-weight: 500;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-2.ttf");
   font-weight: 600;
   font-display: swap;
 }
+@import "tailwindcss";
+
 @font-face {
   font-family: DM Sans;
   src: url("/assets/font-3.ttf");
@@ -3633,4 +3641,76 @@ select {
   .fo41-settings-profile .panel > button[type="submit"] {
     grid-column: 1 / -1;
   }
+}
+
+/* Mobile responsive fixes for POS, product grid, and admin/public layouts */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .pos-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pos-grid > div {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-grid,
+  .pos-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .product-grid > *,
+  .pos-products > * {
+    min-width: 0;
+  }
+  .categories,
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .two-col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-grid,
+  .pos-products {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* POS Pager placement: desktop under catalog, mobile under Simpan Transaksi */
+.pos-pager-mobile {
+  display: none;
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .pos-pager-desktop {
+    display: none;
+  }
+  .pos-pager-mobile {
+    display: block;
+    margin-top: 12px;
+  }
+}
+
+/* Align Simpan Pengaturan button to the left */
+.fo41-settings-profile + button[type="submit"],
+.fo41-settings-profile ~ .actions,
+form:has(.fo41-settings-profile) > button[type="submit"] {
+  justify-self: start;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Align Simpan Pengaturan (.save-bar) to the left */
+.save-bar {
+  justify-content: flex-start !important;
 }
