@@ -284,7 +284,7 @@ export function BookingDetail({ bookingId }) {
               </Button>
             ) : null}
           </Summary>
-          <Panel title="Bagikan nota"><a className="fo3-blue-link" href={publicLink("/nota/"+b.token)} target="_blank" rel="noreferrer">{publicLink("/nota/"+b.token)}</a>{isLocalLink(publicLink("/nota/"+b.token))&&<Notice>Alamat localhost hanya bisa dibuka pada perangkat server. Gunakan domain HTTPS publik sebelum mengirim ke pelanggan.</Notice>}
+          <Panel title="Bagikan nota"><a className="fo3-blue-link" href={publicLink("/booking/"+b.token)} target="_blank" rel="noreferrer">{publicLink("/booking/"+b.token)}</a>{isLocalLink(publicLink("/booking/"+b.token))&&<Notice>Alamat localhost hanya bisa dibuka pada perangkat server. Gunakan domain HTTPS publik sebelum mengirim ke pelanggan.</Notice>}
             <p className="muted">
               Tautan nota hanya untuk orang yang memiliki tautannya.
             </p>
@@ -300,9 +300,9 @@ export function BookingDetail({ bookingId }) {
               variant="outline full"
               onClick={() =>
                 navigator.clipboard
-                  .writeText(publicLink("/nota/" + b.token))
-                  .then(() => notify("Tautan nota disalin."))
-                  .catch(() => notify("Buka nota dan salin alamatnya."))
+                  .writeText(publicLink("/booking/" + b.token))
+                  .then(() => notify("Tautan lacak sewa disalin."))
+                  .catch(() => notify("Buka tautan dan salin alamatnya."))
               }
             >
               <Copy size={16} />

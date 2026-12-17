@@ -37,6 +37,11 @@ export function Shell({ children }) {
               {n ? <span>{n}</span> : null}
             </Link>
             <Link to="/lacak" className="btn light nav-login">Lacak Sewa</Link>
+            {["admin", "cashier"].includes(user?.role) && (
+              <Link to="/admin" className="btn light nav-login">
+                Panel Admin
+              </Link>
+            )}
             <button
               type="button"
               className="icon-btn mobile-toggle"

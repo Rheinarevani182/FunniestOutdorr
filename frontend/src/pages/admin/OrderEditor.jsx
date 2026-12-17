@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Search } from "lucide-react";
+import { Pager } from "../../components/admin/Pager";
 import { CartLines, Dates, Summary } from "../../components/booking";
 import { Categories, Choose, ProductCard } from "../../components/product";
 import { Button, Empty, Field, Panel, Title } from "../../components/ui";
@@ -38,6 +39,7 @@ export function OrderEditor({ existing, onSaved }) {
     [bundle, setBundle] = useState(existing?.bundle_id || ""),
     [cat, setCat] = useState("Semua"),
     [q, setQ] = useState(""),
+    [page, setPage] = useState(1),
     [choose, setChoose] = useState(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -78,6 +80,19 @@ export function OrderEditor({ existing, onSaved }) {
         : [...prev, { variant_id: vid, quantity }],
     );
   };
+  const filteredItems = items.filter(
+    (p) =>
+      p.active &&
+      (cat === "Semua" || cat === p.category) &&
+      p.name.toLowerCase().includes(q.toLowerCase()),
+  );
+  const perPage = 9;
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const pagedItems = filteredItems.slice(
+    (safePage - 1) * perPage,
+    safePage * perPage,
+  );
   return (
     <>
       <Title
@@ -132,29 +147,38 @@ export function OrderEditor({ existing, onSaved }) {
               aria-label="Cari perlengkapan kasir"
               placeholder="Cari perlengkapan…"
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
             />
           </div>
-          <Categories value={cat} onChange={setCat} />
+          <Categories
+            value={cat}
+            onChange={(c) => {
+              setCat(c);
+              setPage(1);
+            }}
+          />
           <div className="product-grid pos-products">
-            {items
-              .filter(
-                (p) =>
-                  p.active &&
-                  (cat === "Semua" || cat === p.category) &&
-                  p.name.toLowerCase().includes(q.toLowerCase()),
-              )
-              .map((p) => (
-                <ProductCard
-                  key={p.id}
-                  product={p}
-                  stock={remaining}
-                  onAdd={() =>
-                    p.variants.length > 1 ? setChoose(p) : add(p.variants[0].id)
-                  }
-                />
-              ))}
+            {pagedItems.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                stock={remaining}
+                onAdd={() =>
+                  p.variants.length > 1 ? setChoose(p) : add(p.variants[0].id)
+                }
+              />
+            ))}
           </div>
+          <Pager
+            page={safePage}
+            pages={totalPages}
+            total={filteredItems.length}
+            label="produk"
+            onPage={setPage}
+          />
         </div>
         <div>
           <Panel title="Rincian transaksi">
