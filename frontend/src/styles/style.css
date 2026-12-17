@@ -3714,3 +3714,13 @@ form:has(.fo41-settings-profile) > button[type="submit"] {
 .save-bar {
   justify-content: flex-start !important;
 }
+
+/* Restore bold headings & product titles after Tailwind v4 preflight */
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+.product-card h3,
+.product-card .title,
+.section-head h2 {
+  font-weight: 700;
+}
