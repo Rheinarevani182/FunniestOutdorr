@@ -5,7 +5,7 @@ export function Loading() {
   return (
     <div className="empty">
       <LoaderCircle className="spin" />
-      Memuat perlengkapanmu…
+      Memuat data…
     </div>
   );
 }

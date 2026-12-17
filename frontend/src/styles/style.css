@@ -3724,3 +3724,53 @@ h1, h2, h3, h4 {
 .section-head h2 {
   font-weight: 700;
 }
+
+
+/* === Live QA Audit Polish Fixes === */
+.nav-links a,
+.top-nav a {
+  white-space: nowrap;
+}
+
+footer {
+  padding-bottom: 84px;
+}
+
+.checkout-grid .dates-grid,
+.checkout-grid .dates-row,
+.dates.compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.pos-grid .categories {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.fo-inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fo-inventory-actions .btn {
+  flex: 1 1 120px;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar:not(.open):not(.is-open) {
+    transform: translateX(-110%) !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .admin-main,
+  .admin-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

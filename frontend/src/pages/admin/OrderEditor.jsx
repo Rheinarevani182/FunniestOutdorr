@@ -177,6 +177,7 @@ export function OrderEditor({ existing, onSaved }) {
               page={safePage}
               pages={totalPages}
               total={filteredItems.length}
+              size={perPage}
               label="produk"
               onPage={setPage}
             />
@@ -261,6 +262,7 @@ export function OrderEditor({ existing, onSaved }) {
               page={safePage}
               pages={totalPages}
               total={filteredItems.length}
+              size={perPage}
               label="produk"
               onPage={setPage}
             />

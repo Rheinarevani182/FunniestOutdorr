@@ -76,7 +76,7 @@ export function Shell({ children }) {
             <p>{settings.hours}</p>
             {settings.phone ? (
               <a
-                href={"https://wa.me/" + settings.phone}
+                href={"https://wa.me/" + String(settings.phone).replace(/\D/g, "").replace(/^0/, "62")}
                 target="_blank"
                 rel="noreferrer"
               >
