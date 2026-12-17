@@ -3738,23 +3738,27 @@ footer .social-links {
     padding-bottom: 64px;
   }
 }
-footer .social-link-item {
+.social-link-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
   text-decoration: none !important;
   transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
-footer .social-link-item:hover {
+footer .social-link-item {
+  background: rgba(255, 255, 255, 0.08);
+}
+.social-link-item:hover {
   transform: translateY(-3px);
+}
+footer .social-link-item:hover {
   background: rgba(255, 255, 255, 0.2);
 }
-footer .social-link-item svg {
+.social-link-item svg {
   transition: transform 0.2s ease;
 }
-footer .social-link-item:hover svg {
+.social-link-item:hover svg {
   transform: scale(1.15);
 }
