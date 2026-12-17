@@ -3773,12 +3773,19 @@ footer {
   padding-bottom: 84px;
 }
 
-.checkout-grid .dates-grid,
-.checkout-grid .dates-row,
-.dates.compact {
-  display: grid;
+.date-bar.fo-dates.compact {
+  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
+  align-items: stretch;
+}
+
+.date-bar.fo-dates.compact > small {
+  grid-column: 1 / -1;
+}
+
+.date-bar.fo-dates.compact label small {
+  white-space: nowrap;
 }
 
 .pos-grid .categories {
@@ -3787,16 +3794,19 @@ footer {
 }
 
 .fo-inventory-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
 }
 
 .fo-inventory-actions .btn {
-  flex: 1 1 120px;
+  width: 100%;
   min-width: 0;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding: 9px 10px;
+  font-size: 13px;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
