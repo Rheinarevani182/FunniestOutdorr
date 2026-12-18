@@ -61,6 +61,20 @@ export class BookingsHandler {
       req.params.token,
       "Tautan reservasi tidak ditemukan.",
     );
+    const isStaff = ["admin", "cashier"].includes(req.user?.role);
+    if (!isStaff) {
+      const digits = String(data.booking?.phone || "").replace(/\D/g, "");
+      const expected = digits.slice(-4);
+      const pin = String(req.query.pin || "").replace(/\D/g, "");
+      if (expected && pin !== expected) {
+        return res.status(403).json({
+          error: pin
+            ? "4 digit terakhir nomor WhatsApp tidak cocok."
+            : "Masukkan 4 digit terakhir nomor WhatsApp untuk membuka detail reservasi.",
+          requirePin: true,
+        });
+      }
+    }
     res.json(data);
   }
 

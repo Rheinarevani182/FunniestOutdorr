@@ -34,7 +34,7 @@ export function Reservation({inquiry=false}) {
    if(!quote||error||loading)return;
    setBusy(true);try{
      const b=await api('/bookings',{...form,customer_name:form.customer_name.trim(),address:'',...payload,items:lines,bundle_id:appliedBundle,source:'web'});
-     try{localStorage.setItem('fo-last-booking',b.token);}catch{}
+     try{localStorage.setItem('fo-last-booking',b.token);const pin=String(form.phone||'').replace(/\D/g,'').slice(-4);if(pin)localStorage.setItem('fo-pin-'+b.token,pin);}catch{}
      setCart([]);setBundle('');go('/booking/'+encodeURIComponent(b.token));notify('Reservasi dibuat. Simpan tautan dan lanjutkan pembayaran DP.');
    }catch(e){setErr(e.message);}finally{setBusy(false);}
  };

@@ -2,17 +2,25 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Copy,CheckCircle2,RefreshCw,MessageCircle,Download} from 'lucide-react';
 import {ItemBreakdown} from '../../components/booking/ItemBreakdown';
 import {PaymentBadge} from '../../components/ui/PaymentBadge';
-import {Button,Empty,Link,Loading,Notice,Panel} from '../../components/ui';
+import {Button,Empty,Field,Link,Loading,Notice,Panel} from '../../components/ui';
 import {useApp} from '../../context/AppContext';
 import {useResource} from '../../hooks';
 import {fmt,money,waLink} from '../../utils';
 import {paymentState,collateralText} from '../../utils/rentalFlow';
 import {publicLink,storePhone,isLocalLink} from '../../utils/paymentLinks';
 export function BookingStatus({token}){
- const {data,error,refresh,updatedAt}=useResource('/booking/'+encodeURIComponent(token),{pollMs:3000});
+ const [pin,setPin]=useState(()=>{try{return localStorage.getItem('fo-pin-'+token)||'';}catch{return '';}});
+ const [pinDraft,setPinDraft]=useState('');
+ const {data,error,refresh,updatedAt}=useResource('/booking/'+encodeURIComponent(token)+(pin?'?pin='+encodeURIComponent(pin):''),{pollMs:3000});
  const {notify}=useApp();const [copied,setCopied]=useState(false),input=useRef(null);
  useEffect(()=>{if(data?.booking?.token)try{localStorage.setItem('fo-last-booking',data.booking.token);}catch{}},[data?.booking?.token]);
- if(!data)return error?<Empty title={error}><Button onClick={refresh}>Coba Lagi</Button></Empty>:<Loading/>;
+ if(!data){
+  if(!error)return <Loading/>;
+  if(error.includes('4 digit')){
+   return <div className="container page"><Panel title="Verifikasi Reservasi"><p className="muted">Masukkan 4 digit terakhir nomor WhatsApp yang digunakan saat reservasi untuk membuka detail dan pembayaran DP.</p><form onSubmit={e=>{e.preventDefault();const p=pinDraft.replace(/\D/g,'').slice(-4);if(p.length<4)return;try{localStorage.setItem('fo-pin-'+token,p);}catch{}setPin(p);}}><Field label="4 digit terakhir WhatsApp" type="tel" maxLength={4} pattern="[0-9]{4}" placeholder="Contoh: 5678" required value={pinDraft} onChange={e=>setPinDraft(e.target.value)}/><p className="error">{error}</p><Button type="submit">Buka Detail Reservasi</Button></form></Panel></div>;
+  }
+  return <Empty title={error}><Button onClick={refresh}>Coba Lagi</Button></Empty>;
+ }
  const b=data.booking,s=data.settings,p=paymentState(b),dp=Math.ceil(b.rental/2),remaining=Math.max(0,b.total-b.paid),dpRemaining=Math.max(0,dp-b.paid),link=publicLink('/booking/'+encodeURIComponent(token)),phone=storePhone(s);
  const payable=['pending','confirmed','rented'].includes(b.status),showDP=payable&&dpRemaining>0,local=isLocalLink(link);
  const copy=async()=>{try{await navigator.clipboard.writeText(link);setCopied(true);notify('Tautan Lacak Sewa disalin.');}catch{input.current?.focus();input.current?.select();notify('Salin tautan yang dipilih secara manual.');}};
