@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { Backpack, CalendarDays, ChartNoAxesCombined, ReceiptText } from "lucide-react";
 import { Metric } from "../../components/admin";
+import {
+  BundlePerformanceChart,
+  PaymentDonutChart,
+  TopProductsChart,
+  WeekdayBarChart,
+} from "../../components/admin/HistoricalCharts";
 import { Button, Empty, Field, Loading, Notice, Panel } from "../../components/ui";
 import { useResource } from "../../hooks";
 import { money } from "../../utils";
@@ -14,11 +20,12 @@ export function HistoricalAnalytics() {
   if (end) qs.set("end", end);
   const q = qs.toString() ? `?${qs.toString()}` : "";
 
-  const dashSummary = useResource(invalidRange ? null : `/dashboard/summary${q}`),
-    dashWeekday = useResource(invalidRange ? null : `/dashboard/orders-by-weekday${q}`),
-    dashPayments = useResource(invalidRange ? null : `/dashboard/payments${q}`),
-    dashTop = useResource(invalidRange ? null : `/dashboard/top-products${q ? `${q}&` : "?"}metric=qty&limit=5`),
-    dashBundles = useResource(invalidRange ? null : `/dashboard/bundles${q}`);
+  const pollOpts = { pollMs: 10000 };
+  const dashSummary = useResource(invalidRange ? null : `/dashboard/summary${q}`, pollOpts),
+    dashWeekday = useResource(invalidRange ? null : `/dashboard/orders-by-weekday${q}`, pollOpts),
+    dashPayments = useResource(invalidRange ? null : `/dashboard/payments${q}`, pollOpts),
+    dashTop = useResource(invalidRange ? null : `/dashboard/top-products${q ? `${q}&` : "?"}metric=qty&limit=5`, pollOpts),
+    dashBundles = useResource(invalidRange ? null : `/dashboard/bundles${q}`, pollOpts);
   return (
       <Panel
         title="Analitik Historis (Dashboard API)"
@@ -72,12 +79,7 @@ export function HistoricalAnalytics() {
             <div className="dashboard-grid" style={{ marginTop: "1rem" }}>
               <Panel title="Order per Hari">
                 {dashWeekday.data?.data?.length ? (
-                  dashWeekday.data.data.map((w) => (
-                    <div className="pair" key={w.weekday}>
-                      <span>{w.name}</span>
-                      <strong>{w.orders} order · {money(w.revenue)}</strong>
-                    </div>
-                  ))
+                  <WeekdayBarChart rows={dashWeekday.data.data} />
                 ) : (
                   <Empty title="Belum ada data hari" />
                 )}
@@ -85,12 +87,7 @@ export function HistoricalAnalytics() {
 
               <Panel title="Metode Pembayaran">
                 {dashPayments.data?.data?.length ? (
-                  dashPayments.data.data.map((p) => (
-                    <div className="pair" key={p.method}>
-                      <span>{p.method} ({p.count}x)</span>
-                      <strong>{money(p.amount)}</strong>
-                    </div>
-                  ))
+                  <PaymentDonutChart rows={dashPayments.data.data} />
                 ) : (
                   <Empty title="Belum ada data pembayaran" />
                 )}
@@ -103,12 +100,7 @@ export function HistoricalAnalytics() {
                   <Notice>{dashTop.data.note}</Notice>
                 )}
                 {dashTop.data?.data?.length ? (
-                  dashTop.data.data.map((p) => (
-                    <div className="pair" key={p.item_id}>
-                      <span>{p.name}</span>
-                      <strong>{p.qty} unit ({p.unit_days} unit-hari)</strong>
-                    </div>
-                  ))
+                  <TopProductsChart rows={dashTop.data.data} />
                 ) : (
                   <Empty title="Belum ada data produk" />
                 )}
@@ -119,12 +111,7 @@ export function HistoricalAnalytics() {
                   <Notice>{dashBundles.data.note}</Notice>
                 )}
                 {dashBundles.data?.data?.length ? (
-                  dashBundles.data.data.slice(0, 5).map((bundle) => (
-                    <div className="pair" key={bundle.bundle_id}>
-                      <span>{bundle.name || bundle.bundle_id}</span>
-                      <strong>{bundle.orders} order · {money(bundle.revenue)}</strong>
-                    </div>
-                  ))
+                  <BundlePerformanceChart rows={dashBundles.data.data} />
                 ) : (
                   <Empty title="Belum ada data paket" />
                 )}
