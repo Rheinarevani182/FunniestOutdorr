@@ -3649,7 +3649,7 @@ html, body {
   max-width: 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .pos-grid {
     grid-template-columns: 1fr !important;
   }
@@ -3691,12 +3691,12 @@ html, body {
 .pos-pager-mobile {
   display: none;
 }
-@media (min-width: 768px) and (max-width: 1180px) {
+@media (min-width: 701px) and (max-width: 1280px) {
   .pos-pager-desktop {
-    display: none;
+    display: none !important;
   }
   .pos-pager-mobile {
-    display: block;
+    display: block !important;
     margin-top: 12px;
   }
 }
@@ -3819,5 +3819,17 @@ footer {
   .admin-content {
     padding-left: 16px;
     padding-right: 16px;
+  }
+}
+
+/* Force 2-column POS layout on Galaxy Fold2 Unfolded & tablets (>= 701px) */
+@media (min-width: 701px) {
+  .pos-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr) !important;
+    gap: 18px !important;
+    align-items: start;
+  }
+  .pos-grid > div {
+    min-width: 0;
   }
 }
