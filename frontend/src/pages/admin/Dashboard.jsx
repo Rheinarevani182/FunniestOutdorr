@@ -35,7 +35,13 @@ export function Dashboard() {
           </Link>
         }
       >
-        <BookTable rows={b.data?.bookings || []} />
+        <BookTable
+          rows={(b.data?.bookings || []).filter(
+            (x) =>
+              !String(x.code || "").startsWith("SYN-") &&
+              String(x.customer_name || "").toLowerCase() !== "customer sintetis",
+          )}
+        />
       </Panel>
     </>
   );
