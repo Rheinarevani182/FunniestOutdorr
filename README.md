@@ -1,13 +1,3 @@
----
-title: Funniest Outdoor AI
-emoji: 🏔️
-colorFrom: green
-colorTo: gray
-sdk: gradio
-app_file: app.py
-pinned: false
----
-
 <div align="center">
   <img src="./frontend/public/favicon.svg" alt="Funniest Outdoor Logo" width="96" height="96" />
 
@@ -75,9 +65,12 @@ pinned: false
       │                       │
       │ SQL (pg)              │ HTTP (timeout 1s + fallback otomatis)
       ▼                       ▼
-[PostgreSQL + pgvector] ◄── [AI Service: Python + FastAPI] (In Progress)
-                              • POST /search     (Semantic Search - Embedding + pgvector)
-                              • POST /recommend  (Gear Bundling - Co-occurrence / Two-Tower)
+[PostgreSQL + pgvector] ◄── [AI & Analytics Service: Python + FastAPI (HF Spaces)]
+                              • POST /search      (Semantic Search — Custom PyTorch Bi-Encoder)
+                              • POST /recommend   (Gear Bundling — Hybrid Two-Tower FE + PMI)
+                              • POST /chat        (FUNO Hybrid RAG Chatbot — Gemini API)
+                              • POST /advise      (Gear Safety Advisor per Gunung)
+                              • GET  /dashboard/* (Analitik Historis Data Primer UMKM)
 ```
 
 | Layer | Teknologi |
@@ -97,15 +90,17 @@ FunniestOutdoor/
 │   ├── public/assets/      # Aset gambar & font lokal
 │   ├── src/                # Komponen UI (main.jsx, core.jsx, public.jsx, admin.jsx, style.css)
 │   └── vite.config.js      # Dev server port 5174 + proxy /api -> 127.0.0.1:5173
-├── backend/                # Core Backend API & AI Gateway (Express v5 + PostgreSQL)
+├── backend/                # Core Backend API, Hybrid Analytics & AI Gateway (Express v5 + PostgreSQL)
 │   ├── db/schema.sql       # Skema relasional PostgreSQL (+ pgvector & pg_trgm ready)
 │   ├── src/
 │   │   ├── config/         # Validasi env & PostgreSQL pool
 │   │   ├── middleware/     # Auth JWT cookie, Zod validator, error handler
-│   │   ├── routes/         # auth, catalog, bookings, ai, admin, health/openapi
-│   │   ├── services/       # availability (sweep-line), pricing, bookings, aiGateway
+│   │   ├── routes/         # auth, catalog, bookings, ai, admin, dashboard, health/openapi
+│   │   ├── services/       # availability (sweep-line), pricing, bookings, aiGateway, dashboardGateway
 │   │   └── scripts/        # migrate.js & seed.js
 │   └── tests/              # Unit test core logic (node --test)
+├── ai-service/             # Semantic Search (PyTorch Bi-Encoder), FUNO Hybrid RAG & Gear Advisor
+├── dashboard-api/          # Analitik Historis Data Primer UMKM (FastAPI + Pandas)
 ├── recommender/            # Model Rekomendasi Gear Bundling & FastAPI Serving
 │   ├── artifacts/          # Artefak terlatih (two_tower_fe.pt, cooc_score_matrix.npy, catalog_metadata.json)
 │   ├── api.py              # FastAPI serving endpoint (POST /api/v1/recommend)
