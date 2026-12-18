@@ -13,21 +13,24 @@
 
 @media (max-width: 768px) {
   .funo-launcher {
-    right: 12px;
+    right: 10px;
     bottom: 72px;
   }
   .funo-launch-button,
   .funo-launcher.funo-compact .funo-launch-button {
-    width: auto;
+    width: 68px;
   }
   .funo-launch-button .funo-rig,
   .funo-launcher.funo-compact .funo-rig {
-    display: none;
+    display: grid;
+    width: 58px;
+    height: 74px;
   }
   .funo-pill,
   .funo-launcher.funo-compact .funo-pill {
-    padding: 9px 13px;
-    font-size: 12px;
-    box-shadow: 0 6px 18px rgba(21, 62, 53, 0.28);
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 5px;
+    box-shadow: 0 5px 14px rgba(21, 62, 53, 0.28);
   }
 }
