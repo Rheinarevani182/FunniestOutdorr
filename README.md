@@ -8,13 +8,41 @@ app_file: app.py
 pinned: false
 ---
 
-# Funniest Outdoor — Platform Reservasi, POS Kasir & Rekomendasi Gear Cerdas
+<div align="center">
+  <img src="./frontend/public/favicon.svg" alt="Funniest Outdoor Logo" width="96" height="96" />
 
-> **Status:** 🚧 *Work in Progress (MVP Development)* — Asah 2026 Capstone Project  
-> **ID Tim:** `A26-CS144` (Nexa 404)  
-> **Mitra UMKM:** Funniest Outdoor (Jasa Sewa Peralatan Pendakian Gunung, Surabaya Utara)
+  <h1>Funniest Outdoor</h1>
 
-Platform web terpadu (*standalone MVP*) untuk membantu operasional penyewaan perlengkapan pendakian gunung di **Funniest Outdoor** dengan validasi stok berbasis rentang tanggal (*schedule-aware booking*), panel kasir cepat (*In-Store POS*) yang stabil untuk transaksi banyak barang, pencarian katalog semantik (*Semantic Search*), rekomendasi paket perlengkapan pelengkap (*Gear Bundling*), serta dasbor analisis bisnis *real-time*.
+  <p>
+    <strong>Platform web reservasi <em>schedule-aware</em>, POS kasir cepat, dan rekomendasi perlengkapan outdoor cerdas untuk UMKM Funniest Outdoor (Surabaya Utara).</strong>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-19-153e35?style=flat-square&logo=react&logoColor=8ad4b8" alt="React 19" />
+    <img src="https://img.shields.io/badge/Express-v5-153e35?style=flat-square&logo=express&logoColor=white" alt="Express v5" />
+    <img src="https://img.shields.io/badge/PostgreSQL-Supabase-153e35?style=flat-square&logo=postgresql&logoColor=8ad4b8" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/PyTorch-From%20Scratch-d9822b?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
+    <img src="https://img.shields.io/badge/FastAPI-HF%20Spaces-153e35?style=flat-square&logo=fastapi&logoColor=8ad4b8" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/RAG-Gemini%20API-1f574b?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini RAG" />
+  </p>
+
+  <p>
+    <a href="https://funniest-outdoor.vercel.app">Live Website</a>
+    &nbsp;·&nbsp;
+    <a href="#fitur-utama">Fitur Utama</a>
+    &nbsp;·&nbsp;
+    <a href="#arsitektur--tech-stack">Arsitektur</a>
+    &nbsp;·&nbsp;
+    <a href="#evaluasi-model-ai-main-quest--100-from-scratch-pytorch">Evaluasi AI &amp; DS</a>
+    &nbsp;·&nbsp;
+    <a href="#cara-menjalankan-secara-lokal">Cara Menjalankan</a>
+    &nbsp;·&nbsp;
+    <a href="#tim-pengembang-a26-cs144--nexa-404">Tim A26-CS144</a>
+  </p>
+</div>
+
+> [!NOTE]
+> **Asah 2026 Capstone Project** — **Tim `A26-CS144` (Nexa 404)** untuk mitra UMKM **Funniest Outdoor** (Surabaya Utara). Seluruh layanan sudah aktif di produksi: [Website (Vercel)](https://funniest-outdoor.vercel.app) · [Core API (Render)](https://funniest-outdoor-backend.onrender.com/api/health) · [AI Service (HF Spaces)](https://ejool-funniest-outdoor-ai.hf.space/health).
 
 ---
 
