@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, X, Minus, RotateCcw, Tent, Mountain, CalendarDays } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { go } from '../../utils';
-import { rig } from './funoRig.js';
-import './funo.css';
+import { rig } from '../../utils/funoRig.js';
+import '../../styles/funo.css';
 
 const avatar='/assets/funo/avatar.webp';
 const welcome='Halo, Sobat Outdoor! Aku FUNO, asisten pintar Funniest Outdoor. Aku bisa membantu mencari perlengkapan, memahami tarif sewa, dan menjelaskan cara reservasi. Ada yang bisa kubantu?';
