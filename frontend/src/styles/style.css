@@ -3836,51 +3836,99 @@ footer {
 
 
 /* === Historical Analytics Charts === */
-.hist-col-chart {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 10px;
-  align-items: end;
-  padding-top: 10px;
+.hist-barchart {
+  padding-top: 22px;
 }
-.hist-col-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+.hist-barchart-plot {
+  position: relative;
+  height: 168px;
+  margin-left: 34px;
 }
-.hist-col-val {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
+.hist-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #e5e2d8;
+  pointer-events: none;
 }
-.hist-col-track {
-  width: 100%;
-  max-width: 38px;
-  height: 132px;
-  background: #f1efe7;
-  border-radius: 10px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
+.hist-grid-line.base {
+  border-top: 1.5px solid #d7d3c6;
 }
-.hist-col-bar {
-  width: 100%;
-  border-radius: 10px 10px 4px 4px;
-  background: #8cc2ae;
-  transition: height 0.25s ease;
-}
-.hist-col-bar.peak {
-  background: var(--forest);
-}
-.hist-col-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.hist-col-rev {
+.hist-grid-line span {
+  position: absolute;
+  left: -34px;
+  top: -8px;
+  width: 28px;
+  text-align: right;
   font-size: 11px;
   color: var(--muted);
+}
+.hist-bars-row {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 8px;
+}
+.hist-bar-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+.hist-bar-area {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.hist-bar-rect {
+  position: relative;
+  width: 100%;
+  max-width: 44px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #5da38c 0%, #3c826c 100%);
+  transition: height 0.25s ease, filter 0.15s ease;
+}
+.hist-bar-rect:hover {
+  filter: brightness(1.06);
+}
+.hist-bar-rect.peak {
+  background: linear-gradient(180deg, #1f594b 0%, var(--forest) 100%);
+}
+.hist-bar-tip {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hist-x-axis {
+  margin-left: 34px;
+  margin-top: 10px;
+  padding: 0 8px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+}
+.hist-x-item strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.hist-x-item small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .hist-donut-wrap {

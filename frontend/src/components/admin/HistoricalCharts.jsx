@@ -5,28 +5,55 @@ const DONUT_COLORS = ["#153e35", "#2d7a64", "#d9822b", "#64a892", "#9ec4b6"];
 
 export function WeekdayBarChart({ rows = [] }) {
   const maxOrders = Math.max(1, ...rows.map((r) => Number(r.orders) || 0));
+  const niceMax = Math.ceil(maxOrders / 50) * 50 || maxOrders;
+  const midVal = Math.round(niceMax / 2);
+
   return (
-    <div className="hist-col-chart" role="img" aria-label="Grafik order per hari">
-      {rows.map((w) => {
-        const orders = Number(w.orders) || 0;
-        const pct = Math.max(6, Math.round((orders / maxOrders) * 100));
-        const isPeak = orders === maxOrders && orders > 0;
-        const shortDay = String(w.name || "").slice(0, 3);
-        return (
-          <div
-            className="hist-col-item"
-            key={w.weekday}
-            title={`${w.name}: ${orders} order · ${money(w.revenue || 0)}`}
-          >
-            <span className="hist-col-val">{orders}</span>
-            <div className="hist-col-track">
+    <div className="hist-barchart" role="img" aria-label="Grafik order per hari">
+      <div className="hist-barchart-plot">
+        {/* Horizontal dashed gridlines */}
+        <div className="hist-grid-line" style={{ bottom: "100%" }}>
+          <span>{niceMax}</span>
+        </div>
+        <div className="hist-grid-line" style={{ bottom: "50%" }}>
+          <span>{midVal}</span>
+        </div>
+        <div className="hist-grid-line base" style={{ bottom: "0%" }}>
+          <span>0</span>
+        </div>
+
+        {/* Bars */}
+        <div className="hist-bars-row">
+          {rows.map((w) => {
+            const orders = Number(w.orders) || 0;
+            const pct = Math.max(3, Math.round((orders / niceMax) * 100));
+            const isPeak = orders === maxOrders && orders > 0;
+            return (
               <div
-                className={"hist-col-bar" + (isPeak ? " peak" : "")}
-                style={{ height: `${pct}%` }}
-              />
-            </div>
-            <span className="hist-col-label">{shortDay}</span>
-            <small className="hist-col-rev">
+                className="hist-bar-col"
+                key={w.weekday}
+                title={`${w.name}: ${orders} order · ${money(w.revenue || 0)}`}
+              >
+                <div className="hist-bar-area">
+                  <div
+                    className={"hist-bar-rect" + (isPeak ? " peak" : "")}
+                    style={{ height: `${pct}%` }}
+                  >
+                    <span className="hist-bar-tip">{orders}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* X-axis labels */}
+      <div className="hist-x-axis">
+        {rows.map((w) => (
+          <div className="hist-x-item" key={w.weekday}>
+            <strong>{String(w.name || "").slice(0, 3)}</strong>
+            <small>
               {w.revenue >= 1000000
                 ? `${(w.revenue / 1000000).toFixed(1)}jt`
                 : w.revenue >= 1000
@@ -34,8 +61,8 @@ export function WeekdayBarChart({ rows = [] }) {
                   : "0"}
             </small>
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
