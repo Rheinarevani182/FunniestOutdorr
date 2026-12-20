@@ -1,7 +1,62 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { AppError } from "../middleware/errorHandler.js";
 import { assertAvailability, parseDateRange } from "./availability.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DAY_MS = 86_400_000;
+
+/**
+ * Tabel harga resmi UMKM Funniest Outdoor per durasi (1, 2, 3, 4 hari & extra day).
+ * Sumber: catalog_78.json (66 produk & paket sewa bertingkat + 12 produk satuan/habis pakai).
+ */
+let CATALOG_PRICE_MAP = new Map();
+try {
+  const raw = readFileSync(path.resolve(__dirname, "../data/catalog_78.json"), "utf8");
+  const list = JSON.parse(raw);
+  if (Array.isArray(list)) {
+    CATALOG_PRICE_MAP = new Map(list.map((p) => [p.product_id, p]));
+  }
+} catch {
+  CATALOG_PRICE_MAP = new Map();
+}
+
+export function calculateUnitTotalForDays(itemId, unitPrice, days, factor = 1) {
+  const d = Math.max(1, Number(days) || 1);
+  const base = Number(unitPrice) || 0;
+  const entry = CATALOG_PRICE_MAP.get(itemId);
+
+  if (entry) {
+    // Produk habis pakai / dijual satuan (mis. Gas P052, Baterai, Warmer): harga flat per unit
+    if (entry.product_type === "sold_product" || entry.price_2d == null) {
+      return Math.round(base);
+    }
+
+    let catalogTotal;
+    if (d === 1) catalogTotal = Number(entry.price_1d ?? base);
+    else if (d === 2) catalogTotal = Number(entry.price_2d);
+    else if (d === 3) catalogTotal = Number(entry.price_3d ?? entry.price_2d);
+    else if (d === 4) catalogTotal = Number(entry.price_4d ?? entry.price_3d ?? entry.price_2d);
+    else {
+      const p4 = Number(entry.price_4d ?? entry.price_3d ?? entry.price_2d);
+      const extra = Number(
+        entry.price_extra_day ?? (entry.price_4d != null && entry.price_3d != null ? entry.price_4d - entry.price_3d : base),
+      );
+      catalogTotal = p4 + (d - 4) * extra;
+    }
+
+    const catalogBase = Number(entry.price_1d || 0);
+    // Jika admin tidak mengubah harga dasar 1 hari di DB, pakai harga resmi persis.
+    // Jika admin mengubah harga 1 hari di DB, skalakan proporsional mengikuti kurva penurunan durasi.
+    if (catalogBase > 0 && base !== catalogBase) {
+      return Math.round(catalogTotal * (base / catalogBase));
+    }
+    return Math.round(catalogTotal);
+  }
+
+  return Math.round(base * d * factor);
+}
 
 export function calculateDays(startAt, endAt) {
   const { startMs, endMs } = parseDateRange(startAt, endAt);
@@ -101,7 +156,8 @@ export async function calculateQuote(
       throw new AppError(400, `Perlengkapan tidak ditemukan (${line.variant_id}).`);
     }
     const unitPrice = Number(info.price);
-    const amount = Math.round(unitPrice * line.quantity * days * factor);
+    const unitTotal = calculateUnitTotalForDays(info.item_id, unitPrice, days, factor);
+    const amount = Math.round(unitTotal * line.quantity);
     return {
       variant_id: info.variant_id,
       item_id: info.item_id,
