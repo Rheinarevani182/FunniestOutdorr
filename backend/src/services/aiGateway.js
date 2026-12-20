@@ -420,6 +420,29 @@ export async function chatWithAssistant(message, history = []) {
     return aiResp;
   }
 
+  // Smart FAQ fallback so core store info stays accurate even if Gemini times out
+  const qLower = cleanMsg.toLowerCase();
+  const faqAnswer = /\b(siapa|nama kamu|kamu siapa|apakah.*online)\b/.test(qLower)
+    ? "Halo! Aku FUNO AI, asisten virtual resmi Funniest Outdoor. Aku siap membantu informasi katalog alat, paket hemat, lokasi basecamp, serta alur reservasi tanpa akun."
+    : /\b(alamat|lokasi|tempat|dimana|di mana|basecamp|jam buka|operasional|buka jam|tutup jam)\b/.test(qLower)
+      ? "Basecamp Funniest Outdoor beralamat di Jl. Tambak Asri No.154, Morokrembangan, Kec. Krembangan, Surabaya, Jawa Timur 60178, Indonesia.\n\nJam operasional: Setiap hari pukul 08.00 – 21.00 WIB. Pengambilan dan pengembalian alat dilakukan langsung di basecamp sesuai jadwal reservasi. Untuk bantuan cepat, kamu juga bisa klik tombol WhatsApp (0859-5980-9415)."
+      : /\b(alur|cara pesan|cara sewa|cara reservasi|langkah|booking|daftar|login|akun)\b/.test(qLower)
+        ? "Alur pemesanan di Funniest Outdoor tidak perlu daftar atau login akun:\n1. Pilih tanggal ambil & kembali di website untuk cek stok tersedia, lalu masukkan alat/paket ke keranjang.\n2. Buka halaman Keranjang/Reservasi, isi nama & nomor WhatsApp aktif lalu kirim reservasi langsung tanpa akun.\n3. Bayar DP 50% agar admin memverifikasi dan resmi menahan (keep) stok barangmu.\n4. Kamu akan mendapatkan tautan nota digital & kode booking untuk melacak status sewa kapan saja di menu Lacak Sewa.\n5. Datang ke basecamp sesuai jadwal, lunasi sisa sewa, dan serahkan KTP/SIM asli sebagai jaminan."
+        : /\b(lacak|cek status|nota|struk|kode booking)\b/.test(qLower)
+          ? "Setelah membuat reservasi dan membayar DP, kamu selalu dapat melacak status sewa, verifikasi DP, dan melihat nota digital kapan saja melalui tautan (link) nota yang didapatkan atau dengan memasukkan kode booking di menu Lacak Sewa pada website."
+          : /\b(dp|uang muka|jaminan|ktp|sim|denda|terlambat|telat)\b/.test(qLower)
+            ? "Ketentuan sewa Funniest Outdoor:\n- DP 50% dari biaya sewa diperlukan agar stok resmi di-keep setelah diverifikasi admin.\n- Tanpa deposit uang; cukup serahkan KTP/SIM asli sebagai jaminan saat pengambilan di basecamp.\n- Sisa biaya sewa dilunasi saat pengambilan, dan biaya keterlambatan mengikuti tarif harian barang per hari keterlambatan."
+            : null;
+  if (faqAnswer) {
+    return {
+      answer: faqAnswer,
+      model: null,
+      mode: "faq-fallback",
+      warning: "Dijawab menggunakan basis data FAQ resmi toko (AI generatif sedang sibuk/timeout).",
+      retrieved_product_ids: [],
+    };
+  }
+
   // Fallback: cari kandidat produk relevan dari PostgreSQL
   const searchRes = await searchCatalog(cleanMsg);
   const topIds = (searchRes.ids || []).slice(0, 4);
