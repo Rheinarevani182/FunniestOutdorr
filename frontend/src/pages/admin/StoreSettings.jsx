@@ -16,10 +16,27 @@ export function StoreSettings() {
       role: "cashier",
     }),
     [pwd, setPwd] = useState({ current: "", next: "" }),
-    [section, setSection] = useState("display");
+    [section, setSection] = useState("display"),
+    [refPrice, setRefPrice] = useState(50000);
   if (user.role !== "admin")
     return <div className="staff-settings"><Title title="Pengaturan tampilan" description="Atur tulisan agar nyaman digunakan pada perangkat ini."/><AppearanceSettings/></div>;
   const change = (k, v) => setForm({ ...form, [k]: v });
+  const tiersList = Array.isArray(form.tiers) && form.tiers.length
+    ? form.tiers
+    : [{ min_days: 1, factor: 1 }, { min_days: 2, factor: 0.9 }, { min_days: 3, factor: 0.85 }];
+  const updateTier = (idx, patch) =>
+    change(
+      "tiers",
+      tiersList.map((t, i) => (i === idx ? { ...t, ...patch } : t)),
+    );
+  const addTier = () => {
+    const maxDays = Math.max(0, ...tiersList.map((t) => Number(t.min_days) || 0));
+    change("tiers", [...tiersList, { min_days: maxDays + 1, factor: 0.85 }]);
+  };
+  const removeTier = (idx) => {
+    if (tiersList.length <= 1) return;
+    change("tiers", tiersList.filter((_, i) => i !== idx));
+  };
   return (
     <div className="staff-settings">
       <Title title="Pengaturan" description="Pilih bagian yang ingin diatur." />
@@ -86,6 +103,91 @@ export function StoreSettings() {
                 onChange={(e) => change(k, e.target.value)}
               />
             ))}
+          </Panel>
+
+          <Panel title="Tarif bertingkat (harga turun per durasi)">
+            <p className="muted small" style={{ marginTop: 0 }}>
+              Pemilik usaha cukup isi <strong>nominal harga yang diinginkan</strong> untuk contoh barang, persentase potongan akan dihitung otomatis.
+            </p>
+            <Field
+              label="Contoh harga barang 1 hari (Rp)"
+              type="number"
+              min="1000"
+              step="1000"
+              value={refPrice}
+              onChange={(e) => setRefPrice(Math.max(1000, Number(e.target.value) || 50000))}
+            />
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+              {tiersList.map((tier, idx) => {
+                const days = Math.max(1, Number(tier.min_days) || 1);
+                const factor = Math.min(1, Math.max(0.1, Number(tier.factor) || 1));
+                const normalTotal = refPrice * days;
+                const nominalTotal = Math.round(normalTotal * factor);
+                const discountPct = Math.round((1 - factor) * 100);
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "90px 1fr 1fr auto",
+                      gap: 10,
+                      alignItems: "end",
+                      padding: 12,
+                      borderRadius: 12,
+                      background: "#faf9f5",
+                      border: "1px solid var(--line)",
+                    }}
+                  >
+                    <Field
+                      label="Min. hari"
+                      type="number"
+                      min="1"
+                      max="30"
+                      value={days}
+                      onChange={(e) =>
+                        updateTier(idx, { min_days: Math.max(1, Number(e.target.value) || 1) })
+                      }
+                    />
+                    <Field
+                      label={`Harga ${days} hari (Rp)`}
+                      type="number"
+                      min="0"
+                      step="500"
+                      value={nominalTotal}
+                      onChange={(e) => {
+                        const val = Number(e.target.value) || 0;
+                        const nextFactor = Math.min(1, Math.max(0.1, val / normalTotal));
+                        updateTier(idx, { factor: Number(nextFactor.toFixed(4)) });
+                      }}
+                    />
+                    <Field
+                      label="Setara diskon (%)"
+                      type="number"
+                      min="0"
+                      max="90"
+                      value={discountPct}
+                      onChange={(e) => {
+                        const pct = Math.min(90, Math.max(0, Number(e.target.value) || 0));
+                        updateTier(idx, { factor: Number((1 - pct / 100).toFixed(4)) });
+                      }}
+                    />
+                    <Button
+                      variant="outline"
+                      type="button"
+                      disabled={tiersList.length <= 1}
+                      onClick={() => removeTier(idx)}
+                    >
+                      Hapus
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <Button variant="outline" type="button" onClick={addTier}>
+                + Tambah Tingkatan Durasi
+              </Button>
+            </div>
           </Panel>
 
         </div>
