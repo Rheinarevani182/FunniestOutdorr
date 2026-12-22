@@ -4051,3 +4051,26 @@ footer {
 .hist-hbar-fill.amber {
   background: linear-gradient(90deg, #b96b18, #e0913d);
 }
+
+/* Fix .date-bar overlap & wrapping on Home/Catalog */
+.date-bar > label {
+  min-width: 0;
+  overflow: hidden;
+}
+.date-bar > label > svg {
+  display: none;
+}
+.date-bar > label > span {
+  min-width: 0;
+  width: 100%;
+}
+.date-bar small {
+  white-space: nowrap;
+}
+.date-bar input[type="date"],
+.date-bar input[type="time"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
