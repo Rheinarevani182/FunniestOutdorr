@@ -22,9 +22,35 @@ try {
   CATALOG_PRICE_MAP = new Map();
 }
 
-export function calculateUnitTotalForDays(itemId, unitPrice, days, factor = 1) {
+export function getDefaultTieredPrices(itemId) {
+  const entry = CATALOG_PRICE_MAP.get(itemId);
+  if (!entry || entry.product_type === "sold_product" || entry.price_2d == null) {
+    return null;
+  }
+  const h1 = Number(entry.price_1d || 0);
+  const h2 = Math.max(0, Number(entry.price_2d) - h1);
+  const h3 = entry.price_3d != null ? Math.max(0, Number(entry.price_3d) - Number(entry.price_2d)) : h2;
+  const h4 = entry.price_4d != null && entry.price_3d != null ? Math.max(0, Number(entry.price_4d) - Number(entry.price_3d)) : h3;
+  if (h2 === h3 && h3 === h4) {
+    return [h1, h2];
+  }
+  return [h1, h2, h3, h4];
+}
+
+export function calculateUnitTotalForDays(itemId, unitPrice, days, factor = 1, tieredPrices = null) {
   const d = Math.max(1, Number(days) || 1);
   const base = Number(unitPrice) || 0;
+
+  // Prioritas 1: Aturan harga bertingkat per produk yang disimpan admin di DB (H1 + H2 + H3...)
+  if (Array.isArray(tieredPrices) && tieredPrices.length > 0) {
+    let sum = 0;
+    for (let i = 0; i < d; i += 1) {
+      const idx = Math.min(i, tieredPrices.length - 1);
+      sum += Number(tieredPrices[idx] || 0);
+    }
+    return Math.round(sum);
+  }
+
   const entry = CATALOG_PRICE_MAP.get(itemId);
 
   if (entry) {
@@ -141,8 +167,9 @@ export async function calculateQuote(
   const factor = 1;
 
   const variantIds = lines.map((l) => l.variant_id);
+  await client.query("ALTER TABLE items ADD COLUMN IF NOT EXISTS tiered_prices JSONB");
   const { rows: variantRows } = await client.query(
-    `SELECT v.id AS variant_id, v.item_id, v.label, i.name, i.price, i.image, i.photo_url, i.active
+    `SELECT v.id AS variant_id, v.item_id, v.label, i.name, i.price, i.tiered_prices, i.image, i.photo_url, i.active
      FROM item_variants v
      JOIN items i ON i.id = v.item_id
      WHERE v.id = ANY($1)`,
@@ -156,7 +183,8 @@ export async function calculateQuote(
       throw new AppError(400, `Perlengkapan tidak ditemukan (${line.variant_id}).`);
     }
     const unitPrice = Number(info.price);
-    const unitTotal = calculateUnitTotalForDays(info.item_id, unitPrice, days, factor);
+    const tieredPrices = Array.isArray(info.tiered_prices) && info.tiered_prices.length > 0 ? info.tiered_prices : null;
+    const unitTotal = calculateUnitTotalForDays(info.item_id, unitPrice, days, factor, tieredPrices);
     const amount = Math.round(unitTotal * line.quantity);
     return {
       variant_id: info.variant_id,

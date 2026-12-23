@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { pool, withTransaction } from "../../config/db.js";
 import { InvariantError, NotFoundError } from "../../exceptions/index.js";
 import { getVariantAvailability } from "../availability.js";
-import { calculateQuote, getStoreSettings } from "../pricing.js";
+import { calculateQuote, getDefaultTieredPrices, getStoreSettings } from "../pricing.js";
 
 function slugify(text) {
   const base = text
@@ -15,9 +15,10 @@ function slugify(text) {
 
 export class CatalogService {
   async fetchCatalogItems(client = pool) {
+    await client.query("ALTER TABLE items ADD COLUMN IF NOT EXISTS tiered_prices JSONB");
     const [itemsRes, variantsRes] = await Promise.all([
       client.query(
-        `SELECT id, name, category, price, image, photo_url, description, tags, active
+        `SELECT id, name, category, price, tiered_prices, image, photo_url, description, tags, active
          FROM items
          ORDER BY created_at ASC, name ASC`,
       ),
@@ -45,6 +46,9 @@ export class CatalogService {
       name: item.name,
       category: item.category,
       price: Number(item.price),
+      tiered_prices: Array.isArray(item.tiered_prices) && item.tiered_prices.length > 0
+        ? item.tiered_prices.map(Number)
+        : getDefaultTieredPrices(item.id),
       image: Number(item.image),
       photo_url: item.photo_url || "",
       description: item.description || "",
@@ -136,13 +140,19 @@ export class CatalogService {
     return withTransaction(async (client) => {
       const itemId = payload.id || slugify(payload.name);
 
+      await client.query("ALTER TABLE items ADD COLUMN IF NOT EXISTS tiered_prices JSONB");
+      const tieredJson = Array.isArray(payload.tiered_prices) && payload.tiered_prices.length > 0
+        ? JSON.stringify(payload.tiered_prices.map((n) => Math.max(0, Math.round(Number(n) || 0))))
+        : null;
+
       await client.query(
-        `INSERT INTO items (id, name, category, price, image, photo_url, description, tags, active, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW())
+        `INSERT INTO items (id, name, category, price, tiered_prices, image, photo_url, description, tags, active, updated_at)
+         VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, NOW())
          ON CONFLICT (id) DO UPDATE SET
            name = EXCLUDED.name,
            category = EXCLUDED.category,
            price = EXCLUDED.price,
+           tiered_prices = EXCLUDED.tiered_prices,
            image = EXCLUDED.image,
            photo_url = EXCLUDED.photo_url,
            description = EXCLUDED.description,
@@ -154,6 +164,7 @@ export class CatalogService {
           payload.name,
           payload.category,
           payload.price,
+          tieredJson,
           payload.image,
           payload.photo_url,
           payload.description,

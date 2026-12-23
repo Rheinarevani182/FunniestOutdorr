@@ -40,6 +40,7 @@ export const ItemUpsertPayloadSchema = Joi.object({
   }),
   category: Joi.string().valid("Tenda", "Carrier", "Sepatu", "Kursi", "Perlengkapan").required(),
   price: Joi.number().integer().min(0).required(),
+  tiered_prices: Joi.array().items(Joi.number().integer().min(0)).max(14).allow(null).optional(),
   image: Joi.number().integer().min(0).max(11).default(4),
   photo_url: Joi.string().max(450000).allow("").optional().default(""),
   description: Joi.string().max(2000).allow("").optional().default(""),
