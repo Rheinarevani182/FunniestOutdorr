@@ -398,16 +398,205 @@ export async function adviseGear(mountain = "Gunung Penanggungan", cartItemIds =
   };
 }
 
+const STORE_WA_DISPLAY = "0859-5980-9415";
+const STORE_WA_LINK = "https://wa.me/6285959809415";
+const WA_HANDOFF_TEXT = `\n\nUntuk bantuan lebih lanjut langsung dengan admin kami, silakan hubungi WhatsApp Funniest Outdoor di **${STORE_WA_DISPLAY}** (${STORE_WA_LINK}).`;
+
+const STOCK_ALIASES = {
+  keril: "carrier",
+  carir: "carrier",
+  tnda: "tenda",
+  sb: "sleeping bag",
+  tp: "trekking pole",
+  hp: "powerbank",
+};
+
+const STOCK_STOPWORDS = new Set([
+  "apakah", "apa", "ada", "barang", "produk", "alat", "perlengkapan",
+  "tersedia", "ready", "stok", "stock", "stoknya", "masih", "lagi",
+  "sekarang", "hari", "ini", "besok", "tidak", "nggak", "gak", "ga",
+  "enggak", "ya", "kah", "dong", "min", "kak", "funo", "di", "sini",
+  "toko", "funniest", "outdoor", "katalog", "punya", "jual", "sewa",
+  "bisa", "disewa", "kosong", "habis", "unit",
+]);
+
+export function isStockAvailabilityQuery(rawMsg) {
+  const q = String(rawMsg || "").toLowerCase().trim();
+  if (!q) return false;
+  // Jangan tangkap pertanyaan lokasi, jam buka, cara pesan, atau aturan sewa
+  if (/\b(alamat|lokasi|dimana|di mana|jam buka|operasional|cara pesan|cara sewa|alur|jaminan|ktp|sim|denda|lacak|nota)\b/.test(q)) {
+    return false;
+  }
+  return /\b(tersedia|ready|stok|stock|stoknya|masih ada|apakah ada|ada stok|kosong|habis)\b/.test(q);
+}
+
+export function extractStockQueryTokens(rawMsg) {
+  const cleaned = String(rawMsg || "")
+    .toLowerCase()
+    .replace(/["'`?!.,()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const rawTokens = cleaned.split(" ").filter(Boolean);
+  const expanded = rawTokens
+    .map((t) => STOCK_ALIASES[t] || t)
+    .join(" ")
+    .split(" ")
+    .filter((t) => t.length >= 2 && !STOCK_STOPWORDS.has(t));
+  return [...new Set(expanded)];
+}
+
+/**
+ * Mencocokkan query produk secara deterministik terhadap daftar item + stok real-time.
+ * @param {string} rawMsg
+ * @param {Array<{id:string, name:string, category:string, price:number, available:number}>} catalogWithStock
+ */
+export function evaluateStockAvailability(rawMsg, catalogWithStock = []) {
+  const tokens = extractStockQueryTokens(rawMsg);
+  if (tokens.length === 0) {
+    return { matched: false, status: "unclear", tokens: [], items: [] };
+  }
+
+  const phrase = tokens.join(" ");
+  const scored = [];
+  for (const item of catalogWithStock) {
+    const nameLower = String(item.name || "").toLowerCase();
+    const catLower = String(item.category || "").toLowerCase();
+    const idLower = String(item.id || "").toLowerCase();
+    const hay = `${nameLower} ${catLower} ${idLower}`;
+
+    let score = 0;
+    if (idLower === phrase) score += 100;
+    if (nameLower === phrase) score += 80;
+    else if (nameLower.includes(phrase)) score += 50;
+
+    let tokenHits = 0;
+    for (const t of tokens) {
+      if (nameLower.includes(t)) {
+        score += 15;
+        tokenHits += 1;
+      } else if (hay.includes(t)) {
+        score += 6;
+        tokenHits += 1;
+      }
+    }
+
+    // Minimal semua token penting cocok jika query <= 2 kata, atau >= 60% token cocok
+    const coverage = tokenHits / tokens.length;
+    if (score > 0 && coverage >= 0.6) {
+      scored.push({ item, score, coverage });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || b.item.available - a.item.available);
+  if (scored.length === 0) {
+    return { matched: false, status: "not_in_catalog", tokens, items: [] };
+  }
+
+  const topScore = scored[0].score;
+  const topItems = scored
+    .filter((s) => s.score >= Math.max(15, topScore * 0.7))
+    .slice(0, 4)
+    .map((s) => s.item);
+
+  const anyAvailable = topItems.some((i) => Number(i.available) > 0);
+  return {
+    matched: true,
+    status: anyAvailable ? "available" : "out_of_stock",
+    tokens,
+    items: topItems,
+  };
+}
+
+export function formatStockAvailabilityAnswer(rawMsg, result) {
+  const label = result.tokens.join(" ") || "barang tersebut";
+  if (result.status === "not_in_catalog") {
+    return `Maaf, **${label}** saat ini **tidak tersedia** di katalog Funniest Outdoor.${WA_HANDOFF_TEXT}`;
+  }
+  if (result.status === "unclear") {
+    return `Sebutkan nama perlengkapan yang ingin dicek ketersediaannya (misalnya: *"Apakah Tenda 4P tersedia?"* atau *"Stok Eiger 45L masih ada?"*).`;
+  }
+
+  const primary = result.items[0];
+  if (result.items.length === 1) {
+    if (primary.available > 0) {
+      return `Iya, **${primary.name}** (${primary.id}) saat ini **tersedia** (${primary.available} unit, mulai Rp${Number(primary.price).toLocaleString("id-ID")}/hari). Kamu bisa langsung pilih tanggal sewa di menu Katalog untuk memastikan ketersediaan di jadwal trip kamu.`;
+    }
+    return `Maaf, **${primary.name}** (${primary.id}) saat ini **tidak tersedia** (stok sedang habis / disewa atau dalam perawatan).${WA_HANDOFF_TEXT}`;
+  }
+
+  const lines = result.items.map((it) =>
+    it.available > 0
+      ? `- **${it.name}** (${it.id}): **Tersedia** (${it.available} unit · Rp${Number(it.price).toLocaleString("id-ID")}/hari)`
+      : `- **${it.name}** (${it.id}): **Tidak tersedia** (stok habis)`,
+  );
+  if (result.status === "available") {
+    return `Iya, berikut status ketersediaan saat ini untuk **${label}**:\n${lines.join("\n")}\n\nKamu bisa langsung pilih tanggal sewa di menu Katalog untuk mengunci jadwal.`;
+  }
+  return `Maaf, untuk **${label}** saat ini semua varian sedang **tidak tersedia**:\n${lines.join("\n")}${WA_HANDOFF_TEXT}`;
+}
+
+export function ensureHumanHandoffIfOutOfScope(answer) {
+  const text = String(answer || "");
+  if (!text) return text;
+  // Jika sudah mencantumkan nomor WA / wa.me, tidak perlu diduplikasi
+  if (/0859[- ]?5980[- ]?9415|wa\.me\/62/i.test(text)) {
+    return text;
+  }
+  const needsHuman =
+    /(di luar (layanan|cakupan|konteks|pengetahuan)|tidak (memiliki|punya|tersedia pada) (data|informasi)|belum (memiliki|ada) informasi|tidak dapat membantu|arahkan ke admin|hubungi admin|kontak admin|belum tersedia di katalog)/i.test(
+      text,
+    );
+  return needsHuman ? `${text}${WA_HANDOFF_TEXT}` : text;
+}
+
+async function fetchLiveCatalogStock() {
+  const now = new Date();
+  const nextDay = new Date(now.getTime() + 86_400_000);
+  const { rows } = await query(
+    `SELECT
+       i.id,
+       i.name,
+       i.category,
+       i.price,
+       GREATEST(
+         0,
+         COALESCE(SUM(GREATEST(0, v.stock - v.maintenance)), 0)
+         - COALESCE((
+             SELECT SUM(bi.quantity)
+             FROM booking_items bi
+             JOIN bookings b ON b.id = bi.booking_id
+             WHERE bi.item_id = i.id
+               AND b.status IN ('pending', 'dp_verified', 'active')
+               AND b.start_at < $2
+               AND b.end_at > $1
+           ), 0)
+       )::int AS available
+     FROM items i
+     LEFT JOIN item_variants v ON v.item_id = i.id
+     WHERE i.active = TRUE
+     GROUP BY i.id, i.name, i.category, i.price`,
+    [now.toISOString(), nextDay.toISOString()],
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    category: r.category,
+    price: Number(r.price || 0),
+    available: Number(r.available || 0),
+  }));
+}
+
 /**
  * Hybrid RAG Chatbot Gateway (Gemini 3.8 Flash + Semantic Retrieval):
- * 1. Calls FastAPI POST /chat with 25s timeout (LLM generation).
- * 2. Gracefully degrades to local PostgreSQL catalog search summary if AI Service is offline.
+ * 1. Handles real-time stock availability queries deterministically from PostgreSQL.
+ * 2. Calls FastAPI POST /chat with 45s timeout (LLM generation) and appends WA handoff if out-of-scope.
+ * 3. Gracefully degrades to Smart FAQ + local PostgreSQL catalog search summary if AI Service is offline.
  */
 export async function chatWithAssistant(message, history = []) {
   const cleanMsg = String(message || "").trim();
   if (!cleanMsg) {
     return {
-      answer: "Halo! Tanyakan kebutuhan perlengkapan pendakian, harga sewa, atau cara reservasi di Funniest Outdoor.",
+      answer: "Halo! Tanyakan kebutuhan perlengkapan pendakian, harga sewa, ketersediaan stok, atau cara reservasi di Funniest Outdoor.",
       model: null,
       mode: "chat-fallback",
       warning: null,
@@ -415,9 +604,31 @@ export async function chatWithAssistant(message, history = []) {
     };
   }
 
+  // 1. Cek ketersediaan stok barang real-time langsung dari PostgreSQL
+  if (isStockAvailabilityQuery(cleanMsg)) {
+    try {
+      const liveCatalog = await fetchLiveCatalogStock();
+      const stockResult = evaluateStockAvailability(cleanMsg, liveCatalog);
+      if (stockResult.status !== "unclear") {
+        return {
+          answer: formatStockAvailabilityAnswer(cleanMsg, stockResult),
+          model: "postgresql-live-stock",
+          mode: "live-stock-check",
+          warning: null,
+          retrieved_product_ids: stockResult.items.map((i) => i.id),
+        };
+      }
+    } catch (err) {
+      console.warn(`[aiGateway] Gagal cek stok real-time (${err?.message || err}), lanjut ke AI Service.`);
+    }
+  }
+
   const aiResp = await callAiService("/chat", { message: cleanMsg, history }, 45000);
   if (aiResp && typeof aiResp.answer === "string") {
-    return aiResp;
+    return {
+      ...aiResp,
+      answer: ensureHumanHandoffIfOutOfScope(aiResp.answer),
+    };
   }
 
   // Smart FAQ fallback so core store info stays accurate even if Gemini times out
@@ -464,11 +675,10 @@ export async function chatWithAssistant(message, history = []) {
   }
 
   return {
-    answer:
-      "Maaf, layanan AI Chatbot sedang tidak tersedia saat ini. Anda tetap bisa mencari alat di menu Katalog atau langsung klik Tanya Admin via WhatsApp.",
+    answer: `Maaf, pertanyaan tersebut di luar basis pengetahuan FUNO AI saat ini atau layanan AI sedang sibuk.${WA_HANDOFF_TEXT}`,
     model: null,
     mode: "chat-fallback",
-    warning: "AI Service tidak terjangkau.",
+    warning: "AI Service tidak terjangkau atau di luar basis pengetahuan.",
     retrieved_product_ids: [],
   };
 }
