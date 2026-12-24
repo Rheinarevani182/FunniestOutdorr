@@ -4074,3 +4074,26 @@ footer {
   max-width: 100%;
   box-sizing: border-box;
 }
+
+/* Polish hover states & remove default link underlines on buttons/cards */
+.btn,
+.text-button {
+  text-decoration: none !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(18, 62, 49, 0.12);
+}
+.text-button:hover {
+  opacity: 0.75;
+}
+.rental-row a,
+.table-wrap a {
+  text-decoration: none;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+.rental-row a:hover,
+.table-wrap a:hover {
+  opacity: 0.75;
+}
