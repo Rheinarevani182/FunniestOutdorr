@@ -161,7 +161,9 @@ export function OrderEditor({ existing, onSaved }) {
     ...remaining,
     ...bundleCards.map((b) => ({ id: b.id, item_id: b.id, available: b._ready ? 1 : 0 })),
   ];
-  const allCatalog = [...bundleCards, ...items.filter((p) => p.active)];
+  const allCatalog = [...bundleCards, ...items.filter((p) => p.active)].sort((a, b) =>
+    a.name.localeCompare(b.name, "id"),
+  );
   const filteredItems = allCatalog.filter(
     (p) =>
       (cat === "Semua" || cat === p.category) &&
