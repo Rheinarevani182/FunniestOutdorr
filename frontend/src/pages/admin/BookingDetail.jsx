@@ -144,19 +144,28 @@ export function BookingDetail({ bookingId }) {
             </div>
             {!["cancelled", "returned"].includes(b.status) &&
             b.paid < b.total ? (
-              <Button
-                className="full"
-                onClick={() => {
-                  setAmount(
-                    b.paid < Math.ceil(b.rental/2)
-                      ? Math.min(b.total-b.paid,Math.ceil(b.rental/2)-b.paid)
-                      : b.total - b.paid,
-                  );
-                  setAction("payment");
-                }}
-              >
-                {b.paid < Math.ceil(b.rental/2) ? "Catat DP" : "Catat Pelunasan"}
-              </Button>
+              <div style={{ display: "grid", gap: "8px" }}>
+                {b.paid < Math.ceil(b.rental / 2) && (
+                  <Button
+                    className="full"
+                    onClick={() => {
+                      setAmount(Math.min(b.total - b.paid, Math.ceil(b.rental / 2) - b.paid));
+                      setAction("payment");
+                    }}
+                  >
+                    Catat DP (50%)
+                  </Button>
+                )}
+                <Button
+                  variant={b.paid < Math.ceil(b.rental / 2) ? "outline full" : "full"}
+                  onClick={() => {
+                    setAmount(b.total - b.paid);
+                    setAction("payment");
+                  }}
+                >
+                  {b.paid < Math.ceil(b.rental / 2) ? "Catat Pelunasan (100%)" : "Catat Pelunasan"}
+                </Button>
+              </div>
             ) : null}
             {b.status === "pending" && b.paid >= Math.ceil(b.rental / 2) ? (
               <Button
