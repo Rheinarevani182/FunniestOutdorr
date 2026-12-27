@@ -25,15 +25,17 @@ export function BookingList({ mode }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const [from, setFrom] = useState("");
+  const [returnDate, setReturnDate] = useState("");
   const [dateBasis,setDateBasis]=useState("reserved");
   const [payment, setPayment] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
   const base = (data?.bookings || []).filter(b => source === "all" || b.source === source);
-  const extraFilters = Number(payment !== "all") + Number(!!from);
+  const extraFilters = Number(payment !== "all") + Number(!!from) + Number(!!returnDate);
   const rows = base.filter(b =>
     (status === "all" || operationalState(b)[0] === status) &&
     (payment === "all" || paymentState(b).key === payment) &&
-    (!from || wibDay(dateBasis === "reserved" ? b.created_at : b.start_at) >= from) &&
+    (!from || wibDay(dateBasis === "reserved" ? b.created_at : dateBasis === "return" ? b.end_at : b.start_at) >= from) &&
+    (!returnDate || wibDay(b.end_at) === returnDate) &&
     (b.code + " " + b.customer_name + " " + b.phone).toLowerCase().includes(query.trim().toLowerCase())
   );
 
@@ -66,6 +68,7 @@ export function BookingList({ mode }) {
                 {statuses.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
               </select>
             </Field>
+            <Field label="Tanggal kembali" type="date" value={returnDate} onChange={e => setReturnDate(e.target.value)} />
             <Button variant="outline" className="fo-compact-refresh" aria-label="Perbarui" title="Perbarui daftar pesanan" onClick={refresh}>
               <RefreshCw size={20} />
             </Button>
@@ -86,16 +89,16 @@ export function BookingList({ mode }) {
                   <option value="cancelled">Dibatalkan</option>
                 </select>
               </Field>
-              <Field label="Jenis tanggal"><select aria-label="Jenis tanggal" value={dateBasis} onChange={e=>setDateBasis(e.target.value)}><option value="reserved">Tanggal reservasi / transaksi</option><option value="rental">Tanggal mulai sewa</option></select></Field>
-              <Field label={dateBasis === "reserved" ? "Mulai tanggal reservasi" : "Mulai tanggal sewa"} type="date" value={from} onChange={e => setFrom(e.target.value)} />
-              {extraFilters > 0 && <Button variant="outline" onClick={() => { setPayment("all"); setFrom(""); setDateBasis("reserved"); }}>Reset filter tambahan</Button>}
+              <Field label="Jenis tanggal"><select aria-label="Jenis tanggal" value={dateBasis} onChange={e=>setDateBasis(e.target.value)}><option value="reserved">Tanggal reservasi / transaksi</option><option value="rental">Tanggal mulai sewa</option><option value="return">Tanggal kembali</option></select></Field>
+              <Field label={dateBasis === "reserved" ? "Mulai tanggal reservasi" : dateBasis === "return" ? "Mulai tanggal kembali" : "Mulai tanggal sewa"} type="date" value={from} onChange={e => setFrom(e.target.value)} />
+              {extraFilters > 0 && <Button variant="outline" onClick={() => { setPayment("all"); setFrom(""); setReturnDate(""); setDateBasis("reserved"); }}>Reset filter tambahan</Button>}
             </div>}
           </div>
         </div>
         {error && <Notice>{error}</Notice>}
         {!data ? <Loading /> : <>
           <p className="staff-result-summary" role="status"><strong>{rows.length} {mode === "nota" ? "nota" : "pesanan"} ditemukan</strong><span>{source === "web" ? "Reservasi dari website" : source === "pos" ? "Transaksi kasir" : "Semua asal pesanan"} · {statuses.find(([key])=>key===status)?.[1] || 'Semua status'}</span></p>
-          <BookTable key={[mode, source, query, status, from, dateBasis, payment].join("|")} rows={rows} invoice={mode === "nota"} />
+          <BookTable key={[mode, source, query, status, from, returnDate, dateBasis, payment].join("|")} rows={rows} invoice={mode === "nota"} />
           <small className="muted">Pencarian mencakup maksimal 500 pesanan terbaru dari server.</small>
         </>}
       </Panel>

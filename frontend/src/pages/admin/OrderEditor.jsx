@@ -102,6 +102,36 @@ export function OrderEditor({ existing, onSaved }) {
     );
     setAdded({ id: ++addedEvent.current, name: product?.name || "Perlengkapan", variant: variant?.label, quantity });
   };
+  const addBundle = (b) => {
+    if (!b?.recipe?.length) return;
+    // Cek ketersediaan setiap komponen paket
+    const missing = b.recipe.find((r) => {
+      const stock = remaining.find((v) => v.id === r.variant_id);
+      return !stock || stock.available < r.quantity;
+    });
+    if (missing) {
+      setAdded(null);
+      notify(`Stok komponen untuk ${b.name} tidak mencukupi pada tanggal ini.`);
+      return;
+    }
+    setLines((prev) => {
+      const next = [...prev];
+      for (const r of b.recipe) {
+        const idx = next.findIndex((l) => l.variant_id === r.variant_id);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], quantity: Math.min(100, next[idx].quantity + r.quantity) };
+        } else {
+          next.push({ variant_id: r.variant_id, quantity: r.quantity });
+        }
+      }
+      return next;
+    });
+    setBundle(b.id);
+    setAdded({ id: ++addedEvent.current, name: b.name, variant: "Paket Hemat", quantity: 1 });
+  };
+  const filteredBundles = bundles.filter((b) =>
+    b.name.toLowerCase().includes(q.toLowerCase()),
+  );
   const filteredItems = items.filter(
     (p) =>
       p.active &&
@@ -174,6 +204,45 @@ export function OrderEditor({ existing, onSaved }) {
             />
           </div>
           <Categories value={cat} onChange={c=>{setCat(c);setPage(1);}} />
+          {filteredBundles.length > 0 && (
+            <div style={{ margin: "12px 0 18px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                <strong style={{ fontSize: 14, color: "#143326" }}>Paket Hemat ({filteredBundles.length})</strong>
+                <small className="muted">Klik untuk langsung masukkan seluruh isi paket</small>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 10 }}>
+                {filteredBundles.map((b) => {
+                  const isSelected = bundle === b.id;
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => addBundle(b)}
+                      style={{
+                        textAlign: "left",
+                        padding: "10px 12px",
+                        borderRadius: 12,
+                        border: isSelected ? "2px solid #0f8a5f" : "1px solid #d7e3da",
+                        background: isSelected ? "#edf8f3" : "#fff",
+                        cursor: "pointer",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 4,
+                      }}
+                    >
+                      <strong style={{ fontSize: 13.5, color: "#143326" }}>{b.name}</strong>
+                      <small style={{ color: "#5c6b63", fontSize: 12 }}>
+                        {b.recipe?.length || 0} jenis alat · Hemat Rp{Number(b.discount_per_day || 0).toLocaleString("id-ID")}/hr
+                      </small>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#0f8a5f", marginTop: 2 }}>
+                        {isSelected ? "✓ Paket aktif (+ Tambah lagi)" : "+ Pilih Paket"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="product-grid pos-products">
             {pagedItems.map((p) => (
                 <ProductCard
