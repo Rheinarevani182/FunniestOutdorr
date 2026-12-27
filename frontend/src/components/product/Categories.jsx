@@ -1,10 +1,11 @@
 import React from "react";
 import { cats } from "../../constants";
 
-export function Categories({ value, onChange }) {
+export function Categories({ value, onChange, extra = [] }) {
+  const list = [...cats, ...extra];
   return (
     <div className="categories">
-      {cats.map(([c, I]) => (
+      {list.map(([c, I]) => (
         <button
           type="button"
           key={c}

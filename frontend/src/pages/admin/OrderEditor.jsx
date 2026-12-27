@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Search, ShoppingBag, X } from "lucide-react";
+import { CheckCircle2, Package, Search, ShoppingBag, X } from "lucide-react";
 import { Pager } from "../../components/admin/Pager";
 import { CartLines, Dates, Summary } from "../../components/booking";
 import { Categories, Choose, ProductCard } from "../../components/product";
@@ -129,12 +129,41 @@ export function OrderEditor({ existing, onSaved }) {
     setBundle(b.id);
     setAdded({ id: ++addedEvent.current, name: b.name, variant: "Paket Hemat", quantity: 1 });
   };
-  const filteredBundles = bundles.filter((b) =>
-    b.name.toLowerCase().includes(q.toLowerCase()),
-  );
-  const filteredItems = items.filter(
+  const bundleCards = bundles.map((b) => {
+    const recipe = b.recipe || [];
+    const recipePrice = recipe.reduce((sum, r) => {
+      const it = items.find((i) => i.variants.some((v) => v.id === r.variant_id));
+      return sum + Number(it?.price || 0) * Number(r.quantity || 1);
+    }, 0);
+    const price = Math.max(0, recipePrice - Number(b.discount_per_day || 0));
+    const ready =
+      recipe.length > 0 &&
+      recipe.every((r) => {
+        const st = remaining.find((v) => v.id === r.variant_id);
+        return st && st.available >= r.quantity;
+      });
+    return {
+      id: b.id,
+      name: b.name,
+      category: "Paket",
+      price,
+      image: b.image,
+      photo_url: b.photo_url || "",
+      description: b.description || `${recipe.length} jenis perlengkapan siap pakai.`,
+      active: 1,
+      variants: [],
+      isBundle: true,
+      _bundle: b,
+      _ready: ready,
+    };
+  });
+  const posStock = [
+    ...remaining,
+    ...bundleCards.map((b) => ({ id: b.id, item_id: b.id, available: b._ready ? 1 : 0 })),
+  ];
+  const allCatalog = [...bundleCards, ...items.filter((p) => p.active)];
+  const filteredItems = allCatalog.filter(
     (p) =>
-      p.active &&
       (cat === "Semua" || cat === p.category) &&
       p.name.toLowerCase().includes(q.toLowerCase()),
   );
@@ -203,54 +232,19 @@ export function OrderEditor({ existing, onSaved }) {
               onChange={(e) => {setQ(e.target.value);setPage(1);}}
             />
           </div>
-          <Categories value={cat} onChange={c=>{setCat(c);setPage(1);}} />
-          {filteredBundles.length > 0 && (
-            <div style={{ margin: "12px 0 18px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <strong style={{ fontSize: 14, color: "#143326" }}>Paket Hemat ({filteredBundles.length})</strong>
-                <small className="muted">Klik untuk langsung masukkan seluruh isi paket</small>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 10 }}>
-                {filteredBundles.map((b) => {
-                  const isSelected = bundle === b.id;
-                  return (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => addBundle(b)}
-                      style={{
-                        textAlign: "left",
-                        padding: "10px 12px",
-                        borderRadius: 12,
-                        border: isSelected ? "2px solid #0f8a5f" : "1px solid #d7e3da",
-                        background: isSelected ? "#edf8f3" : "#fff",
-                        cursor: "pointer",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 4,
-                      }}
-                    >
-                      <strong style={{ fontSize: 13.5, color: "#143326" }}>{b.name}</strong>
-                      <small style={{ color: "#5c6b63", fontSize: 12 }}>
-                        {b.recipe?.length || 0} jenis alat · Hemat Rp{Number(b.discount_per_day || 0).toLocaleString("id-ID")}/hr
-                      </small>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: "#0f8a5f", marginTop: 2 }}>
-                        {isSelected ? "✓ Paket aktif (+ Tambah lagi)" : "+ Pilih Paket"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <Categories value={cat} onChange={c=>{setCat(c);setPage(1);}} extra={[["Paket", Package]]} />
           <div className="product-grid pos-products">
             {pagedItems.map((p) => (
                 <ProductCard
                   key={p.id}
                   product={p}
-                  stock={remaining}
+                  stock={posStock}
                   onAdd={() =>
-                    p.variants.length > 1 ? setChoose(p) : add(p.variants[0].id)
+                    p.isBundle
+                      ? addBundle(p._bundle)
+                      : p.variants.length > 1
+                        ? setChoose(p)
+                        : add(p.variants[0].id)
                   }
                 />
               ))}
